@@ -61,6 +61,7 @@ public final class MSCreativeTabs
 		output.accept(MSItems.BLANK_DISK.get());
 		output.accept(MSItems.CLIENT_DISK.get());
 		output.accept(MSItems.SERVER_DISK.get());
+		output.accept(MSItems.TORRENT_DISK.get());
 		
 		output.accept(MSItems.CAPTCHA_CARD.get());
 		output.accept(CaptchaCardItem.createPunchedCard(MSItems.CRUXITE_APPLE.get()));
@@ -171,6 +172,7 @@ public final class MSCreativeTabs
 		output.accept(MSItems.PLUSH_IGUANA.get());
 		output.accept(MSItems.PLUSH_TURTLE.get());
 		output.accept(MSItems.PLUSH_MUTATED_CAT.get());
+		output.accept(MSItems.SQUIDDLE.get());
 		output.accept(MSItems.URANIUM_POWERED_STICK.get());
 		output.accept(MSItems.IRON_BOAT.get());
 		output.accept(MSItems.GOLD_BOAT.get());

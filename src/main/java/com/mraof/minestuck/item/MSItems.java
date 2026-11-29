@@ -26,7 +26,7 @@ import com.mraof.minestuck.item.weapon.projectiles.ReturningProjectileWeaponItem
 import com.mraof.minestuck.player.EnumAspect;
 import com.mraof.minestuck.util.MSSoundEvents;
 import com.mraof.minestuck.util.MSTags;
-
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
@@ -500,6 +500,7 @@ public class MSItems
 	public static final DeferredItem<Item> BLANK_DISK = REGISTER.register("blank_disk", () -> new Item(new Item.Properties()));
 	public static final DeferredItem<Item> CLIENT_DISK = REGISTER.register("client_disk", () -> new Item(new Item.Properties().stacksTo(1).component(MSItemComponents.PROGRAM_TYPE, ProgramTypes.SBURB_CLIENT)));
 	public static final DeferredItem<Item> SERVER_DISK = REGISTER.register("server_disk", () -> new Item(new Item.Properties().stacksTo(1).component(MSItemComponents.PROGRAM_TYPE, ProgramTypes.SBURB_SERVER)));
+	public static final DeferredItem<Item> TORRENT_DISK = REGISTER.register("torrent_disk", () -> new Item(new Item.Properties().stacksTo(1).component(MSItemComponents.PROGRAM_TYPE, ProgramTypes.GRIST_TORRENT)));
 	
 	public static final DeferredItem<Item> CAPTCHA_CARD = REGISTER.register("captcha_card", () -> new CaptchaCardItem(new Item.Properties()));
 	public static final DeferredItem<Item> ARRAY_MODUS_CARD = REGISTER.register("array_modus_card", () -> new Item(new Item.Properties().stacksTo(1)));
@@ -1659,6 +1660,10 @@ public class MSItems
 	public static final DeferredItem<Item> PERFECTLY_GENERIC_HANGING_SIGN = REGISTER.register("perfectly_generic_hanging_sign", () -> new HangingSignItem(MSBlocks.PERFECTLY_GENERIC_HANGING_SIGN.get(), MSBlocks.PERFECTLY_GENERIC_WALL_HANGING_SIGN.get(), new Item.Properties().stacksTo(16)));
 	public static final DeferredItem<Item> PERFECTLY_GENERIC_SIGN = REGISTER.register("perfectly_generic_sign", () -> new SignItem(new Item.Properties().stacksTo(16), MSBlocks.PERFECTLY_GENERIC_SIGN.get(), MSBlocks.PERFECTLY_GENERIC_WALL_SIGN.get()));
 
+	// Decorative Blocks
+	public static final DeferredItem<BlockItem> SQUIDDLE = REGISTER.register("squiddle", () -> new StandingAndWallBlockItem(MSBlocks.SQUIDDLE.get(), MSBlocks.SQUIDDLE_WALL.get(), new Item.Properties().rarity(Rarity.UNCOMMON), Direction.DOWN));
+	
+	
 	/**
 	 * Helper function to register a standard BlockItem with just the source block, no item properties
 	 */
