@@ -57,7 +57,7 @@ import java.util.List;
  * @see ServerEditHandler for server-sided code that handles the sburb-cursor.
  * @author Caldw3ll, Cibernet
  */
-@EventBusSubscriber(modid = Minestuck.MOD_ID, bus = EventBusSubscriber.Bus.GAME, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Minestuck.MOD_ID, value = Dist.CLIENT)
 public class ClientEditToolDrag
 {
 	private static boolean moveKeyWasDown = false;
