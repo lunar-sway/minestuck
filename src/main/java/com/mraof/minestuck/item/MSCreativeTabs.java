@@ -1926,6 +1926,10 @@ public final class MSCreativeTabs
 		output.accept(MSItems.IRON_LASS_CHESTPLATE.get());
 		output.accept(MSItems.IRON_LASS_SKIRT.get());
 		output.accept(MSItems.IRON_LASS_SHOES.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_MONITOR.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSKIRT.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSHOES.get());
 		output.accept(MSItems.HARLEQUIN_HAT.get());
 		output.accept(MSItems.HARLEQUIN_SHIRT.get());
 		output.accept(MSItems.HARLEQUIN_PANTS.get());

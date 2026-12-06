@@ -1027,6 +1027,10 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(MSItems.IRON_LASS_CHESTPLATE).namedInput(Items.IRON_CHESTPLATE).and().input(MSItems.PARTICLE_ACCELERATOR).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.IRON_LASS_SKIRT).namedInput(Items.IRON_LEGGINGS).and().input(MSItems.PARTICLE_ACCELERATOR).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.IRON_LASS_SHOES).namedInput(Items.IRON_BOOTS).and().input(MSItems.PARTICLE_ACCELERATOR).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_MONITOR).namedInput(Items.IRON_HELMET).and().input(MSItems.COMPUTER).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES).namedInput(Items.IRON_CHESTPLATE).and().input(MSItems.COMPUTER).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSKIRT).namedInput(Items.IRON_LEGGINGS).and().input(MSItems.COMPUTER).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSHOES).namedInput(Items.IRON_BOOTS).and().input(MSItems.COMPUTER).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.PROSPIT_CIRCLET).namedInput(Items.GOLDEN_HELMET).and().input(SkaiaBlocks.WHITE_CROWN_STAINED_GLASS).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.PROSPIT_SHIRT).namedInput(Items.LEATHER_CHESTPLATE).and().input(SkaiaBlocks.WHITE_CROWN_STAINED_GLASS).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.PROSPIT_PANTS).namedInput(Items.LEATHER_LEGGINGS).and().input(SkaiaBlocks.WHITE_CROWN_STAINED_GLASS).build(consumer);

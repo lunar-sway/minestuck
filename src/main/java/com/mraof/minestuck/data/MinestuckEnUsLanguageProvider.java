@@ -1528,6 +1528,10 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addItem(MSItems.IRON_LASS_CHESTPLATE, "Iron Lass Chestplate");
 		addItem(MSItems.IRON_LASS_SKIRT, "Iron Lass Skirt");
 		addItem(MSItems.IRON_LASS_SHOES, "Iron Lass Boots");
+		addItem(MSItems.CIRCUIT_BREAKER_MONITOR, "Circuit Breaker Monitor");
+		addItem(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES, "Circuit Breaker Cybersleeves");
+		addItem(MSItems.CIRCUIT_BREAKER_CYBERSKIRT, "Circuit Breaker Cyberskirt");
+		addItem(MSItems.CIRCUIT_BREAKER_CYBERSHOES, "Circuit Breaker Cybershoes");
 		addItem(MSItems.PROSPIT_CIRCLET, "Prospit Circlet");
 		addItem(MSItems.PROSPIT_SHIRT, "Prospit Shirt");
 		addItem(MSItems.PROSPIT_PANTS, "Prospit Pants");

@@ -760,6 +760,10 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(MSItems.IRON_LASS_CHESTPLATE.get()).grist(BUILD, 3500).grist(RUBY, 700).grist(AMBER, 350).grist(URANIUM, 125).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.IRON_LASS_SKIRT.get()).grist(BUILD, 3500).grist(RUBY, 700).grist(AMBER, 350).grist(URANIUM, 125).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.IRON_LASS_SHOES.get()).grist(BUILD, 3500).grist(RUBY, 700).grist(AMBER, 350).grist(URANIUM, 125).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_MONITOR.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSKIRT.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSHOES.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.PROSPIT_CIRCLET.get()).grist(CHALK, 30).grist(AMBER, 5).grist(QUARTZ, 1).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.PROSPIT_SHIRT.get()).grist(CHALK, 45).grist(AMBER, 5).grist(QUARTZ, 1).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.PROSPIT_PANTS.get()).grist(CHALK, 40).grist(AMBER, 5).grist(QUARTZ, 1).build(recipeSaver);
