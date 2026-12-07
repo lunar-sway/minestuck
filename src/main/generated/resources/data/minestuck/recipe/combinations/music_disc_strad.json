@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:music_disc_mall"
+  },
+  "input2": {
+    "tag": "c:dyes/white"
+  },
+  "mode": "or",
+  "output": "minecraft:music_disc_strad"
+}

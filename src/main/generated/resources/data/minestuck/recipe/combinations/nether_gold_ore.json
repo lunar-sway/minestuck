@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:gold_nugget"
+  },
+  "input2": {
+    "item": "minecraft:netherrack"
+  },
+  "mode": "and",
+  "output": "minecraft:nether_gold_ore"
+}

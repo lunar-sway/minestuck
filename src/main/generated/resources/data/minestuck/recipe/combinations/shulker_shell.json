@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:popped_chorus_fruit"
+  },
+  "input2": {
+    "tag": "minecraft:head_armor"
+  },
+  "mode": "and",
+  "output": "minecraft:shulker_shell"
+}

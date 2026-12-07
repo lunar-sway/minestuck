@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:music_disc_5"
+  },
+  "input2": {
+    "tag": "minecraft:axes"
+  },
+  "mode": "or",
+  "output": "minecraft:disc_fragment_5"
+}
