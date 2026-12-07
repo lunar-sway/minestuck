@@ -39,7 +39,7 @@
 				},
 				{
 					"name": "armorWaist",
-					"parent": "bipedBody",
+					"parent": "armorBody",
 					"pivot": [3, 12, -1],
 					"cubes": [
 						{"origin": [-4, 12, -2], "size": [8, 12, 4], "inflate": 0.251, "uv": [0, 64]},
