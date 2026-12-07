@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:horn_coral"
+  },
+  "input2": {
+    "item": "minestuck:fan"
+  },
+  "mode": "and",
+  "output": "minecraft:horn_coral_fan"
+}
