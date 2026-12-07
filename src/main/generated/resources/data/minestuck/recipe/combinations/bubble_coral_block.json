@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:bubble_coral"
+  },
+  "input2": {
+    "tag": "c:stones"
+  },
+  "mode": "and",
+  "output": "minecraft:bubble_coral_block"
+}

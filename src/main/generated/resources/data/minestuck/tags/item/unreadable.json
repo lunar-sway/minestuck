@@ -25,6 +25,8 @@
     "minecraft:beacon",
     "minecraft:ender_pearl",
     "minecraft:bedrock",
+    "minecraft:netherite_upgrade_smithing_template",
+    "#minecraft:trim_templates",
     "#minestuck:legendary",
     "#c:shulker_boxes",
     "minecraft:pumpkin"
