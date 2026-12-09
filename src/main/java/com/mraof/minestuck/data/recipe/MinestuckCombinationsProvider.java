@@ -267,6 +267,30 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.MUSIC_DISC_CREATOR).input(Items.MUSIC_DISC_CAT).or().input(Items.COPPER_INGOT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MUSIC_DISC_CREATOR_MUSIC_BOX).input(Items.MUSIC_DISC_CREATOR).or().input(ItemTags.AXES).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MUSIC_DISC_PRECIPICE).input(Items.MUSIC_DISC_CAT).or().input(Items.SNOW_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
+		//Sherds
+		CombinationRecipeBuilder.of(Items.ANGLER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.FISHING_ROD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ARCHER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.BOW).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ARMS_UP_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.ARMOR_STAND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BLADE_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_SWORD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BREWER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.GLASS_BOTTLE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BURN_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.FLINT_AND_STEEL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DANGER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.GUNPOWDER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FLOW_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.FLOW_BANNER_PATTERN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.EXPLORER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.MAP).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FRIEND_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GUSTER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.GUSTER_BANNER_PATTERN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HEART_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.BEETROOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HEARTBREAK_POTTERY_SHERD).input(Items.HEART_POTTERY_SHERD).or().input(Items.IRON_SWORD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HOWL_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.BONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MINER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_PICKAXE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MOURNER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.SCULK_CATALYST).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PLENTY_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.CHEST).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PRIZE_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.DIAMOND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SCRAPE_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_AXE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHEAF_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.WHEAT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHELTER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SKULL_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.WITHER_SKELETON_SKULL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SNORT_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.SNIFFER_EGG).buildFor(consumer, Minestuck.MOD_ID);
 		//Plants
 		CombinationRecipeBuilder.of(Items.GRASS_BLOCK).input(Items.DIRT).and().namedInput(Items.SHORT_GRASS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GRASS_BLOCK).input(Items.DIRT).and().namedInput(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
