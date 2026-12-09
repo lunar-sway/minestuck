@@ -65,6 +65,11 @@ public class MSItemTypes
 			Map.of(ArmorItem.Type.BOOTS, 1, ArmorItem.Type.LEGGINGS, 2, ArmorItem.Type.CHESTPLATE, 3, ArmorItem.Type.HELMET, 1),
 			5, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0F, () -> Ingredient.EMPTY);
 	
+	public static final Holder<ArmorMaterial> CHAINMAIL_ARMOR = registerArmorMaterial("chainmail_armor",
+			Map.of(ArmorItem.Type.BOOTS, 2, ArmorItem.Type.LEGGINGS, 3, ArmorItem.Type.CHESTPLATE, 4, ArmorItem.Type.HELMET, 4),
+			5, SoundEvents.ARMOR_EQUIP_CHAIN, 0.0F, 0F, () -> Ingredient.EMPTY);
+	
+	
 	public static Holder<ArmorMaterial> registerArmorMaterial(String name, Map<ArmorItem.Type, Integer> damageReductionByType, int enchantability, Holder<SoundEvent> soundEvent, float toughness, float knockbackResistance, Supplier<Ingredient> repairMaterial)
 	{
 		return ARMOR_MATERIAL_REGISTRY.register(name, () -> new ArmorMaterial(damageReductionByType, enchantability, soundEvent, repairMaterial, List.of(new ArmorMaterial.Layer(Minestuck.id(name))), toughness, knockbackResistance));

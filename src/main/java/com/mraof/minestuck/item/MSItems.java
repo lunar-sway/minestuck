@@ -7,10 +7,7 @@ import com.mraof.minestuck.effects.MSEffects;
 import com.mraof.minestuck.entity.MSEntityTypes;
 import com.mraof.minestuck.entity.item.MetalBoatEntity;
 import com.mraof.minestuck.fluid.MSFluids;
-import com.mraof.minestuck.item.armor.CircuitBreakerArmorItem;
-import com.mraof.minestuck.item.armor.IronLassArmorItem;
-import com.mraof.minestuck.item.armor.MSArmorItem;
-import com.mraof.minestuck.item.armor.GeoArmorItem;
+import com.mraof.minestuck.item.armor.*;
 import com.mraof.minestuck.item.artifact.CruxiteAppleItem;
 import com.mraof.minestuck.item.artifact.CruxiteDiscItem;
 import com.mraof.minestuck.item.artifact.CruxiteDiskItem;
@@ -461,11 +458,14 @@ public class MSItems
 	public static final DeferredItem<Item> IRON_LASS_CHESTPLATE = REGISTER.register("iron_lass_chestplate", () -> new IronLassArmorItem(MSItemTypes.IRON_LASS_ARMOR, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(50))));
 	public static final DeferredItem<Item> IRON_LASS_SKIRT = REGISTER.register("iron_lass_skirt", () -> new IronLassArmorItem(MSItemTypes.IRON_LASS_ARMOR, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(50))));
 	public static final DeferredItem<Item> IRON_LASS_SHOES = REGISTER.register("iron_lass_shoes", () -> new IronLassArmorItem(MSItemTypes.IRON_LASS_ARMOR, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(50))));
-	
 	public static final DeferredItem<Item> CIRCUIT_BREAKER_MONITOR = REGISTER.register("circuit_breaker_monitor", () -> new CircuitBreakerArmorItem(MSItemTypes.CIRCUIT_BREAKER_ARMOR, ArmorItem.Type.HELMET,  new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(45))));
 	public static final DeferredItem<Item> CIRCUIT_BREAKER_CYBERSLEEVES = REGISTER.register("circuit_breaker_cybersleeves", () -> new CircuitBreakerArmorItem(MSItemTypes.CIRCUIT_BREAKER_ARMOR, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(45))));
 	public static final DeferredItem<Item> CIRCUIT_BREAKER_CYBERSKIRT = REGISTER.register("circuit_breaker_cyberskirt", () -> new CircuitBreakerArmorItem(MSItemTypes.CIRCUIT_BREAKER_ARMOR, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(45))));
 	public static final DeferredItem<Item> CIRCUIT_BREAKER_CYBERSHOES = REGISTER.register("circuit_breaker_cybershoes", () -> new CircuitBreakerArmorItem(MSItemTypes.CIRCUIT_BREAKER_ARMOR, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(45))));
+	public static final DeferredItem<Item> BASILISK_HAT = REGISTER.register("basilisk_hat", () -> new BasiliskArmorItem(MSItemTypes.CHAINMAIL_ARMOR, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(35))));
+	public static final DeferredItem<Item> BASILISK_SHIRT = REGISTER.register("basilisk_shirt", () -> new BasiliskArmorItem(MSItemTypes.CHAINMAIL_ARMOR, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(35))));
+	public static final DeferredItem<Item> BASILISK_PANTS = REGISTER.register("basilisk_pants", () -> new BasiliskArmorItem(MSItemTypes.CHAINMAIL_ARMOR, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(35))));
+	public static final DeferredItem<Item> BASILISK_SHOES = REGISTER.register("basilisk_shoes", () -> new BasiliskArmorItem(MSItemTypes.CHAINMAIL_ARMOR, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(35))));
 	
 	public static final DeferredItem<MSArmorItem> PROSPIT_CIRCLET = REGISTER.register("prospit_circlet", () -> new MSArmorItem(MSItemTypes.CLOTH_ARMOR, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(10))));
 	public static final DeferredItem<MSArmorItem> PROSPIT_SHIRT = REGISTER.register("prospit_shirt", () -> new MSArmorItem(MSItemTypes.CLOTH_ARMOR, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(10))));

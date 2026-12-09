@@ -1930,6 +1930,10 @@ public final class MSCreativeTabs
 		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES.get());
 		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSKIRT.get());
 		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSHOES.get());
+		output.accept(MSItems.BASILISK_HAT.get());
+		output.accept(MSItems.BASILISK_SHIRT.get());
+		output.accept(MSItems.BASILISK_PANTS.get());
+		output.accept(MSItems.BASILISK_SHOES.get());
 		output.accept(MSItems.HARLEQUIN_HAT.get());
 		output.accept(MSItems.HARLEQUIN_SHIRT.get());
 		output.accept(MSItems.HARLEQUIN_PANTS.get());

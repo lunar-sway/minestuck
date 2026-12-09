@@ -409,11 +409,14 @@ public class MinestuckItemModelProvider extends ItemModelProvider
 		simpleItem(MSItems.IRON_LASS_CHESTPLATE);
 		simpleItem(MSItems.IRON_LASS_SKIRT);
 		simpleItem(MSItems.IRON_LASS_SHOES);
-		
 		simpleItem(MSItems.CIRCUIT_BREAKER_MONITOR);
 		simpleItem(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES);
 		simpleItem(MSItems.CIRCUIT_BREAKER_CYBERSKIRT);
 		simpleItem(MSItems.CIRCUIT_BREAKER_CYBERSHOES);
+		simpleItem(MSItems.BASILISK_HAT);
+		simpleItem(MSItems.BASILISK_SHIRT);
+		simpleItem(MSItems.BASILISK_PANTS);
+		simpleItem(MSItems.BASILISK_SHOES);
 		
 		simpleItem(MSItems.PROSPIT_CIRCLET);
 		simpleItem(MSItems.PROSPIT_SHIRT);
