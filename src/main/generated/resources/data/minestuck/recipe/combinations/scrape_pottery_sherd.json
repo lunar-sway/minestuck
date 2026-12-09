@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:terracotta"
+  },
+  "input2": {
+    "item": "minecraft:iron_axe"
+  },
+  "mode": "or",
+  "output": "minecraft:scrape_pottery_sherd"
+}

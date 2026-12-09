@@ -4,7 +4,7 @@
     "item": "minecraft:beehive"
   },
   "input2": {
-    "item": "minecraft:honeycomb"
+    "item": "minecraft:paper"
   },
   "mode": "and",
   "output": "minecraft:bee_nest"
