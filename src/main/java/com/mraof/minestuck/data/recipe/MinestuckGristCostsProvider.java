@@ -18,6 +18,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.neoforged.neoforge.common.Tags;
+import org.checkerframework.checker.units.qual.A;
 
 import static com.mraof.minestuck.api.alchemy.GristTypes.*;
 
@@ -764,6 +765,10 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSKIRT.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.CIRCUIT_BREAKER_CYBERSHOES.get()).grist(BUILD, 2500).grist(COBALT, 500).grist(GOLD, 400).grist(RUST, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.BASILISK_HAT.get()).grist(BUILD, 1500).grist(AMETHYST, 150).grist(TAR, 350).grist(CHALK, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.BASILISK_SHIRT.get()).grist(BUILD, 1500).grist(AMETHYST, 150).grist(TAR, 350).grist(CHALK, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.BASILISK_PANTS.get()).grist(BUILD, 1500).grist(AMETHYST, 150).grist(TAR, 350).grist(CHALK, 50).build(recipeSaver);
+		GristCostRecipeBuilder.of(MSItems.BASILISK_SHOES.get()).grist(BUILD, 1500).grist(AMETHYST, 150).grist(TAR, 350).grist(CHALK, 50).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.PROSPIT_CIRCLET.get()).grist(CHALK, 30).grist(AMBER, 5).grist(QUARTZ, 1).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.PROSPIT_SHIRT.get()).grist(CHALK, 45).grist(AMBER, 5).grist(QUARTZ, 1).build(recipeSaver);
 		GristCostRecipeBuilder.of(MSItems.PROSPIT_PANTS.get()).grist(CHALK, 40).grist(AMBER, 5).grist(QUARTZ, 1).build(recipeSaver);
