@@ -1,0 +1,12 @@
+{
+  "type": "minestuck:source_grist_cost",
+  "grist_cost": {
+    "minestuck:rust": 3
+  },
+  "ingredient": {
+    "item": "minecraft:oxidized_copper_trapdoor"
+  },
+  "sources": [
+    "minecraft:copper_trapdoor"
+  ]
+}

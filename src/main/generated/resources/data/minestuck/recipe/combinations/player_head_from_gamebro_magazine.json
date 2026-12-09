@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:zombie_head"
+  },
+  "input2": {
+    "item": "minestuck:gamebro_magazine"
+  },
+  "mode": "or",
+  "output": "minecraft:player_head"
+}

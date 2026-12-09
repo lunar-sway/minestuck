@@ -110,20 +110,36 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.GOLD_ORE).input(Items.GOLD_INGOT).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.IRON_ORE).input(Items.IRON_INGOT).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.NETHER_QUARTZ_ORE).input(Items.QUARTZ).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.NETHER_GOLD_ORE).input(Items.GOLD_NUGGET).and().input(Items.NETHERRACK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.REDSTONE_ORE).input(Items.REDSTONE).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
+		//Deepslate ore blocks
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_COAL_ORE).input(Items.COAL).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_IRON_ORE).input(Items.IRON_INGOT).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_COPPER_ORE).input(Items.COPPER_INGOT).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_GOLD_ORE).input(Items.GOLD_INGOT).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_REDSTONE_ORE).input(Items.REDSTONE).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_EMERALD_ORE).input(Items.EMERALD).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_LAPIS_ORE).input(Items.LAPIS_LAZULI).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DEEPSLATE_DIAMOND_ORE).input(Items.DIAMOND).and().input(Items.DEEPSLATE).buildFor(consumer, Minestuck.MOD_ID);
 		//Ores
 		CombinationRecipeBuilder.of(Items.RAW_COPPER).input(Items.RAW_IRON).and().namedInput(Items.ORANGE_DYE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.RAW_GOLD).input(Items.PORKCHOP).and().namedInput(Items.LIGHTNING_ROD).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.RAW_IRON).input(Items.STONE).or().namedInput(Items.GRAY_DYE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.COPPER_INGOT).input(Items.GOLD_INGOT).or().input(Items.IRON_INGOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.QUARTZ).input(Items.IRON_INGOT).or().input(Items.NETHERRACK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.DIAMOND).input(Items.EMERALD).and().namedInput(Items.COAL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.DIAMOND).input(Items.EMERALD).and().namedInput(Items.LAPIS_LAZULI).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.EMERALD).input(Items.AMETHYST_SHARD).or().input(Items.GOLD_INGOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LAPIS_LAZULI).input(Items.QUARTZ).or().input(MSItems.WAND).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CHARCOAL).input(ItemTags.LOGS).and().input(Items.COAL).buildFor(consumer, Minestuck.MOD_ID);
 		//Construction Blocks
 		CombinationRecipeBuilder.of(Items.STONE_BRICKS).input(Items.STONE).and().input(Items.CRACKED_STONE_BRICKS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CRACKED_STONE_BRICKS).input(Items.COBBLESTONE).and().input(Items.STONE_BRICKS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.COBBLESTONE).input(Items.STONE).or().namedInput(Items.CRACKED_STONE_BRICKS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.COBBLESTONE).input(Items.STONE).or().namedInput(Items.GRAVEL).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.GRAVEL).input(ItemTags.SAND).and().input(Items.COBBLESTONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DIRT).input(Items.STONE).and().input(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GRAVEL).namedInput(ItemTags.SAND).and().input(Items.COBBLESTONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GRAVEL).namedInput(Tags.Items.COBBLESTONES).or().input(ItemTags.PICKAXES).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.STONE).input(Items.COBBLESTONE).and().namedInput(Items.CUT_SANDSTONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SANDSTONE).namedInput(Items.COBBLESTONE).or().namedInput(Items.CUT_SANDSTONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SANDSTONE).namedInput(Items.STONE).or().namedInput(Items.SAND).buildFor(consumer, Minestuck.MOD_ID);
@@ -148,6 +164,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.MOSSY_COBBLESTONE_WALL).input(Items.COBBLESTONE_WALL).or().namedInput(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MOSSY_COBBLESTONE_WALL).input(Items.COBBLESTONE_WALL).or().namedInput(Items.MOSSY_COBBLESTONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MOSSY_STONE_BRICKS).input(Items.STONE_BRICKS).or().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SAND).input(Items.GRAVEL).or().input(ItemTags.PICKAXES).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CLAY).input(Items.SAND).and().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.AMETHYST_CLUSTER).input(Items.POINTED_DRIPSTONE).or().input(Items.AMETHYST_SHARD).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CALCITE).input(Items.AMETHYST_SHARD).or().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
@@ -180,7 +197,11 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.CRACKED_DEEPSLATE_TILES).input(Items.TNT).or().input(Items.DEEPSLATE_TILES).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GLOW_ITEM_FRAME).input(Items.GOLDEN_CARROT).or().input(Items.ITEM_FRAME).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.AMETHYST_BLOCK).input(Items.GLASS).or().input(Items.PURPLE_DYE).buildFor(consumer, Minestuck.MOD_ID);
-		//miscellaneous
+		CombinationRecipeBuilder.of(Items.SMALL_AMETHYST_BUD).input(Items.AMETHYST_SHARD).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MEDIUM_AMETHYST_BUD).input(Items.SMALL_AMETHYST_BUD).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LARGE_AMETHYST_BUD).input(Items.MEDIUM_AMETHYST_BUD).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HONEY_BLOCK).input(Items.SLIME_BLOCK).or().input(Items.SUGAR).buildFor(consumer, Minestuck.MOD_ID);
+		//Miscellaneous
 		CombinationRecipeBuilder.of(Items.FURNACE).input(Items.COBBLESTONE).and().input(Items.COAL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.JUKEBOX).input(Items.NOTE_BLOCK).and().namedInput(Items.DIAMOND).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.JUKEBOX).input(Items.NOTE_BLOCK).and().namedInput(Tags.Items.MUSIC_DISCS).buildFor(consumer, Minestuck.MOD_ID);
@@ -212,9 +233,68 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.VERDANT_FROGLIGHT).input(Items.MAGMA_CREAM).or().input(Items.SNOW_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.OCHRE_FROGLIGHT).input(Items.MAGMA_CREAM).or().input(Items.GRASS_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ECHO_SHARD).input(Items.SCULK).or().input(Items.DIAMOND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SNOWBALL).input(Items.ENDER_PEARL).and().input(Items.SUGAR).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WIND_CHARGE).input(Items.FIRE_CHARGE).or().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BEE_NEST).input(Items.BEEHIVE).and().input(Items.PAPER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PLAYER_HEAD).input(Items.ZOMBIE_HEAD).or().namedInput(MSItems.GAMEBRO_MAGAZINE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PLAYER_HEAD).input(Items.ZOMBIE_HEAD).or().namedInput(MSItems.GAMEGRL_MAGAZINE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WATER_BUCKET).input(Items.BUCKET).or().namedInput(Items.ICE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WATER_BUCKET).input(Items.BUCKET).or().namedInput(Items.POINTED_DRIPSTONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LAVA_BUCKET).input(Items.WATER_BUCKET).or().input(Items.NETHERRACK).buildFor(consumer, Minestuck.MOD_ID);
+		//Banner patterns
+		CombinationRecipeBuilder.of(Items.GLOBE_BANNER_PATTERN).input(Items.PAPER).and().input(Items.DIRT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PIGLIN_BANNER_PATTERN).input(Items.PAPER).and().input(Items.PIGLIN_HEAD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FLOW_BANNER_PATTERN).input(Items.PAPER).and().input(Items.WIND_CHARGE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GUSTER_BANNER_PATTERN).input(Items.PAPER).and().input(Items.BREEZE_ROD).buildFor(consumer, Minestuck.MOD_ID);
+		//Music discs (records)
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_11).input(Items.MUSIC_DISC_CAT).or().input(Items.PLAYER_HEAD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_13).input(Items.MUSIC_DISC_CAT).or().input(Tags.Items.STONES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_BLOCKS).input(Items.MUSIC_DISC_CAT).or().input(Items.DIRT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_CAT).input(MSItems.BLANK_DISK).or().input(Items.COD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_CHIRP).input(Items.MUSIC_DISC_CAT).or().input(Items.FEATHER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_FAR).input(Items.MUSIC_DISC_CAT).or().input(Items.SHORT_GRASS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_MALL).input(Items.MUSIC_DISC_CAT).or().input(ItemTags.BEDS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_MELLOHI).input(Items.MUSIC_DISC_CAT).or().input(Items.MAGENTA_CARPET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_STAL).input(Items.MUSIC_DISC_CAT).or().input(Items.CHARCOAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_STRAD).input(Items.MUSIC_DISC_MALL).or().input(Tags.Items.DYES_WHITE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_WAIT).input(Items.MUSIC_DISC_CAT).or().input(Items.LEATHER_BOOTS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_WARD).input(Items.MUSIC_DISC_CAT).or().input(Items.JACK_O_LANTERN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_PIGSTEP).input(Items.MUSIC_DISC_CAT).or().input(Items.PORKCHOP).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_OTHERSIDE).input(Items.MUSIC_DISC_CAT).or().input(Items.GLOW_BERRIES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_RELIC).input(Items.MUSIC_DISC_CAT).or().input(Items.BRUSH).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_5).input(Items.MUSIC_DISC_CAT).or().input(Items.ECHO_SHARD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DISC_FRAGMENT_5).input(Items.MUSIC_DISC_5).or().input(ItemTags.AXES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_CREATOR).input(Items.MUSIC_DISC_CAT).or().input(Items.COPPER_INGOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_CREATOR_MUSIC_BOX).input(Items.MUSIC_DISC_CREATOR).or().input(ItemTags.AXES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUSIC_DISC_PRECIPICE).input(Items.MUSIC_DISC_CAT).or().input(Items.SNOW_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
+		//Sherds
+		CombinationRecipeBuilder.of(Items.ANGLER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.FISHING_ROD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ARCHER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.BOW).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ARMS_UP_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.ARMOR_STAND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BLADE_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_SWORD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BREWER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.GLASS_BOTTLE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BURN_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.FLINT_AND_STEEL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DANGER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.GUNPOWDER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FLOW_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.FLOW_BANNER_PATTERN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.EXPLORER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.MAP).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FRIEND_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GUSTER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.GUSTER_BANNER_PATTERN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HEART_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.BEETROOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HEARTBREAK_POTTERY_SHERD).input(Items.HEART_POTTERY_SHERD).or().input(Items.IRON_SWORD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HOWL_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.BONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MINER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_PICKAXE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MOURNER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.SCULK_CATALYST).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PLENTY_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.CHEST).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PRIZE_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.DIAMOND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SCRAPE_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.IRON_AXE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHEAF_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.WHEAT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHELTER_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SKULL_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.WITHER_SKELETON_SKULL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SNORT_POTTERY_SHERD).input(Items.TERRACOTTA).or().input(Items.SNIFFER_EGG).buildFor(consumer, Minestuck.MOD_ID);
 		//Plants
 		CombinationRecipeBuilder.of(Items.GRASS_BLOCK).input(Items.DIRT).and().namedInput(Items.SHORT_GRASS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GRASS_BLOCK).input(Items.DIRT).and().namedInput(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PODZOL).input(Items.GRASS_BLOCK).and().input(Items.SPRUCE_SAPLING).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MUD).input(Items.DIRT).and().namedInput(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MYCELIUM).input(Items.GRASS_BLOCK).and().input(Tags.Items.MUSHROOMS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CACTUS).input(Items.SAND).and().input(Items.SHORT_GRASS).buildFor(consumer, Minestuck.MOD_ID);
@@ -222,7 +302,6 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.DEAD_BUSH).input(Items.SAND).or().namedInput(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.LILY_PAD).input(ItemTags.LEAVES).or().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.VINE).input(ItemTags.LEAVES).and().input(Items.LADDER).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.ROSE_BUSH).input(Items.LARGE_FERN).or().input(Items.POPPY).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SUGAR_CANE).input(Items.BAMBOO).and().input(Items.SUGAR).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.AZALEA).input(Items.ROOTED_DIRT).or().input(Items.OAK_SAPLING).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.FLOWERING_AZALEA).input(ItemTags.FLOWERS).and().input(Items.AZALEA).buildFor(consumer, Minestuck.MOD_ID);
@@ -240,9 +319,61 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.MANGROVE_ROOTS).input(Items.HANGING_ROOTS).and().input(Items.STICK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SCULK).input(Items.MOSS_BLOCK).or().input(Items.SOUL_SOIL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SCULK_VEIN).input(Items.SCULK).and().input(Items.GLOW_LICHEN).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.SCULK_CATALYST).input(Items.SCULK).or().input(Items.SPAWNER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SCULK_CATALYST).input(Items.SCULK).or().namedInput(Items.SPAWNER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SCULK_CATALYST).input(Items.SCULK).and().namedInput(Items.EXPERIENCE_BOTTLE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SCULK_SENSOR).input(Items.SCULK).and().input(Items.STRING).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SCULK_SHRIEKER).input(Items.SCULK_SENSOR).or().input(Items.BELL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHORT_GRASS).namedInput(Items.GRASS_BLOCK).or().input(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHORT_GRASS).namedInput(MSItems.PETRIFIED_GRASS).or().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.TALL_GRASS).input(Items.SHORT_GRASS).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FERN).input(Items.SHORT_GRASS).or().input(Items.PODZOL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LARGE_FERN).namedInput(Items.FERN).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LARGE_FERN).namedInput(Items.TALL_GRASS).or().input(Items.PODZOL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BAMBOO).input(Items.STICK).and().input(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.KELP).input(Items.SUGAR_CANE).and().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SEAGRASS).input(Items.SHORT_GRASS).and().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SEA_PICKLE).input(ItemTags.SMALL_FLOWERS).and().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.RED_MUSHROOM).namedInput(Items.POPPY).or().input(Items.SCULK).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.RED_MUSHROOM).namedInput(Items.BROWN_MUSHROOM).and().input(Items.REDSTONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BROWN_MUSHROOM).namedInput(Items.DANDELION).or().input(Items.SCULK).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BROWN_MUSHROOM).namedInput(Items.RED_MUSHROOM).and().input(Items.TERRACOTTA).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WARPED_FUNGUS).input(Items.BROWN_MUSHROOM).and().input(Items.NETHER_WART).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CRIMSON_FUNGUS).input(Items.RED_MUSHROOM).and().input(Items.NETHER_WART).buildFor(consumer, Minestuck.MOD_ID);
+		//Saplings
+		CombinationRecipeBuilder.of(Items.OAK_SAPLING).input(ItemTags.SAPLINGS).or().input(Items.SHORT_GRASS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BIRCH_SAPLING).input(Items.OAK_SAPLING).and().input(Items.FEATHER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SPRUCE_SAPLING).input(Items.OAK_SAPLING).or().input(Items.SNOWBALL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.JUNGLE_SAPLING).input(Items.OAK_SAPLING).and().input(Items.VINE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MANGROVE_PROPAGULE).input(Items.JUNGLE_SAPLING).or().input(Items.MUD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CHERRY_SAPLING).input(Items.SPRUCE_SAPLING).and().input(Items.PINK_PETALS).buildFor(consumer, Minestuck.MOD_ID);
+		//Flowers
+		CombinationRecipeBuilder.of(Items.DANDELION).input(Items.POPPY).and().input(Items.GOLD_INGOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.POPPY).input(Items.FLOWER_POT).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BLUE_ORCHID).input(Items.POPPY).and().input(Tags.Items.DYES_LIGHT_BLUE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ALLIUM).input(Items.POPPY).and().input(Tags.Items.DYES_PURPLE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.AZURE_BLUET).input(Items.POPPY).and().input(Tags.Items.DYES_WHITE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.RED_TULIP).input(Items.WHITE_TULIP).and().input(Tags.Items.DYES_RED).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ORANGE_TULIP).input(Items.WHITE_TULIP).and().input(Tags.Items.DYES_ORANGE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WHITE_TULIP).input(Items.POPPY).or().input(Items.FERMENTED_SPIDER_EYE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PINK_TULIP).input(Items.WHITE_TULIP).and().input(Tags.Items.DYES_PINK).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.OXEYE_DAISY).input(Items.SUNFLOWER).or().input(Items.PISTON).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CORNFLOWER).input(Items.POPPY).and().input(Tags.Items.DYES_BLUE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LILY_OF_THE_VALLEY).input(Items.POPPY).or().input(Items.SPIDER_EYE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WITHER_ROSE).input(Items.POPPY).and().input(Items.WITHER_SKELETON_SKULL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PINK_PETALS).input(Items.POPPY).and().input(Items.PINK_CARPET).buildFor(consumer, Minestuck.MOD_ID);
+		//Flowers (Tall)
+		CombinationRecipeBuilder.of(Items.SUNFLOWER).input(Items.DANDELION).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.LILAC).input(Items.ALLIUM).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ROSE_BUSH).namedInput(Items.LARGE_FERN).or().input(Items.POPPY).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ROSE_BUSH).namedInput(Items.POPPY).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PEONY).input(Items.PINK_TULIP).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		//Crops
+		CombinationRecipeBuilder.of(Items.WHEAT_SEEDS).input(Items.WHEAT).or().input(ItemTags.SAPLINGS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.COCOA_BEANS).input(Items.WHEAT_SEEDS).or().input(Items.JUNGLE_LOG).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BEETROOT_SEEDS).input(Items.POTATO).or().input(Items.WHEAT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PUMPKIN_SEEDS).input(Items.MELON_SEEDS).or().input(Items.BONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MELON_SEEDS).input(Items.WHEAT_SEEDS).and().input(Items.WET_SPONGE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SWEET_BERRIES).input(Items.MELON_SLICE).and().input(ItemTags.LEAVES).buildFor(consumer, Minestuck.MOD_ID);
 		//Transport
 		CombinationRecipeBuilder.of(Items.MINECART).input(ItemTags.BOATS).or().input(Items.RAIL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CHEST_MINECART).input(Items.MINECART).and().input(Items.CHEST).buildFor(consumer, Minestuck.MOD_ID);
@@ -270,14 +401,17 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.REDSTONE_TORCH).input(Items.GUNPOWDER).or().namedInput(ItemTags.WOODEN_BUTTONS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.REDSTONE_TORCH).input(Items.GUNPOWDER).or().namedInput(ItemTags.WOODEN_PRESSURE_PLATES).buildFor(consumer, Minestuck.MOD_ID);
 		//Nether
-		CombinationRecipeBuilder.of(Items.NETHERRACK).input(Items.COBBLESTONE).and().input(Items.LAVA_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.NETHERRACK).input(Items.COBBLESTONE).and().namedInput(Items.LAVA_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.NETHERRACK).input(Items.COBBLESTONE).or().namedInput(Items.CAMPFIRE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SOUL_SAND).input(ItemTags.SAND).or().input(Items.NETHER_WART).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SOUL_SOIL).input(Items.DIRT).or().input(Items.NETHER_WART).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BLACKSTONE).input(Items.STONE).or().namedInput(Items.BLACK_DYE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GILDED_BLACKSTONE).input(Items.BLACKSTONE).and().input(Items.GOLD_NUGGET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BASALT).input(Items.LAVA_BUCKET).or().namedInput(Items.QUARTZ_PILLAR).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BASALT).input(Items.LAVA_BUCKET).or().namedInput(Items.PURPUR_PILLAR).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CRYING_OBSIDIAN).input(Items.OBSIDIAN).or().namedInput(Items.GHAST_TEAR).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.NETHER_WART).input(Items.RED_MUSHROOM).and().input(Items.SOUL_SAND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.NETHER_WART).namedInput(Items.RED_MUSHROOM).and().input(Items.SOUL_SAND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.NETHER_WART).namedInput(Items.WHEAT).and().input(Items.NETHERRACK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.NETHER_BRICKS).input(Items.NETHERRACK).and().namedInput(Items.BRICKS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.NETHER_BRICKS).input(Items.NETHERRACK).and().namedInput(Items.BRICK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.NETHER_BRICK).namedInput(Items.NETHERRACK).or().input(Items.BRICK).buildFor(consumer, Minestuck.MOD_ID);
@@ -305,14 +439,17 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.BLAZE_POWDER).input(Items.REDSTONE).or().namedInput(Items.LAVA_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BLAZE_POWDER).input(Items.REDSTONE).or().namedInput(Items.NETHERRACK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ANCIENT_DEBRIS).input(MSItems.STEEL_BEAM).and().input(MSItems.RAW_URANIUM).buildFor(consumer, Minestuck.MOD_ID);
-		//food
+		CombinationRecipeBuilder.of(Items.NETHER_SPROUTS).input(Items.WARPED_ROOTS).or().input(Items.SHEARS).buildFor(consumer, Minestuck.MOD_ID);
+		//Food
 		CombinationRecipeBuilder.of(Items.APPLE).namedInput(Items.OAK_SAPLING).and().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.APPLE).namedInput(Items.OAK_LEAVES).and().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GOLDEN_APPLE).input(Items.APPLE).and().namedInput(Items.GOLD_INGOT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GOLDEN_APPLE).input(Items.APPLE).and().namedInput(Items.GOLD_NUGGET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ENCHANTED_GOLDEN_APPLE).input(Items.APPLE).and().input(Items.GOLD_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.POTATO).input(Items.CARROT).and().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.CARROT).input(Items.POTATO).or().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.POTATO).namedInput(Items.CARROT).and().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.POTATO).namedInput(Items.APPLE).or().input(Items.DIRT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CARROT).namedInput(Items.POTATO).or().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CARROT).input(Items.WHEAT_SEEDS).or().namedInput(Items.SPIDER_EYE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.MELON).input(Items.PUMPKIN).or().input(MSBlocks.STRAWBERRY).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.PUMPKIN).input(Items.MELON).and().input(Items.CARROT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SUGAR).input(Items.COOKIE).and().input(Items.REDSTONE).buildFor(consumer, Minestuck.MOD_ID);
@@ -322,9 +459,11 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.CHICKEN).input(Items.ROTTEN_FLESH).or().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.POISONOUS_POTATO).input(Items.POTATO).or().input(Items.PUFFERFISH).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.FERMENTED_SPIDER_EYE).input(Items.SPIDER_EYE).or().input(Items.ROTTEN_FLESH).buildFor(consumer, Minestuck.MOD_ID);
-		//end
+		CombinationRecipeBuilder.of(Items.HONEYCOMB).input(Items.HONEY_BOTTLE).and().input(MSItems.PLUTONIUM_CORE).buildFor(consumer, Minestuck.MOD_ID);
+		//End
 		CombinationRecipeBuilder.of(Items.END_STONE).input(Items.STONE).and().input(Items.ENDER_PEARL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.DRAGON_EGG).input(Items.ENDER_EYE).and().input(Items.EGG).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.DRAGON_HEAD).input(Items.WITHER_SKELETON_SKULL).and().input(Items.PHANTOM_MEMBRANE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ENDER_EYE).input(Items.ENDER_PEARL).and().input(Items.BLAZE_POWDER).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CHORUS_FLOWER).input(ItemTags.SMALL_FLOWERS).and().input(Items.CHORUS_FRUIT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ELYTRA).namedInput(Items.FEATHER).or().input(Items.CHORUS_FRUIT).buildFor(consumer, Minestuck.MOD_ID);
@@ -345,7 +484,11 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.TRIDENT).namedInput(Items.PRISMARINE_SHARD).and().input(MSItems.FORK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.TURTLE_HELMET).namedInput(Items.IRON_HELMET).or().input(Items.SEAGRASS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SPYGLASS).namedInput(Items.SPIDER_EYE).or().input(Items.OBSERVER).buildFor(consumer, Minestuck.MOD_ID);
-		//watery stuff
+		CombinationRecipeBuilder.of(Items.CHAINMAIL_HELMET).input(Items.IRON_HELMET).and().input(Items.CHAIN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CHAINMAIL_CHESTPLATE).input(Items.IRON_CHESTPLATE).and().input(Items.CHAIN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CHAINMAIL_LEGGINGS).input(Items.IRON_LEGGINGS).and().input(Items.CHAIN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.CHAINMAIL_BOOTS).input(Items.IRON_BOOTS).and().input(Items.CHAIN).buildFor(consumer, Minestuck.MOD_ID);
+		//Watery stuff
 		CombinationRecipeBuilder.of(Items.BUCKET).input(Items.BOWL).or().namedInput(Items.IRON_INGOT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.WET_SPONGE).input(Items.WATER_BUCKET).and().namedInput(Items.SPONGE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.WET_SPONGE).input(Items.WATER_BUCKET).and().namedInput(Items.YELLOW_WOOL).buildFor(consumer, Minestuck.MOD_ID);
@@ -366,13 +509,48 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.INK_SAC).input(ItemTags.FISHES).and().input(Items.BLACK_DYE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.PACKED_ICE).input(Items.ICE).or().input(Items.CHEST).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BLUE_ICE).input(Items.BLUE_DYE).and().input(Items.ICE).buildFor(consumer, Minestuck.MOD_ID);
-		//Mob loot
+		//Coral
+		CombinationRecipeBuilder.of(Items.TUBE_CORAL).input(Items.SEAGRASS).and().input(Items.BLUE_CONCRETE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BRAIN_CORAL).input(Items.SEAGRASS).and().input(Items.PINK_CONCRETE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BUBBLE_CORAL).input(Items.SEAGRASS).and().input(Items.MAGENTA_CONCRETE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FIRE_CORAL).input(Items.SEAGRASS).and().input(Items.RED_CONCRETE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HORN_CORAL).input(Items.SEAGRASS).and().input(Items.YELLOW_CONCRETE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.TUBE_CORAL_BLOCK).input(Items.TUBE_CORAL).and().input(Tags.Items.STONES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BRAIN_CORAL_BLOCK).input(Items.BRAIN_CORAL).and().input(Tags.Items.STONES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BUBBLE_CORAL_BLOCK).input(Items.BUBBLE_CORAL).and().input(Tags.Items.STONES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FIRE_CORAL_BLOCK).input(Items.FIRE_CORAL).and().input(Tags.Items.STONES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HORN_CORAL_BLOCK).input(Items.HORN_CORAL).and().input(Tags.Items.STONES).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.TUBE_CORAL_FAN).input(Items.TUBE_CORAL).and().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BRAIN_CORAL_FAN).input(Items.BRAIN_CORAL).and().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BUBBLE_CORAL_FAN).input(Items.BUBBLE_CORAL).and().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FIRE_CORAL_FAN).input(Items.FIRE_CORAL).and().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.HORN_CORAL_FAN).input(Items.HORN_CORAL).and().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
+		//Monster loot
 		CombinationRecipeBuilder.of(Items.SKELETON_SKULL).input(Items.WITHER_SKELETON_SKULL).and().namedInput(Items.BONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SKELETON_SKULL).input(Items.WITHER_SKELETON_SKULL).and().namedInput(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ZOMBIE_HEAD).input(Items.SKELETON_SKULL).or().input(Items.ROTTEN_FLESH).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.CREEPER_HEAD).input(Items.VINE).or().input(Items.GUNPOWDER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PIGLIN_HEAD).input(Items.ZOMBIE_HEAD).or().input(Items.CARROT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BONE).input(Items.STICK).or().input(Items.SKELETON_SKULL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GHAST_TEAR).input(Items.PHANTOM_MEMBRANE).and().input(Items.GUNPOWDER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BREEZE_ROD).input(Items.WIND_CHARGE).and().input(Items.BLAZE_ROD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.STRING).input(Items.KELP).or().input(Items.SPIDER_EYE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SPIDER_EYE).input(Items.ENDER_EYE).and().input(Items.REDSTONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SLIME_BALL).input(Items.MOSS_BLOCK).and().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.GUNPOWDER).input(Items.REDSTONE).and().input(Items.CHARCOAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.ENDER_PEARL).input(Items.SLIME_BALL).and().input(Items.ECHO_SHARD).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.PHANTOM_MEMBRANE).input(Items.LEATHER).and().input(Items.ENDER_PEARL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.SHULKER_SHELL).input(Items.POPPED_CHORUS_FRUIT).and().input(ItemTags.HEAD_ARMOR).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.WITHER_SKELETON_SKULL).input(Items.BONE).and().input(Items.COAL).buildFor(consumer, Minestuck.MOD_ID);
+		//Animal loot
+		CombinationRecipeBuilder.of(Items.ARMADILLO_SCUTE).input(Items.TURTLE_SCUTE).or().input(Items.SAND).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.TURTLE_SCUTE).input(Items.TURTLE_EGG).or().input(Items.LEATHER).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.RABBIT).input(Items.ROTTEN_FLESH).or().input(Items.RABBIT_FOOT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.RABBIT_FOOT).input(Items.SPIDER_EYE).or().input(Items.CARROT).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MUTTON).input(Items.ROTTEN_FLESH).or().input(ItemTags.WOOL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.EGG).input(Items.FEATHER).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.FEATHER).input(MSItems.FAN).or().input(Items.CHICKEN).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MILK_BUCKET).input(Items.WATER_BUCKET).and().input(MSItems.CHALK).buildFor(consumer, Minestuck.MOD_ID);
 
 		/////////////////	MINESTUCK	\\\\\\\\\\\\\\\\\
 		

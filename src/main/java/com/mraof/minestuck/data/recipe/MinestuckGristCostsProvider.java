@@ -91,6 +91,7 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.NETHERRACK).grist(BUILD, 1).grist(TAR, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.OBSIDIAN).grist(BUILD, 6).grist(COBALT, 6).grist(TAR, 16).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.PUMPKIN).grist(AMBER, 12).grist(CAULK, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.CARVED_PUMPKIN).grist(AMBER, 9).grist(CAULK, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BAMBOO).grist(BUILD, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.STRIPPED_BAMBOO_BLOCK).source(Items.BAMBOO_BLOCK).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.MUSHROOM_STEM).grist(BUILD, 4).grist(IODINE, 3).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -118,26 +119,32 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.FIRE_CORAL).grist(COBALT, 2).grist(GARNET, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BRAIN_CORAL).grist(COBALT, 2).grist(GARNET, 3).grist(CHALK, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BUBBLE_CORAL).grist(COBALT, 2).grist(AMBER, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.HORN_CORAL).grist(AMBER, 4).grist(GARNET, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.TUBE_CORAL_FAN).grist(COBALT, 1).grist(AMETHYST, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.FIRE_CORAL_FAN).grist(COBALT, 1).grist(GARNET, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BRAIN_CORAL_FAN).grist(COBALT, 1).grist(GARNET, 3).grist(CHALK, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BUBBLE_CORAL_FAN).grist(COBALT, 1).grist(AMBER, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.HORN_CORAL_FAN).grist(AMBER, 4).grist(GARNET, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.TUBE_CORAL_BLOCK).grist(BUILD, 2).grist(COBALT, 2).grist(AMETHYST, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.FIRE_CORAL_BLOCK).grist(BUILD, 2).grist(COBALT, 2).grist(GARNET, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BRAIN_CORAL_BLOCK).grist(BUILD, 2).grist(COBALT, 2).grist(GARNET, 3).grist(CHALK, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.BUBBLE_CORAL_BLOCK).grist(BUILD, 2).grist(COBALT, 2).grist(AMBER, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.HORN_CORAL_BLOCK).grist(BUILD, 2).grist(AMBER, 4).grist(GARNET, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_TUBE_CORAL).grist(BUILD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_FIRE_CORAL).grist(BUILD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_BRAIN_CORAL).grist(BUILD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_BUBBLE_CORAL).grist(BUILD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.DEAD_HORN_CORAL).grist(BUILD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_TUBE_CORAL_FAN).grist(BUILD, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_FIRE_CORAL_FAN).grist(BUILD, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_BRAIN_CORAL_FAN).grist(BUILD, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_BUBBLE_CORAL_FAN).grist(BUILD, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.DEAD_HORN_CORAL_FAN).grist(BUILD, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_TUBE_CORAL_BLOCK).grist(BUILD, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_FIRE_CORAL_BLOCK).grist(BUILD, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_BRAIN_CORAL_BLOCK).grist(BUILD, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DEAD_BUBBLE_CORAL_BLOCK).grist(BUILD, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.DEAD_HORN_CORAL_BLOCK).grist(BUILD, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//End
 		GristCostRecipeBuilder.of(Items.DRAGON_EGG).grist(URANIUM, 800).grist(TAR, 800).grist(ZILLIUM, 10).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -209,6 +216,7 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.SCULK_CATALYST).grist(TAR, 24).grist(IODINE, 4).grist(AMETHYST, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.SCULK_SENSOR).grist(TAR, 16).grist(GARNET, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.SCULK_SHRIEKER).grist(TAR, 22).grist(RUST, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.BEE_NEST).grist(BUILD, 15).grist(AMBER, 6).grist(GOLD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Animal drops
 		GristCostRecipeBuilder.of(Items.FEATHER).grist(CHALK, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -230,6 +238,7 @@ public final class MinestuckGristCostsProvider
 		SourceGristCostBuilder.of(Items.PUFFERFISH_BUCKET).source(Items.PUFFERFISH).source(Items.WATER_BUCKET).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.MUTTON).grist(IODINE, 10).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.RABBIT).grist(IODINE, 8).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.ARMADILLO_SCUTE).grist(IODINE, 6).grist(SHALE, 5).grist(COBALT, 3).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Monster drops
 		GristCostRecipeBuilder.of(Items.ROTTEN_FLESH).grist(RUST, 1).grist(IODINE, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -245,8 +254,10 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.WITHER_SKELETON_SKULL).grist(URANIUM, 35).grist(TAR, 48).grist(DIAMOND, 16).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DRAGON_HEAD).grist(URANIUM, 25).grist(TAR, 70).grist(ZILLIUM, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.PLAYER_HEAD).grist(ARTIFACT, 10).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.PIGLIN_HEAD).grist(CHALK, 18).grist(RUST, 6).grist(GOLD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.SHULKER_SHELL).grist(BUILD, 2500).grist(DIAMOND, 250).grist(URANIUM, 500).grist(MERCURY, 200).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.PHANTOM_MEMBRANE).grist(CAULK, 26).grist(SULFUR, 8).grist(MERCURY, 12).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.BREEZE_ROD).grist(GristTypes.DIAMOND, 50).grist(COBALT, 20).grist(MARBLE, 20).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Nether
 		GristCostRecipeBuilder.of(Items.SOUL_SAND).grist(BUILD, 2).grist(SULFUR, 5).grist(CAULK, 3).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -303,6 +314,24 @@ public final class MinestuckGristCostsProvider
 		SourceGristCostBuilder.of(Items.GRAY_CONCRETE).source(Items.GRAY_CONCRETE_POWDER).grist(COBALT, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.PINK_CONCRETE).source(Items.PINK_CONCRETE_POWDER).grist(COBALT, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
+		//Shulker boxes
+		SourceGristCostBuilder.of(Items.BLACK_SHULKER_BOX).source(Items.BLACK_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.BLUE_SHULKER_BOX).source(Items.BLUE_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.BROWN_SHULKER_BOX).source(Items.BROWN_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.CYAN_SHULKER_BOX).source(Items.CYAN_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.GRAY_SHULKER_BOX).source(Items.GRAY_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.GREEN_SHULKER_BOX).source(Items.GREEN_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.LIGHT_BLUE_SHULKER_BOX).source(Items.LIGHT_BLUE_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.LIGHT_GRAY_SHULKER_BOX).source(Items.LIGHT_GRAY_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.LIME_SHULKER_BOX).source(Items.LIME_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.MAGENTA_SHULKER_BOX).source(Items.MAGENTA_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.ORANGE_SHULKER_BOX).source(Items.ORANGE_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.PINK_SHULKER_BOX).source(Items.PINK_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.PURPLE_SHULKER_BOX).source(Items.PURPLE_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.RED_SHULKER_BOX).source(Items.RED_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.WHITE_SHULKER_BOX).source(Items.WHITE_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.YELLOW_SHULKER_BOX).source(Items.YELLOW_DYE).source(Items.SHULKER_BOX).buildFor(recipeSaver, Minestuck.MOD_ID);
+		
 		//Misc.
 		GristCostRecipeBuilder.of(Items.WRITABLE_BOOK).grist(CHALK, 16).grist(IODINE, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.ENCHANTED_BOOK).grist(URANIUM, 8).grist(QUARTZ, 1).grist(DIAMOND, 4).grist(RUBY, 4).grist(CHALK, 16).grist(IODINE, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -330,6 +359,15 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.EXPOSED_COPPER).grist(SHALE, 81).grist(RUST, 1).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.WEATHERED_COPPER).grist(SHALE, 81).grist(RUST, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.OXIDIZED_COPPER).grist(SHALE, 81).grist(RUST, 3).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.EXPOSED_COPPER_DOOR).grist(RUST, 1).source(Items.COPPER_DOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.WEATHERED_COPPER_DOOR).grist(RUST, 2).source(Items.COPPER_DOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.OXIDIZED_COPPER_DOOR).grist(RUST, 3).source(Items.COPPER_DOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.EXPOSED_COPPER_TRAPDOOR).grist(RUST, 1).source(Items.COPPER_TRAPDOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.WEATHERED_COPPER_TRAPDOOR).grist(RUST, 2).source(Items.COPPER_TRAPDOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.OXIDIZED_COPPER_TRAPDOOR).grist(RUST, 3).source(Items.COPPER_TRAPDOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.CHIPPED_ANVIL).grist(RUST, 186).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.DAMAGED_ANVIL).grist(RUST, 93).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(ItemTags.DECORATED_POT_SHERDS).source(Items.BRICK).multiplier(4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Music Discs
 		GristCostRecipeBuilder.of(Items.MUSIC_DISC_11).grist(BUILD, 10).grist(CAULK, 5).grist(TAR, 2).grist(MERCURY, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -346,7 +384,37 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.MUSIC_DISC_WARD).grist(BUILD, 15).grist(CAULK, 8).grist(IODINE, 5).grist(GOLD, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.MUSIC_DISC_PIGSTEP).grist(BUILD, 20).grist(CAULK, 12).grist(SULFUR, 7).grist(GOLD, 3).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.MUSIC_DISC_RELIC).grist(BUILD, 20).grist(MARBLE, 12).grist(RUST, 3).grist(SHALE, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.MUSIC_DISC_CREATOR).grist(BUILD, 15).grist(RUST, 8).grist(AMBER, 5).grist(SULFUR, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.MUSIC_DISC_CREATOR_MUSIC_BOX).grist(BUILD, 15).grist(IODINE, 8).grist(AMBER, 5).grist(SULFUR, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.MUSIC_DISC_OTHERSIDE).grist(BUILD, 15).grist(GristTypes.QUARTZ, 8).grist(COBALT, 5).grist(URANIUM, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.MUSIC_DISC_PRECIPICE).grist(BUILD, 15).grist(MERCURY, 8).grist(RUST, 5).grist(GristTypes.QUARTZ, 5).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DISC_FRAGMENT_5).grist(BUILD, 25).grist(TAR, 15).grist(QUARTZ, 8).grist(DIAMOND, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
+		
+		//Armor trims
+		SourceGristCostBuilder.of(Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE).grist(SHALE, 81).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(CAULK, 3).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE).grist(GristTypes.DIAMOND, 50).grist(COBALT, 20).grist(MARBLE, 20).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.HOST_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(SHALE, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(SHALE, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 1).grist(TAR, 1).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.SENTRY_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(SHALE, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(SHALE, 4).grist(AMETHYST, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 12).grist(COBALT, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.VEX_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.WARD_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(SHALE, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.WILD_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		//Not actually an armor trim
+		SourceGristCostBuilder.of(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE).grist(BUILD, 1).grist(TAR, 1).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		
+		//Banner patterns
+		GristCostRecipeBuilder.of(Items.FLOW_BANNER_PATTERN).grist(BUILD, 120).grist(MARBLE, 17).grist(GristTypes.DIAMOND, 13).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.GUSTER_BANNER_PATTERN).grist(BUILD, 120).grist(MARBLE, 13).grist(GristTypes.DIAMOND, 17).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Liquid Buckets
 		ContainerGristCostBuilder.of(Items.WATER_BUCKET).grist(COBALT, 4).buildFor(recipeSaver, Minestuck.MOD_ID);
