@@ -235,7 +235,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.ECHO_SHARD).input(Items.SCULK).or().input(Items.DIAMOND).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SNOWBALL).input(Items.ENDER_PEARL).and().input(Items.SUGAR).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.WIND_CHARGE).input(Items.FIRE_CHARGE).or().input(MSItems.FAN).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.BEE_NEST).input(Items.BEEHIVE).and().input(Items.HONEYCOMB).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.BEE_NEST).input(Items.BEEHIVE).and().input(Items.PAPER).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.PLAYER_HEAD).input(Items.ZOMBIE_HEAD).or().namedInput(MSItems.GAMEBRO_MAGAZINE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.PLAYER_HEAD).input(Items.ZOMBIE_HEAD).or().namedInput(MSItems.GAMEGRL_MAGAZINE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.WATER_BUCKET).input(Items.BUCKET).or().namedInput(Items.ICE).buildFor(consumer, Minestuck.MOD_ID);
