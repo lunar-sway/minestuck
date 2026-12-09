@@ -6,8 +6,10 @@ import com.mraof.minestuck.Minestuck;
 import com.mraof.minestuck.MinestuckConfig;
 import com.mraof.minestuck.block.machine.EditmodeDestroyable;
 import com.mraof.minestuck.block.machine.MachineBlock;
+import com.mraof.minestuck.client.ClientScreenShake;
 import com.mraof.minestuck.client.renderer.SelectedPreviewRenderer;
 import com.mraof.minestuck.client.util.MSKeyHandler;
+import com.mraof.minestuck.network.editmode.CursorSoundPacket;
 import com.mraof.minestuck.network.editmode.EditmodeBroadcastPackets;
 import com.mraof.minestuck.network.editmode.EditmodeDragPackets;
 import com.mraof.minestuck.player.ClientPlayerData;
@@ -68,6 +70,9 @@ public class ClientEditToolDrag
 	private static boolean wasPreviewingCopy = false;
 	private static Boolean clickModeActiveIsCopy = null; // null = no click-mode session pending; false = move armed; true = copy armed
 	private static final RandomSource PREVIEW_RANDOM = RandomSource.create();
+	private static BlockPos lastCursorPos = null;
+	private static final int BULK_PLACE_THRESHOLD = 16;
+	private static int lastCursorSoundTick = 0;
 	
 	@SubscribeEvent
 	public static void onClientTick(ClientTickEvent.Pre event)
@@ -195,6 +200,7 @@ public class ClientEditToolDrag
 		
 		PacketDistributor.sendToServer(new EditmodeDragPackets.Reset(true));
 		cap.resetDragTools();
+		lastCursorPos = null;
 	}
 	
 	/**
@@ -210,6 +216,7 @@ public class ClientEditToolDrag
 		BlockHitResult blockHit = getPlayerPOVHitResult(player.level(), player);
 		if (blockHit.getType() == BlockHitResult.Type.BLOCK)
 		{
+			lastCursorPos = null;
 			cap.beginDragTools(targetTool, blockHit, player);
 			return true;
 		}
@@ -229,6 +236,20 @@ public class ClientEditToolDrag
 	private static void updateDragPosition(EditTools.ToolMode targetTool, EditTools cap, Player player, boolean isActive)
 	{
 		cap.setEditPos2(getSelectionEndPoint(player, cap.getEditReachDistance(), targetTool == EditTools.ToolMode.REVISE));
+		BlockPos newPos = cap.getEditPos2();
+		
+		if(newPos != null && !newPos.equals(lastCursorPos)
+				&& player.tickCount - lastCursorSoundTick >= 3)
+		{
+			boolean filled = lastCursorPos != null;
+			player.playSound((filled
+					? MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED
+					: MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY).get(), 0.5f, 1.0f);
+			PacketDistributor.sendToServer(new CursorSoundPacket(newPos, filled));
+			lastCursorPos = newPos;
+			lastCursorSoundTick = player.tickCount;
+		}
+		
 		PacketDistributor.sendToServer(new EditmodeDragPackets.Cursor(isActive, cap.getEditPos1(), cap.getEditPos2()));
 		broadcastDragBox(targetTool, isActive, cap.getEditPos1(), cap.getEditPos2());
 	}
@@ -256,15 +277,30 @@ public class ClientEditToolDrag
 	 */
 	private static void finishDragging(EditTools.ToolMode targetTool, EditTools cap, Player player)
 	{
+		BlockPos pos1 = cap.getEditPos1();
+		BlockPos pos2 = cap.getEditPos2();
+		
 		if(targetTool == EditTools.ToolMode.REVISE)
-			PacketDistributor.sendToServer(new EditmodeDragPackets.Fill(false, cap.getEditPos1(), cap.getEditPos2(), cap.getEditTraceHit(), cap.getEditTraceDirection()));
+			PacketDistributor.sendToServer(new EditmodeDragPackets.Fill(false, pos1, pos2, cap.getEditTraceHit(), cap.getEditTraceDirection()));
 		else
-			PacketDistributor.sendToServer(new EditmodeDragPackets.Destroy(false, cap.getEditPos1(), cap.getEditPos2(), cap.getEditTraceHit(), cap.getEditTraceDirection()));
-		playSoundAndSetParticles(player, targetTool == EditTools.ToolMode.REVISE, cap.getEditPos1(), cap.getEditPos2());
+			PacketDistributor.sendToServer(new EditmodeDragPackets.Destroy(false, pos1, pos2, cap.getEditTraceHit(), cap.getEditTraceDirection()));
 		
+		if(targetTool == EditTools.ToolMode.REVISE && pos1 != null && pos2 != null)
+		{
+			int volume = (Math.abs(pos1.getX() - pos2.getX()) + 1)
+					* (Math.abs(pos1.getY() - pos2.getY()) + 1)
+					* (Math.abs(pos1.getZ() - pos2.getZ()) + 1);
+			if(volume >= BULK_PLACE_THRESHOLD)
+			{
+				ClientScreenShake.shake(0.5f, 10);
+				player.playSound(MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), 1.0f, 1.0f);
+			}
+		}
+		
+		playSoundAndSetParticles(player, targetTool == EditTools.ToolMode.REVISE, pos1, pos2);
 		broadcastDragBox(targetTool, false, null, null);
-		
 		cap.resetDragTools();
+		lastCursorPos = null;
 	}
 	
 	public static boolean isValidDragToolOrNull(EditTools.ToolMode toolMode) { return toolMode == null || isValidDragTool(toolMode); }
@@ -511,6 +547,7 @@ public class ClientEditToolDrag
 			double diagonal = Math.sqrt((double) ClientSelectionCache.getSizeX() * ClientSelectionCache.getSizeX()
 					+ (double) ClientSelectionCache.getSizeZ() * ClientSelectionCache.getSizeZ());
 			cap.setPreviewDistance(Math.max(3.0, diagonal / 2.0 + 2.5));
+			lastCursorPos = null;
 		}
 		
 		BlockPos lastAnchor = cap.getPreviewAnchor();
@@ -539,6 +576,17 @@ public class ClientEditToolDrag
 			cap.setPreview(copyDown, minCorner);
 			lastAnchor = minCorner;
 			
+			if(!minCorner.equals(lastCursorPos) && player.tickCount - lastCursorSoundTick >= 3)
+			{
+				boolean filled = !copyDown;
+				player.playSound((filled
+						? MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED
+						: MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY).get(), 0.5f, 1.0f);
+				PacketDistributor.sendToServer(new CursorSoundPacket(minCorner, filled));
+				lastCursorPos = minCorner;
+				lastCursorSoundTick = player.tickCount;
+			}
+			
 			if(ClientEditmodeData.isBroadcastEnabled())
 				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewTransform(true, minCorner, cap.getPreviewRotation(), copyDown));
 		}
@@ -548,6 +596,7 @@ public class ClientEditToolDrag
 				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewTransform(false, BlockPos.ZERO, 0, false));
 			
 			cap.clearPreview();
+			lastCursorPos = null;
 		}
 		
 		wasPreviewingMove = moveDown;
@@ -615,7 +664,21 @@ public class ClientEditToolDrag
 		
 		Player localPlayer = Minecraft.getInstance().player;
 		if(localPlayer != null)
+		{
 			localPlayer.playSound(isCopy ? MSSoundEvents.EVENT_EDIT_TOOL_COPY.get() : MSSoundEvents.EVENT_EDIT_TOOL_MOVE.get(), 1.0f, 1.0f);
+			
+			int volume = ClientSelectionCache.getEntries().size();
+			if(volume >= BULK_PLACE_THRESHOLD)
+			{
+				ClientScreenShake.shake(0.6f, 12);
+				localPlayer.playSound(MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), 1.0f, 1.0f);
+			}
+			else if(hasMachineInSelection())
+			{
+				ClientScreenShake.shake(0.8f, 12);
+				localPlayer.playSound(MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), 1.0f, 1.0f);
+			}
+		}
 		
 		if(!isCopy)
 		{
@@ -623,6 +686,14 @@ public class ClientEditToolDrag
 			if(ClientEditmodeData.isBroadcastEnabled())
 				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastMoveTransition(oldPos1, oldPos2, anchor, rotation));
 		}
+	}
+	
+	private static boolean hasMachineInSelection()
+	{
+		for(ClientSelectionCache.Entry entry : ClientSelectionCache.getEntries())
+			if(entry.state().getBlock() instanceof MachineBlock)
+				return true;
+		return false;
 	}
 	
 	private static void startMoveTransitionAnimation(BlockPos oldPos1, BlockPos oldPos2, BlockPos anchor, int rotation)

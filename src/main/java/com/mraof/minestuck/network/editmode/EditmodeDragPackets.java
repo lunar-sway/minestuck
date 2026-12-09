@@ -8,6 +8,7 @@ import com.mraof.minestuck.api.alchemy.GristSet;
 import com.mraof.minestuck.api.alchemy.GristTypes;
 import com.mraof.minestuck.api.alchemy.MutableGristSet;
 import com.mraof.minestuck.api.alchemy.recipe.GristCostRecipe;
+import com.mraof.minestuck.block.machine.MachineBlock;
 import com.mraof.minestuck.block.machine.MachineMultiblock;
 import com.mraof.minestuck.computer.editmode.*;
 import com.mraof.minestuck.item.components.EncodedItemComponent;
@@ -28,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -201,6 +203,14 @@ public final class EditmodeDragPackets
 			{
 				//broadcasts edit sound to other players.
 				player.level().playSound(player, positionEnd, MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+				int volume = (Math.abs(positionStart.getX() - positionEnd.getX()) + 1)
+						* (Math.abs(positionStart.getY() - positionEnd.getY()) + 1)
+						* (Math.abs(positionStart.getZ() - positionEnd.getZ()) + 1);
+				if(volume >= 16)
+				{
+					player.level().playSound(player, positionEnd, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+					broadcastShake(player.serverLevel(), player, positionEnd, 0.5f, 10, true);
+				}
 				player.swing(hand);
 			}
 			
@@ -303,7 +313,10 @@ public final class EditmodeDragPackets
 		
 		calculateActualCost(level, data, captured, placedPositions, isCopy);
 		
-		announceResult(player, level, min, max, anchor, sizeX, sizeZ, isCopy, rotation);
+		int blockCount = captured.size();
+		boolean hasMachine = captured.stream().anyMatch(c -> c.state().getBlock() instanceof MachineBlock);
+		
+		announceResult(player, level, min, max, anchor, sizeX, sizeZ, isCopy, rotation, blockCount, hasMachine);
 	}
 	
 	//counts multipart objects
@@ -614,7 +627,7 @@ public final class EditmodeDragPackets
 			finalizeUpdate(level, pos);
 	}
 	
-	private static MutableGristSet calculateActualCost(Level level, EditData data, List<Captured> captured, List<BlockPos> placedPositions, boolean isCopy)
+	private static void calculateActualCost(Level level, EditData data, List<Captured> captured, List<BlockPos> placedPositions, boolean isCopy)
 	{
 		MutableGristSet actualCost = MutableGristSet.newDefault();
 		int successfullyMovedCount = 0;
@@ -638,13 +651,24 @@ public final class EditmodeDragPackets
 			actualCost.add(moveCost(successfullyMovedCount));
 		
 		data.getGristCache().tryTake(actualCost.asImmutable(), GristHelper.EnumSource.SERVER);
-		return actualCost;
 	}
 	
-	private static void announceResult(ServerPlayer player, Level level, BlockPos min, BlockPos max, BlockPos anchor, int sizeX, int sizeZ, boolean isCopy, Rotation rotation)
+	private static void announceResult(ServerPlayer player, Level level, BlockPos min, BlockPos max, BlockPos anchor,
+									   int sizeX, int sizeZ, boolean isCopy, Rotation rotation,
+									   int blockCount, boolean hasMachine)
 	{
 		SoundEvent commitSound = isCopy ? MSSoundEvents.EVENT_EDIT_TOOL_COPY.get() : MSSoundEvents.EVENT_EDIT_TOOL_MOVE.get();
 		level.playSound(player, anchor, commitSound, SoundSource.AMBIENT, 1.0f, 1.0f);
+		if(blockCount >= 16)
+		{
+			level.playSound(player, anchor, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			broadcastShake(player.serverLevel(), player, anchor, 0.6f, 12, true);
+		}
+		else if(hasMachine)
+		{
+			level.playSound(player, anchor, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			broadcastShake(player.serverLevel(), player, anchor, 0.8f, 12, true);
+		}
 		player.swing(InteractionHand.MAIN_HAND);
 		
 		ServerEditHandler.removeCursorEntity(player, false);
@@ -669,6 +693,19 @@ public final class EditmodeDragPackets
 			
 			if(MinestuckConfig.SERVER.visualsToOthers.get())
 				PacketDistributor.sendToPlayersTrackingEntity(player, new EditmodeBroadcastPackets.ClientSelectionBox(player.getUUID(), false, BlockPos.ZERO, BlockPos.ZERO));
+		}
+	}
+	
+	public static void broadcastShake(ServerLevel level, @Nullable ServerPlayer source, BlockPos pos, float intensity, int duration, boolean excludeSource)
+	{
+		double x = pos.getX() + 0.5, y = pos.getY() + 0.5, z = pos.getZ() + 0.5;
+		for(ServerPlayer nearby : level.players())
+		{
+			if(excludeSource && nearby == source) continue;
+			double distSqr = nearby.distanceToSqr(x, y, z);
+			if(distSqr > 32 * 32) continue;
+			float falloff = 1.0f - (float)(Math.sqrt(distSqr) / 32.0);
+			PacketDistributor.sendToPlayer(nearby, new ScreenShakePacket(intensity * falloff, duration));
 		}
 	}
 	

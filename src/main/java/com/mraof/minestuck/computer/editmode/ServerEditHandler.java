@@ -13,11 +13,10 @@ import com.mraof.minestuck.entity.ServerCursorEntity;
 import com.mraof.minestuck.event.OnEntryEvent;
 import com.mraof.minestuck.event.SburbEvent;
 import com.mraof.minestuck.item.MSItems;
+import com.mraof.minestuck.item.block.MultiblockItem;
 import com.mraof.minestuck.item.components.EncodedItemComponent;
 import com.mraof.minestuck.item.components.MSItemComponents;
-import com.mraof.minestuck.network.editmode.EditmodeBroadcastPackets;
-import com.mraof.minestuck.network.editmode.EditmodeLocationsPacket;
-import com.mraof.minestuck.network.editmode.ServerEditPackets;
+import com.mraof.minestuck.network.editmode.*;
 import com.mraof.minestuck.player.GristCache;
 import com.mraof.minestuck.player.PlayerIdentifier;
 import com.mraof.minestuck.skaianet.ActiveConnection;
@@ -25,6 +24,7 @@ import com.mraof.minestuck.skaianet.SburbConnections;
 import com.mraof.minestuck.skaianet.SburbHandler;
 import com.mraof.minestuck.skaianet.SburbPlayerData;
 import com.mraof.minestuck.util.MSAttachments;
+import com.mraof.minestuck.util.MSSoundEvents;
 import com.mraof.minestuck.util.MSTags;
 import com.mraof.minestuck.util.Teleport;
 import com.mraof.minestuck.world.storage.MSExtraData;
@@ -38,6 +38,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
@@ -573,6 +574,12 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 				if(entry.getCategory() != DeployList.EntryLists.ATHENEUM)
 					player.getInventory().items.set(player.getInventory().selected, ItemStack.EMPTY);
 				
+				if(stack.getItem() instanceof MultiblockItem)
+				{
+					BlockPos pos = event.getPos();
+					player.level().playSound(null, pos, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+					EditmodeDragPackets.broadcastShake(player.serverLevel(), player, pos, 0.8f, 12, false);
+				}
 			} else
 			{
 				GristSet set = GristCostRecipe.findCostForItem(stack, null, false, player.getCommandSenderWorld());

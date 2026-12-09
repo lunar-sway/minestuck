@@ -1012,6 +1012,46 @@
       }
     ]
   },
+  "event.edit_mode.cursor_empty": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_cursor_empty",
+    "sounds": [
+      {
+        "name": "minestuck:random/editmode_cursor_empty",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.cursor_filled": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_cursor_filled",
+    "sounds": [
+      {
+        "name": "minestuck:random/editmode_cursor_filled",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.deploy_heavy": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_deploy_heavy",
+    "sounds": [
+      {
+        "name": "minestuck:random/editmode_deploy_heavy",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.place_bulk": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_place_bulk",
+    "sounds": [
+      {
+        "name": "minestuck:random/editmode_place_bulk",
+        "stream": false
+      }
+    ]
+  },
   "block.computer.boot": {
     "category": "block",
     "subtitle": "subtitles.minestuck.computer_boot",

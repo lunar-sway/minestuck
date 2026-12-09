@@ -114,6 +114,8 @@ public final class MSPayloads
 		registerPlayToServer(registrar, EditmodeDragPackets.Reset.ID, EditmodeDragPackets.Reset.STREAM_CODEC);
 		registerPlayToServer(registrar, EditmodeDragPackets.MoveSelection.ID, EditmodeDragPackets.MoveSelection.STREAM_CODEC);
 		registerPlayToServer(registrar, EditmodeDragPackets.CopySelection.ID, EditmodeDragPackets.CopySelection.STREAM_CODEC);
+		registerPlayToServer(registrar, CursorSoundPacket.ID, CursorSoundPacket.STREAM_CODEC);
+		registerPlayToClient(registrar, ScreenShakePacket.ID, ScreenShakePacket.STREAM_CODEC);
 		
 		//Edit Mode Broadcast Packets
 		registerPlayToServer(registrar, EditmodeBroadcastPackets.BroadcastDragBox.ID, EditmodeBroadcastPackets.BroadcastDragBox.STREAM_CODEC);

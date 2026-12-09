@@ -125,6 +125,10 @@ public final class MSSoundEvents
 	public static final Supplier<SoundEvent> EVENT_EDIT_TOOL_COPY = register("event.edit_tools.copy");
 	public static final Supplier<SoundEvent> EVENT_EDIT_MODE_ENTER = register("event.edit_mode.enter");
 	public static final Supplier<SoundEvent> EVENT_EDIT_MODE_EXIT = register("event.edit_mode.exit");
+	public static final Supplier<SoundEvent> EVENT_EDIT_MODE_CURSOR_EMPTY = register("event.edit_mode.cursor_empty");
+	public static final Supplier<SoundEvent> EVENT_EDIT_MODE_CURSOR_FILLED = register("event.edit_mode.cursor_filled");
+	public static final Supplier<SoundEvent> EVENT_EDIT_MODE_DEPLOY_HEAVY = register("event.edit_mode.deploy_heavy");
+	public static final Supplier<SoundEvent> EVENT_EDIT_MODE_PLACE_BULK = register("event.edit_mode.place_bulk");
 	public static final Supplier<SoundEvent> COMPUTER_BOOT = register("block.computer.boot");
 	public static final Supplier<SoundEvent> COMPUTER_DISK_INSERT = register("block.computer.disk_insert");
 	public static final Supplier<SoundEvent> COMPUTER_DISK_REMOVE = register("block.computer.disk_remove");
