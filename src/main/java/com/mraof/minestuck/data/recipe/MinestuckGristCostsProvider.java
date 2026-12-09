@@ -367,6 +367,7 @@ public final class MinestuckGristCostsProvider
 		SourceGristCostBuilder.of(Items.OXIDIZED_COPPER_TRAPDOOR).grist(RUST, 3).source(Items.COPPER_TRAPDOOR).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.CHIPPED_ANVIL).grist(RUST, 186).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.DAMAGED_ANVIL).grist(RUST, 93).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(ItemTags.DECORATED_POT_SHERDS).source(Items.BRICK).multiplier(4).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Music Discs
 		GristCostRecipeBuilder.of(Items.MUSIC_DISC_11).grist(BUILD, 10).grist(CAULK, 5).grist(TAR, 2).grist(MERCURY, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
