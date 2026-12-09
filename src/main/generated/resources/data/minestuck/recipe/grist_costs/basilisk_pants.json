@@ -1,0 +1,12 @@
+{
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:amethyst": 150,
+    "minestuck:build": 1500,
+    "minestuck:chalk": 50,
+    "minestuck:tar": 350
+  },
+  "ingredient": {
+    "item": "minestuck:basilisk_pants"
+  }
+}

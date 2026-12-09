@@ -1047,6 +1047,10 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(MSItems.HARLEQUIN_SHIRT).namedInput(Items.LEATHER_CHESTPLATE).or().input(MSItems.HORN).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.HARLEQUIN_PANTS).namedInput(Items.LEATHER_LEGGINGS).or().input(MSItems.HORN).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.HARLEQUIN_SHOES).namedInput(Items.LEATHER_BOOTS).or().input(MSItems.HORN).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.SERIOUS_BUSINESS_GOOGLES).namedInput(MSItems.COMPUTER).and().input(Items.GLASS_PANE).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.WISE_GUY_SLIME_SUIT).namedInput(Items.LEATHER_CHESTPLATE).or().input(MSItems.WISEGUY).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.WISE_GUY_SLIME_PANTS).namedInput(Items.LEATHER_LEGGINGS).or().input(MSItems.WISEGUY).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.WISE_GUY_SLIME_SHOES).namedInput(Items.LEATHER_BOOTS).or().input(MSItems.WISEGUY).build(consumer);
 		
 		CombinationRecipeBuilder.of(MSItems.AMPHIBEANIE).namedInput(MSItems.CRUMPLY_HAT).and().input(MSItems.FROG).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.NOSTRILDAMUS).namedInput(MSItems.TEMPLE_SCANNER).or().input(Items.EMERALD).build(consumer);

@@ -1548,6 +1548,10 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addItem(MSItems.HARLEQUIN_SHIRT, "Harlequin Shirt");
 		addItem(MSItems.HARLEQUIN_PANTS, "Harlequin Pants");
 		addItem(MSItems.HARLEQUIN_SHOES, "Harlequin Shoes");
+		addItem(MSItems.SERIOUS_BUSINESS_GOOGLES, "Serious Business Googles");
+		addItem(MSItems.WISE_GUY_SLIME_SUIT, "Wise Guy Slime Suit");
+		addItem(MSItems.WISE_GUY_SLIME_PANTS, "Wise Guy Slime Pants");
+		addItem(MSItems.WISE_GUY_SLIME_SHOES, "Wise Guy Slime Shoes");
 		addItem(MSItems.AMPHIBEANIE, "Amphibeanie");
 		addItem(MSItems.NOSTRILDAMUS, "Nostrildamus");
 		addItem(MSItems.PONYTAIL, "Ponytail");

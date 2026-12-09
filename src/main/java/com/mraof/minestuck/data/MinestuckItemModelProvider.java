@@ -430,6 +430,10 @@ public class MinestuckItemModelProvider extends ItemModelProvider
 		simpleItem(MSItems.HARLEQUIN_SHIRT);
 		simpleItem(MSItems.HARLEQUIN_PANTS);
 		simpleItem(MSItems.HARLEQUIN_SHOES);
+		simpleItem(MSItems.SERIOUS_BUSINESS_GOOGLES);
+		simpleItem(MSItems.WISE_GUY_SLIME_SUIT);
+		simpleItem(MSItems.WISE_GUY_SLIME_PANTS);
+		simpleItem(MSItems.WISE_GUY_SLIME_SHOES);
 		
 		simpleItem(MSItems.AMPHIBEANIE);
 		simpleItem(MSItems.NOSTRILDAMUS);

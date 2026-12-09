@@ -1938,6 +1938,10 @@ public final class MSCreativeTabs
 		output.accept(MSItems.HARLEQUIN_SHIRT.get());
 		output.accept(MSItems.HARLEQUIN_PANTS.get());
 		output.accept(MSItems.HARLEQUIN_SHOES.get());
+		output.accept(MSItems.SERIOUS_BUSINESS_GOOGLES.get());
+		output.accept(MSItems.WISE_GUY_SLIME_SUIT.get());
+		output.accept(MSItems.WISE_GUY_SLIME_PANTS.get());
+		output.accept(MSItems.WISE_GUY_SLIME_SHOES.get());
 		
 		output.accept(MSItems.PROSPIT_CIRCLET.get());
 		output.accept(MSItems.PROSPIT_SHIRT.get());
