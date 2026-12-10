@@ -1533,7 +1533,7 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addItem(MSItems.CIRCUIT_BREAKER_CYBERSKIRT, "Circuit Breaker Cyberskirt");
 		addItem(MSItems.CIRCUIT_BREAKER_CYBERSHOES, "Circuit Breaker Cybershoes");
 		addItem(MSItems.BASILISK_HAT, "Basilisk Hood");
-		addItem(MSItems.BASILISK_SHIRT, "Basilisk Shirt");
+		addItem(MSItems.BASILISK_SHIRT, "Basilisk Scalesuit");
 		addItem(MSItems.BASILISK_PANTS, "Basilisk Suspenders");
 		addItem(MSItems.BASILISK_SHOES, "Basilisk Stompers");
 		addItem(MSItems.PROSPIT_CIRCLET, "Prospit Circlet");
