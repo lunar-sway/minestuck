@@ -70,9 +70,15 @@ public class ClientEditToolDrag
 	private static boolean wasPreviewingCopy = false;
 	private static Boolean clickModeActiveIsCopy = null; // null = no click-mode session pending; false = move armed; true = copy armed
 	private static final RandomSource PREVIEW_RANDOM = RandomSource.create();
+	private static final int BULK_PLACE_THRESHOLD = 24;
 	private static BlockPos lastCursorPos = null;
-	private static final int BULK_PLACE_THRESHOLD = 16;
-	private static int lastCursorSoundTick = 0;
+	private static int lastCursorSoundTick = -100;
+	private static final int CURSOR_UPDATE_INTERVAL = 2;
+	private static final int CURSOR_KEEPALIVE_INTERVAL = 20;
+	private static final int CURSOR_SOUND_INTERVAL = 2;
+	
+	private static int lastCursorPacketTick = Integer.MIN_VALUE;
+	private static boolean cursorPacketPending = false;
 	
 	@SubscribeEvent
 	public static void onClientTick(ClientTickEvent.Pre event)
@@ -216,8 +222,8 @@ public class ClientEditToolDrag
 		BlockHitResult blockHit = getPlayerPOVHitResult(player.level(), player);
 		if (blockHit.getType() == BlockHitResult.Type.BLOCK)
 		{
-			lastCursorPos = null;
 			cap.beginDragTools(targetTool, blockHit, player);
+			lastCursorPos = cap.getEditPos1() != null ? cap.getEditPos1().immutable() : null;
 			return true;
 		}
 		else
@@ -235,23 +241,50 @@ public class ClientEditToolDrag
 	 */
 	private static void updateDragPosition(EditTools.ToolMode targetTool, EditTools cap, Player player, boolean isActive)
 	{
-		cap.setEditPos2(getSelectionEndPoint(player, cap.getEditReachDistance(), targetTool == EditTools.ToolMode.REVISE));
-		BlockPos newPos = cap.getEditPos2();
+		BlockPos newPos2 = getSelectionEndPoint(player, cap.getEditReachDistance(), targetTool == EditTools.ToolMode.REVISE);
+		BlockPos oldPos2 = cap.getEditPos2();
+		boolean changed = !newPos2.equals(oldPos2);
 		
-		if(newPos != null && !newPos.equals(lastCursorPos)
-				&& player.tickCount - lastCursorSoundTick >= 3)
+		if(changed && hasSelectionSizeChangedByOne(cap.getEditPos1(), oldPos2, newPos2))
+			updateCursorSound(player, newPos2, false);
+		
+		cap.setEditPos2(newPos2);
+		
+		if(changed)
+			cursorPacketPending = true;
+		
+		boolean firstPacket = lastCursorPacketTick == Integer.MIN_VALUE;
+		boolean intervalElapsed = firstPacket || player.tickCount - lastCursorPacketTick >= CURSOR_UPDATE_INTERVAL;
+		boolean keepAlive = firstPacket || player.tickCount - lastCursorPacketTick >= CURSOR_KEEPALIVE_INTERVAL;
+		
+		if((cursorPacketPending && intervalElapsed) || keepAlive)
 		{
-			boolean filled = lastCursorPos != null;
-			player.playSound((filled
-					? MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED
-					: MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY).get(), 0.5f, 1.0f);
-			PacketDistributor.sendToServer(new CursorSoundPacket(newPos, filled));
-			lastCursorPos = newPos;
-			lastCursorSoundTick = player.tickCount;
+			PacketDistributor.sendToServer(new EditmodeDragPackets.Cursor(isActive, cap.getEditPos1(), newPos2));
+			broadcastDragBox(targetTool, isActive, cap.getEditPos1(), newPos2);
+			
+			lastCursorPacketTick = player.tickCount;
+			cursorPacketPending = false;
 		}
+	}
+	
+	private static boolean hasSelectionSizeChangedByOne(@Nullable BlockPos anchor, @Nullable BlockPos oldPos, BlockPos newPos)
+	{
+		if(anchor == null || oldPos == null)
+			return false;
 		
-		PacketDistributor.sendToServer(new EditmodeDragPackets.Cursor(isActive, cap.getEditPos1(), cap.getEditPos2()));
-		broadcastDragBox(targetTool, isActive, cap.getEditPos1(), cap.getEditPos2());
+		int oldX = Math.abs(anchor.getX() - oldPos.getX()) + 1;
+		int oldY = Math.abs(anchor.getY() - oldPos.getY()) + 1;
+		int oldZ = Math.abs(anchor.getZ() - oldPos.getZ()) + 1;
+
+		int newX = Math.abs(anchor.getX() - newPos.getX()) + 1;
+		int newY = Math.abs(anchor.getY() - newPos.getY()) + 1;
+		int newZ = Math.abs(anchor.getZ() - newPos.getZ()) + 1;
+		
+		int dx = Math.abs(newX - oldX);
+		int dy = Math.abs(newY - oldY);
+		int dz = Math.abs(newZ - oldZ);
+		
+		return dx <= 1 && dy <= 1 && dz <= 1 && dx + dy + dz > 0;
 	}
 	
 	private static void broadcastDragBox(EditTools.ToolMode toolMode, boolean active, @Nullable BlockPos pos1, @Nullable BlockPos pos2)
@@ -266,6 +299,25 @@ public class ClientEditToolDrag
 		};
 		PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastDragBox(
 				active, kind, pos1 != null ? pos1 : BlockPos.ZERO, pos2 != null ? pos2 : BlockPos.ZERO));
+	}
+	
+	private static void updateCursorSound(Player player, BlockPos newPos, boolean filled)
+	{
+		if(newPos == null || newPos.equals(lastCursorPos))
+			return;
+		
+		if(player.tickCount - lastCursorSoundTick < CURSOR_SOUND_INTERVAL)
+			return;
+		
+		lastCursorPos = newPos.immutable();
+		lastCursorSoundTick = player.tickCount;
+		
+		net.minecraft.sounds.SoundEvent sound = (filled
+				? MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED
+				: MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY).get();
+		
+		player.playSound(sound, 0.25f, 1.0f);
+		PacketDistributor.sendToServer(new CursorSoundPacket(newPos, filled));
 	}
 	
 	/**
@@ -466,6 +518,7 @@ public class ClientEditToolDrag
 			
 			PacketDistributor.sendToServer(new EditmodeDragPackets.Reset(false));
 			cap.resetDragTools();
+			lastCursorPos = null;
 			selectClickArmed = false;
 		}
 		selectKeyWasDown = toolKey.isDown();
@@ -502,9 +555,9 @@ public class ClientEditToolDrag
 			if(clickModeActiveIsCopy == null)
 			{
 				if(canPreview && movePressedEdge)
-					clickModeActiveIsCopy = false; //arm move
+					clickModeActiveIsCopy = false;
 				else if(canPreview && copyPressedEdge)
-					clickModeActiveIsCopy = true; //arm copy
+					clickModeActiveIsCopy = true;
 			}
 			else if(!clickModeActiveIsCopy && movePressedEdge)
 			{
@@ -573,21 +626,13 @@ public class ClientEditToolDrag
 			
 			BlockPos minCorner = aimPoint.offset(-(footprintX / 2), -(ClientSelectionCache.getSizeY() / 2), -(footprintZ / 2));
 			
+			boolean previewChanged = !minCorner.equals(lastAnchor) || previewJustStarted;
 			cap.setPreview(copyDown, minCorner);
 			lastAnchor = minCorner;
 			
-			if(!minCorner.equals(lastCursorPos) && player.tickCount - lastCursorSoundTick >= 3)
-			{
-				boolean filled = !copyDown;
-				player.playSound((filled
-						? MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED
-						: MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY).get(), 0.5f, 1.0f);
-				PacketDistributor.sendToServer(new CursorSoundPacket(minCorner, filled));
-				lastCursorPos = minCorner;
-				lastCursorSoundTick = player.tickCount;
-			}
+			updateCursorSound(player, minCorner, !copyDown);
 			
-			if(ClientEditmodeData.isBroadcastEnabled())
+			if(ClientEditmodeData.isBroadcastEnabled() && previewChanged)
 				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewTransform(true, minCorner, cap.getPreviewRotation(), copyDown));
 		}
 		else
@@ -626,6 +671,7 @@ public class ClientEditToolDrag
 		cap.clearPreview();
 		clickModeActiveIsCopy = null;
 		ClientSelectionCache.clear();
+		lastCursorPos = null;
 		mc.player.playSound(MSSoundEvents.EVENT_EDIT_TOOL_CLEAR.get(), 1.0f, 1.0f);
 		
 		if(ClientEditmodeData.isBroadcastEnabled())
@@ -645,7 +691,10 @@ public class ClientEditToolDrag
 		if(!cap.isPreviewing())
 			return;
 		cap.setPreviewRotation(cap.getPreviewRotation() + 1);
+		if(ClientEditmodeData.isBroadcastEnabled() && cap.getPreviewAnchor() != null)
+			PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewTransform(true, cap.getPreviewAnchor(), cap.getPreviewRotation(), cap.isPreviewCopy()));
 	}
+	
 	
 	private static void commitSelectionAction(EditTools cap, boolean isCopy, @Nullable BlockPos anchor)
 	{
@@ -662,30 +711,7 @@ public class ClientEditToolDrag
 		else
 			PacketDistributor.sendToServer(new EditmodeDragPackets.MoveSelection(oldPos1, oldPos2, anchor, rotation));
 		
-		Player localPlayer = Minecraft.getInstance().player;
-		if(localPlayer != null)
-		{
-			localPlayer.playSound(isCopy ? MSSoundEvents.EVENT_EDIT_TOOL_COPY.get() : MSSoundEvents.EVENT_EDIT_TOOL_MOVE.get(), 1.0f, 1.0f);
-			
-			int volume = ClientSelectionCache.getEntries().size();
-			if(volume >= BULK_PLACE_THRESHOLD)
-			{
-				ClientScreenShake.shake(0.6f, 12);
-				localPlayer.playSound(MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), 1.0f, 1.0f);
-			}
-			else if(hasMachineInSelection())
-			{
-				ClientScreenShake.shake(0.8f, 12);
-				localPlayer.playSound(MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), 1.0f, 1.0f);
-			}
-		}
-		
-		if(!isCopy)
-		{
-			startMoveTransitionAnimation(oldPos1, oldPos2, anchor, rotation);
-			if(ClientEditmodeData.isBroadcastEnabled())
-				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastMoveTransition(oldPos1, oldPos2, anchor, rotation));
-		}
+		// Commit effects are played by the server only after the transfer succeeds.
 	}
 	
 	private static boolean hasMachineInSelection()

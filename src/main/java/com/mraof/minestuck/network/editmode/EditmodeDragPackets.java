@@ -206,7 +206,7 @@ public final class EditmodeDragPackets
 				int volume = (Math.abs(positionStart.getX() - positionEnd.getX()) + 1)
 						* (Math.abs(positionStart.getY() - positionEnd.getY()) + 1)
 						* (Math.abs(positionStart.getZ() - positionEnd.getZ()) + 1);
-				if(volume >= 16)
+				if(volume >= 24)
 				{
 					player.level().playSound(player, positionEnd, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 					broadcastShake(player.serverLevel(), player, positionEnd, 0.5f, 10, true);
@@ -311,12 +311,11 @@ public final class EditmodeDragPackets
 		
 		finalizeWorld(level, captured, placedPositions, isCopy);
 		
-		calculateActualCost(level, data, captured, placedPositions, isCopy);
-		
-		int blockCount = captured.size();
-		boolean hasMachine = captured.stream().anyMatch(c -> c.state().getBlock() instanceof MachineBlock);
-		
-		announceResult(player, level, min, max, anchor, sizeX, sizeZ, isCopy, rotation, blockCount, hasMachine);
+		TransferResult transferResult = calculateActualCost(level, data, captured, placedPositions, isCopy);
+		if(transferResult.blockCount() > 0)
+			announceResult(player, level, min, max, anchor, sizeX, sizeZ, isCopy, rotation, transferResult.blockCount(), transferResult.hasMachine());
+		else
+			ServerEditHandler.removeCursorEntity(player, true);
 	}
 	
 	//counts multipart objects
@@ -627,10 +626,14 @@ public final class EditmodeDragPackets
 			finalizeUpdate(level, pos);
 	}
 	
-	private static void calculateActualCost(Level level, EditData data, List<Captured> captured, List<BlockPos> placedPositions, boolean isCopy)
+	private record TransferResult(int blockCount, boolean hasMachine) {}
+	
+	private static TransferResult calculateActualCost(Level level, EditData data, List<Captured> captured, List<BlockPos> placedPositions, boolean isCopy)
 	{
 		MutableGristSet actualCost = MutableGristSet.newDefault();
 		int successfullyMovedCount = 0;
+		int successfullyPlacedCount = 0;
+		boolean hasMachine = false;
 		for(int i = 0; i < captured.size(); i++)
 		{
 			Captured c = captured.get(i);
@@ -640,6 +643,9 @@ public final class EditmodeDragPackets
 			
 			if(survived)
 			{
+				successfullyPlacedCount++;
+				if(c.state().getBlock() instanceof MachineBlock)
+					hasMachine = true;
 				if(isCopy)
 					actualCost.add(c.blockCost());
 				else if(!c.secondaryPart())
@@ -651,6 +657,7 @@ public final class EditmodeDragPackets
 			actualCost.add(moveCost(successfullyMovedCount));
 		
 		data.getGristCache().tryTake(actualCost.asImmutable(), GristHelper.EnumSource.SERVER);
+		return new TransferResult(successfullyPlacedCount, hasMachine);
 	}
 	
 	private static void announceResult(ServerPlayer player, Level level, BlockPos min, BlockPos max, BlockPos anchor,
@@ -658,16 +665,16 @@ public final class EditmodeDragPackets
 									   int blockCount, boolean hasMachine)
 	{
 		SoundEvent commitSound = isCopy ? MSSoundEvents.EVENT_EDIT_TOOL_COPY.get() : MSSoundEvents.EVENT_EDIT_TOOL_MOVE.get();
-		level.playSound(player, anchor, commitSound, SoundSource.AMBIENT, 1.0f, 1.0f);
-		if(blockCount >= 16)
+		level.playSound(null, anchor, commitSound, SoundSource.AMBIENT, 1.0f, 1.0f);
+
+		if(hasMachine)
 		{
-			level.playSound(player, anchor, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
-			broadcastShake(player.serverLevel(), player, anchor, 0.6f, 12, true);
-		}
-		else if(hasMachine)
+			level.playSound(null, anchor, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			broadcastShake(player.serverLevel(), player, anchor, 0.8f, 12, false);
+		} else if(blockCount >= 24)
 		{
-			level.playSound(player, anchor, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
-			broadcastShake(player.serverLevel(), player, anchor, 0.8f, 12, true);
+			level.playSound(null, anchor, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			broadcastShake(player.serverLevel(), player, anchor, 0.6f, 12, false);
 		}
 		player.swing(InteractionHand.MAIN_HAND);
 		
