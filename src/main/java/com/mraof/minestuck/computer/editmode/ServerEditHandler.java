@@ -13,10 +13,10 @@ import com.mraof.minestuck.entity.ServerCursorEntity;
 import com.mraof.minestuck.event.OnEntryEvent;
 import com.mraof.minestuck.event.SburbEvent;
 import com.mraof.minestuck.item.MSItems;
+import com.mraof.minestuck.item.block.MultiblockItem;
 import com.mraof.minestuck.item.components.EncodedItemComponent;
 import com.mraof.minestuck.item.components.MSItemComponents;
-import com.mraof.minestuck.network.editmode.EditmodeLocationsPacket;
-import com.mraof.minestuck.network.editmode.ServerEditPackets;
+import com.mraof.minestuck.network.editmode.*;
 import com.mraof.minestuck.player.GristCache;
 import com.mraof.minestuck.player.PlayerIdentifier;
 import com.mraof.minestuck.skaianet.ActiveConnection;
@@ -24,6 +24,7 @@ import com.mraof.minestuck.skaianet.SburbConnections;
 import com.mraof.minestuck.skaianet.SburbHandler;
 import com.mraof.minestuck.skaianet.SburbPlayerData;
 import com.mraof.minestuck.util.MSAttachments;
+import com.mraof.minestuck.util.MSSoundEvents;
 import com.mraof.minestuck.util.MSTags;
 import com.mraof.minestuck.util.Teleport;
 import com.mraof.minestuck.world.storage.MSExtraData;
@@ -37,9 +38,11 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -182,6 +185,9 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 		
 		PacketDistributor.sendToPlayer(player, new ServerEditPackets.Exit());
 		
+		if(MinestuckConfig.SERVER.visualsToOthers.get())
+			PacketDistributor.sendToPlayersTrackingEntity(player, new EditmodeBroadcastPackets.ClientSessionClear(player.getUUID()));
+		
 		editData.getDecoy().markedForDespawn = true;
 		
 		if(damageSource != null && damageSource.getDirectEntity() != player)
@@ -220,7 +226,7 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 			
 			data.locations().validateClosestSource(player, targetData);
 			
-			PacketDistributor.sendToPlayer(player, new ServerEditPackets.Activate());
+			PacketDistributor.sendToPlayer(player, new ServerEditPackets.Activate(MinestuckConfig.SERVER.visualsToOthers.get()));
 			data.sendGivenItemsToEditor();
 			EditmodeLocationsPacket.send(data);
 			
@@ -275,7 +281,7 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 		EditData data = getData(editor);
 		if(data != null)
 		{
-			PacketDistributor.sendToPlayer(editor, new ServerEditPackets.Activate());
+			PacketDistributor.sendToPlayer(editor, new ServerEditPackets.Activate(MinestuckConfig.SERVER.visualsToOthers.get()));
 			data.sendGivenItemsToEditor();
 			EditmodeLocationsPacket.send(data);
 			
@@ -429,7 +435,7 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 			if(entry != null)
 			{
 				GristSet cost = entry.getCurrentCost(targetData);
-				if(!gristCache.canAfford(cost))
+				if(cost == null || !gristCache.canAfford(cost))
 				{
 					if(cost != null)
 						event.getEntity().sendSystemMessage(GristCache.createMissingMessage(cost));
@@ -470,8 +476,12 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 			ItemStack stack = block.getCloneItemStack(null, event.getLevel(), event.getPos(), event.getEntity());
 			DeployEntry entry = DeployList.getEntryForItem(stack, data.sburbData(), event.getLevel());
 			if(block.getDestroySpeed(event.getLevel(), event.getPos()) < 0 || block.is(MSTags.Blocks.EDITMODE_BREAK_BLACKLIST)
-					|| (!data.getGristCache().canAfford(blockBreakCost()) && !MinestuckConfig.SERVER.gristRefund.get()
-					|| entry == null || entry.getCategory() == DeployList.EntryLists.ATHENEUM))
+					|| entry != null && entry.getCategory() == DeployList.EntryLists.ATHENEUM)
+			{
+				event.setCanceled(true);
+				return;
+			}
+			if(entry == null && !data.getGristCache().canAfford(blockBreakCost()) && !MinestuckConfig.SERVER.gristRefund.get())
 			{
 				event.setCanceled(true);
 				return;
@@ -512,8 +522,12 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 			if(!MinestuckConfig.SERVER.gristRefund.get())
 			{
 				if(entry != null)
-					data.getGristCache().addWithGutter(entry.getCurrentCost(data.sburbData()), GristHelper.EnumSource.SERVER);
-				else //Assumes that this will succeed because of the check in onLeftClickBlockControl()
+				{
+					GristSet cost = entry.getCurrentCost(data.sburbData());
+					if(cost != null)
+						data.getGristCache().addWithGutter(cost, GristHelper.EnumSource.SERVER);
+				}
+				else
 					data.getGristCache().tryTake(blockBreakCost(), GristHelper.EnumSource.SERVER);
 			} else
 			{
@@ -560,6 +574,12 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 				if(entry.getCategory() != DeployList.EntryLists.ATHENEUM)
 					player.getInventory().items.set(player.getInventory().selected, ItemStack.EMPTY);
 				
+				if(stack.getItem() instanceof MultiblockItem)
+				{
+					BlockPos pos = event.getPos();
+					player.level().playSound(null, pos, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+					EditmodeDragPackets.broadcastShake(player.serverLevel(), player, pos, 0.8f, 12, false);
+				}
 			} else
 			{
 				GristSet set = GristCostRecipe.findCostForItem(stack, null, false, player.getCommandSenderWorld());
@@ -654,12 +674,16 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 	
 	public static void updateCursorEntity(ServerPlayer player, Vec3 newPosition, float cursorLean, boolean flip, UUID uuid)
 	{
-		ServerCursorEntity cursor = (ServerCursorEntity) player.serverLevel().getEntity(uuid);
-		
-		cursor.moveTo(newPosition.x, newPosition.y, newPosition.z, cursorLean - 45.0f, flip ? 135f : 45f);
-		cursor.setYBodyRot(cursorLean - 45.0f);
-		cursor.setYHeadRot(cursorLean - 45.0f);
-		cursor.setAnimation(ServerCursorEntity.AnimationType.IDLE);
+		Entity entity = player.serverLevel().getEntity(uuid);
+		if (entity instanceof ServerCursorEntity cursor)
+		{
+			cursor.moveTo(newPosition.x, newPosition.y, newPosition.z, cursorLean - 45.0f, flip ? 135f : 45f);
+			cursor.setYBodyRot(cursorLean - 45.0f);
+			cursor.setYHeadRot(cursorLean - 45.0f);
+			cursor.setAnimation(ServerCursorEntity.AnimationType.IDLE);
+		} else {
+			player.getData(MSAttachments.EDIT_TOOLS).setEditCursorID(null);
+		}
 	}
 	
 	/**
@@ -668,7 +692,6 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 	public static void removeCursorEntity(ServerPlayer player, boolean rejected)
 	{
 		EditTools cap = player.getData(MSAttachments.EDIT_TOOLS);
-		
 		if(cap.getEditCursorID() != null)
 		{
 			ServerCursorEntity cursor = (ServerCursorEntity) player.serverLevel().getEntity(cap.getEditCursorID());
