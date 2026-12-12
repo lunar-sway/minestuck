@@ -9,10 +9,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Squiddle Plushie
+- Curcuit Breaker Armor Set
+
+### Changed
+
+- Harlequin armor items re-texture
 
 ### Contributors for this release
 
-- glubtier, maloryware
+- glubtier, maloryware, Emma "Dilemma", Fl1s
 
 ## [1.21.1-1.14.1.0] - 2026-10-25
 

@@ -1528,6 +1528,14 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addItem(MSItems.IRON_LASS_CHESTPLATE, "Iron Lass Chestplate");
 		addItem(MSItems.IRON_LASS_SKIRT, "Iron Lass Skirt");
 		addItem(MSItems.IRON_LASS_SHOES, "Iron Lass Boots");
+		addItem(MSItems.CIRCUIT_BREAKER_MONITOR, "Circuit Breaker Monitor");
+		addItem(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES, "Circuit Breaker Cybersleeves");
+		addItem(MSItems.CIRCUIT_BREAKER_CYBERSKIRT, "Circuit Breaker Cyberskirt");
+		addItem(MSItems.CIRCUIT_BREAKER_CYBERSHOES, "Circuit Breaker Cybershoes");
+		addItem(MSItems.BASILISK_HAT, "Basilisk Hood");
+		addItem(MSItems.BASILISK_SHIRT, "Basilisk Scalesuit");
+		addItem(MSItems.BASILISK_PANTS, "Basilisk Suspenders");
+		addItem(MSItems.BASILISK_SHOES, "Basilisk Stompers");
 		addItem(MSItems.PROSPIT_CIRCLET, "Prospit Circlet");
 		addItem(MSItems.PROSPIT_SHIRT, "Prospit Shirt");
 		addItem(MSItems.PROSPIT_PANTS, "Prospit Pants");
@@ -1540,6 +1548,10 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addItem(MSItems.HARLEQUIN_SHIRT, "Harlequin Shirt");
 		addItem(MSItems.HARLEQUIN_PANTS, "Harlequin Pants");
 		addItem(MSItems.HARLEQUIN_SHOES, "Harlequin Shoes");
+		addItem(MSItems.SERIOUS_BUSINESS_GOOGLES, "Serious Business Googles");
+		addItem(MSItems.WISE_GUY_SLIME_SUIT, "Wise Guy Slime Suit");
+		addItem(MSItems.WISE_GUY_SLIME_PANTS, "Wise Guy Slime Pants");
+		addItem(MSItems.WISE_GUY_SLIME_SHOES, "Wise Guy Slime Shoes");
 		addItem(MSItems.AMPHIBEANIE, "Amphibeanie");
 		addItem(MSItems.NOSTRILDAMUS, "Nostrildamus");
 		addItem(MSItems.PONYTAIL, "Ponytail");

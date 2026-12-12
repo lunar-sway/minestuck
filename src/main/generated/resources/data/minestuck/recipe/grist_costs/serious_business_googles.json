@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:build": 6,
+    "minestuck:mercury": 6,
+    "minestuck:tar": 3
+  },
+  "ingredient": {
+    "item": "minestuck:serious_business_googles"
+  }
+}

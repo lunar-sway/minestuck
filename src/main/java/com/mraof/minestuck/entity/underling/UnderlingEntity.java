@@ -12,6 +12,7 @@ import com.mraof.minestuck.entity.ai.HurtByTargetAlliedGoal;
 import com.mraof.minestuck.entity.consort.ConsortReputation;
 import com.mraof.minestuck.entity.item.GristEntity;
 import com.mraof.minestuck.entity.item.VitalityGelEntity;
+import com.mraof.minestuck.item.armor.BasiliskArmorItem;
 import com.mraof.minestuck.player.Echeladder;
 import com.mraof.minestuck.player.EcheladderBonusType;
 import com.mraof.minestuck.player.IdentifierHandler;
@@ -265,6 +266,9 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	@Override
 	public void setTarget(LivingEntity entity)
 	{
+		if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p) && entity != this.getLastHurtByMob())
+			entity = null;
+
 		super.setTarget(entity);
 		if(entity != null)
 		{
