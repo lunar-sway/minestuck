@@ -1,7 +1,5 @@
 package com.mraof.minestuck.item.armor;
 
-import com.mraof.minestuck.client.model.armor.BasiliskArmorModel;
-
 import com.mraof.minestuck.client.renderer.BasiliskArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.core.Holder;
