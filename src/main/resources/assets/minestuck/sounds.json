@@ -937,7 +937,7 @@
     "subtitle": "subtitles.minestuck.tool_revise",
     "sounds": [
       {
-        "name": "minestuck:random/tool_revise",
+        "name": "minestuck:editmode/tool_revise",
         "stream": false
       }
     ]
@@ -947,7 +947,7 @@
     "subtitle": "subtitles.minestuck.tool_recycle",
     "sounds": [
       {
-        "name": "minestuck:random/tool_recycle",
+        "name": "minestuck:editmode/tool_recycle",
         "stream": false
       }
     ]
@@ -957,7 +957,17 @@
     "subtitle": "subtitles.minestuck.tool_select",
     "sounds": [
       {
-        "name": "minestuck:random/tool_select",
+        "name": "minestuck:editmode/tool_select",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.select_resize": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_select_resize",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_select_resize",
         "stream": false
       }
     ]
@@ -967,7 +977,7 @@
     "subtitle": "subtitles.minestuck.tool_clear",
     "sounds": [
       {
-        "name": "minestuck:random/tool_clear",
+        "name": "minestuck:editmode/tool_clear",
         "stream": false
       }
     ]
@@ -977,7 +987,7 @@
     "subtitle": "subtitles.minestuck.tool_move",
     "sounds": [
       {
-        "name": "minestuck:random/tool_move",
+        "name": "minestuck:editmode/tool_move",
         "stream": false
       }
     ]
@@ -987,7 +997,7 @@
     "subtitle": "subtitles.minestuck.tool_copy",
     "sounds": [
       {
-        "name": "minestuck:random/tool_copy",
+        "name": "minestuck:editmode/tool_copy",
         "stream": false
       }
     ]
@@ -997,7 +1007,7 @@
     "subtitle": "subtitles.minestuck.editmode_enter",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_enter",
+        "name": "minestuck:editmode/editmode_enter",
         "stream": false
       }
     ]
@@ -1007,7 +1017,7 @@
     "subtitle": "subtitles.minestuck.editmode_exit",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_exit",
+        "name": "minestuck:editmode/editmode_exit",
         "stream": false
       }
     ]
@@ -1017,7 +1027,7 @@
     "subtitle": "subtitles.minestuck.editmode_cursor_empty",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_cursor_empty",
+        "name": "minestuck:editmode/editmode_cursor_empty",
         "stream": false
       }
     ]
@@ -1027,7 +1037,7 @@
     "subtitle": "subtitles.minestuck.editmode_cursor_filled",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_cursor_filled",
+        "name": "minestuck:editmode/editmode_cursor_filled",
         "stream": false
       }
     ]
@@ -1037,15 +1047,15 @@
     "subtitle": "subtitles.minestuck.editmode_deploy",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_deploy_1",
+        "name": "minestuck:editmode/editmode_deploy_1",
         "stream": false
       },
       {
-        "name": "minestuck:random/editmode_deploy_2",
+        "name": "minestuck:editmode/editmode_deploy_2",
         "stream": false
       },
       {
-        "name": "minestuck:random/editmode_deploy_3",
+        "name": "minestuck:editmode/editmode_deploy_3",
         "stream": false
       }
     ]
@@ -1055,7 +1065,7 @@
     "subtitle": "subtitles.minestuck.editmode_place_bulk",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_place_bulk",
+        "name": "minestuck:editmode/editmode_place_bulk",
         "stream": false
       }
     ]

@@ -180,7 +180,7 @@ public final class EditmodeDragPackets
 			GristSet cost = entry != null ? entry.getCurrentCost(data.sburbData()) : GristCostRecipe.findCostForItem(stack, null, false, player.level());
 			
 			MutableGristSet missingCost = MutableGristSet.newDefault();
-			boolean anyBlockPlaced = false;
+			int placedCount = 0;
 			for(BlockPos pos : BlockPos.betweenClosed(positionStart, positionEnd))
 			{
 				int c = stack.getCount();
@@ -195,21 +195,26 @@ public final class EditmodeDragPackets
 					SoundType soundType = ((BlockItem) stack.getItem()).getBlock().defaultBlockState().getSoundType();
 					player.level().playSound(player, pos, soundType.getPlaceSound(), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
 					
-					anyBlockPlaced = true;
+					placedCount++;
 				}
 			}
 			
-			if(anyBlockPlaced)
+			if(placedCount > 0)
 			{
-				//broadcasts edit sound to other players.
-				player.level().playSound(player, positionEnd, MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+				BlockPos center = new BlockPos(
+						(positionStart.getX() + positionEnd.getX()) / 2,
+						(positionStart.getY() + positionEnd.getY()) / 2,
+						(positionStart.getZ() + positionEnd.getZ()) / 2
+				);
+				float pitch = 0.6f + Math.min(1.0f, (float)Math.log(placedCount + 1.0) / (float)Math.log(10000.0));
+				player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get(), SoundSource.AMBIENT, 1.0f, pitch);
 				int volume = (Math.abs(positionStart.getX() - positionEnd.getX()) + 1)
 						* (Math.abs(positionStart.getY() - positionEnd.getY()) + 1)
 						* (Math.abs(positionStart.getZ() - positionEnd.getZ()) + 1);
 				if(volume >= 24)
 				{
-					player.level().playSound(player, positionEnd, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
-					broadcastShake(player.serverLevel(), player, positionEnd, 0.5f, 10, true);
+					player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+					broadcastShake(player.serverLevel(), player, center, 0.5f, 10, true);
 				}
 				player.swing(hand);
 			}
@@ -217,7 +222,7 @@ public final class EditmodeDragPackets
 			if(!missingCost.isEmpty())
 				player.sendSystemMessage(GristCache.createMissingMessage(missingCost), true);
 			
-			ServerEditHandler.removeCursorEntity(player, !anyBlockPlaced);
+			ServerEditHandler.removeCursorEntity(player, placedCount == 0);
 		}
 	}
 	
@@ -665,16 +670,24 @@ public final class EditmodeDragPackets
 									   int blockCount, boolean hasMachine)
 	{
 		SoundEvent commitSound = isCopy ? MSSoundEvents.EVENT_EDIT_TOOL_COPY.get() : MSSoundEvents.EVENT_EDIT_TOOL_MOVE.get();
-		level.playSound(null, anchor, commitSound, SoundSource.AMBIENT, 1.0f, 1.0f);
-
+		
+		boolean swapXZ = rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90;
+		int destSizeX = swapXZ ? sizeZ : sizeX;
+		int destSizeZ = swapXZ ? sizeX : sizeZ;
+		int destSizeY = max.getY() - min.getY() + 1;
+		BlockPos center = anchor.offset(destSizeX / 2, destSizeY / 2, destSizeZ / 2);
+		float pitch = 0.6f + Math.min(1.0f, (float)Math.log(blockCount + 1.0) / (float)Math.log(10000.0));
+		
+		level.playSound(null, center, commitSound, SoundSource.AMBIENT, 1.0f, pitch);
+		
 		if(hasMachine)
 		{
-			level.playSound(null, anchor, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
-			broadcastShake(player.serverLevel(), player, anchor, 0.8f, 12, false);
+			level.playSound(null, center, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			broadcastShake(player.serverLevel(), player, center, 0.8f, 12, false);
 		} else if(blockCount >= 24)
 		{
-			level.playSound(null, anchor, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
-			broadcastShake(player.serverLevel(), player, anchor, 0.6f, 12, false);
+			level.playSound(null, center, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			broadcastShake(player.serverLevel(), player, center, 0.6f, 12, false);
 		}
 		player.swing(InteractionHand.MAIN_HAND);
 		
@@ -682,13 +695,8 @@ public final class EditmodeDragPackets
 		
 		if(isCopy)
 		{
-			boolean swapXZ = rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90;
-			int rotatedSizeX = swapXZ ? sizeZ : sizeX;
-			int rotatedSizeZ = swapXZ ? sizeX : sizeZ;
-			int sizeY = max.getY() - min.getY() + 1;
-			
 			BlockPos newMin = anchor;
-			BlockPos newMax = anchor.offset(rotatedSizeX - 1, sizeY - 1, rotatedSizeZ - 1);
+			BlockPos newMax = anchor.offset(destSizeX - 1, destSizeY - 1, destSizeZ - 1);
 			PacketDistributor.sendToPlayer(player, new ServerEditPackets.SelectionUpdate(false, newMin, newMax));
 			
 			if(MinestuckConfig.SERVER.visualsToOthers.get())
@@ -832,7 +840,7 @@ public final class EditmodeDragPackets
 			cap.setEditTrace(hitVector, side);
 			
 			MutableGristSet missingCost = MutableGristSet.newDefault();
-			boolean anyBlockDestroyed = false;
+			int destroyedCount = 0;
 			for(BlockPos pos : BlockPos.betweenClosed(positionStart, positionEnd))
 			{
 				BlockState block = player.level().getBlockState(pos);
@@ -845,21 +853,26 @@ public final class EditmodeDragPackets
 					player.level().levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(block));
 					player.level().gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(player, block));
 					
-					anyBlockDestroyed = true;
+					destroyedCount++;
 				}
 			}
 			
-			if(anyBlockDestroyed)
+			if(destroyedCount > 0)
 			{
-				//broadcasts edit sound to other players.
-				player.level().playSound(player, positionEnd, MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, 0.85f);
+				BlockPos center = new BlockPos(
+						(positionStart.getX() + positionEnd.getX()) / 2,
+						(positionStart.getY() + positionEnd.getY()) / 2,
+						(positionStart.getZ() + positionEnd.getZ()) / 2
+				);
+				float pitch = 0.6f + Math.min(1.0f, (float)Math.log(destroyedCount + 1.0) / (float)Math.log(10000.0));
+				player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, pitch);
 				player.swing(InteractionHand.MAIN_HAND);
 			}
 			
 			if(!missingCost.isEmpty())
 				player.sendSystemMessage(GristCache.createMissingMessage(missingCost), true);
 			
-			ServerEditHandler.removeCursorEntity(player, !anyBlockDestroyed);
+			ServerEditHandler.removeCursorEntity(player, destroyedCount == 0);
 		}
 	}
 	

@@ -2631,6 +2631,7 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addSubtitles("tool_copy", "Server copy blocks");
 		addSubtitles("editmode_enter", "Server enter edit mode");
 		addSubtitles("editmode_exit", "Server exit edit mode");
+		addSubtitles("editmode_select_resize", "Selection area resizing");
 		addSubtitles("editmode_cursor_empty", "Cursor clicks");
 		addSubtitles("editmode_cursor_filled", "Something shifts");
 		addSubtitles("edit_mode.deploy", "Heavy machinery grinds into place");

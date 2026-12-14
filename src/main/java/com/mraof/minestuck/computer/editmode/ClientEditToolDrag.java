@@ -245,7 +245,9 @@ public class ClientEditToolDrag
 		BlockPos oldPos2 = cap.getEditPos2();
 		boolean changed = !newPos2.equals(oldPos2);
 		
-		if(changed && hasSelectionSizeChangedByOne(cap.getEditPos1(), oldPos2, newPos2))
+		boolean isPlacementTool = targetTool == EditTools.ToolMode.REVISE || targetTool == EditTools.ToolMode.RECYCLE;
+		
+		if(changed && !isPlacementTool && hasSelectionSizeChangedByOne(cap.getEditPos1(), oldPos2, newPos2))
 			updateCursorSound(player, newPos2, false);
 		
 		cap.setEditPos2(newPos2);
