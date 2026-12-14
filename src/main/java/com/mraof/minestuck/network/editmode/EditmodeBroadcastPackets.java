@@ -291,9 +291,17 @@ public final class EditmodeBroadcastPackets
 		{
 			if(!broadcastEnabled(player)) return;
 			
-			var sound = kind == 0 ? MSSoundEvents.EVENT_EDIT_TOOL_SELECT.get() : MSSoundEvents.EVENT_EDIT_TOOL_CLEAR.get();
-			player.level().playSound(player, player.blockPosition(), sound, SoundSource.AMBIENT, 1.0f, 1.0f);
+			var sound = switch(kind)
+			{
+				case 0 -> MSSoundEvents.EVENT_EDIT_TOOL_SELECT.get();
+				case 1 -> MSSoundEvents.EVENT_EDIT_TOOL_CLEAR.get();
+				case 2 -> MSSoundEvents.EVENT_EDIT_MODE_SELECT_RESIZE.get();
+				default -> null;
+			};
+			if(sound != null)
+				player.level().playSound(player, player.blockPosition(), sound, SoundSource.AMBIENT, kind == 2 ? 0.25f : 1.0f, 1.0f);
 		}
+
 	}
 	
 	public record ClientSessionClear(UUID editorId) implements MSPacket.PlayToClient

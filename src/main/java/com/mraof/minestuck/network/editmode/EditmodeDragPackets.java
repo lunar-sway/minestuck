@@ -206,8 +206,6 @@ public final class EditmodeDragPackets
 						(positionStart.getY() + positionEnd.getY()) / 2,
 						(positionStart.getZ() + positionEnd.getZ()) / 2
 				);
-				float pitch = 0.6f + Math.min(1.0f, (float)Math.log(placedCount + 1.0) / (float)Math.log(10000.0));
-				player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get(), SoundSource.AMBIENT, 1.0f, pitch);
 				int volume = (Math.abs(positionStart.getX() - positionEnd.getX()) + 1)
 						* (Math.abs(positionStart.getY() - positionEnd.getY()) + 1)
 						* (Math.abs(positionStart.getZ() - positionEnd.getZ()) + 1);
@@ -215,6 +213,10 @@ public final class EditmodeDragPackets
 				{
 					player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 					broadcastShake(player.serverLevel(), player, center, 0.5f, 10, true);
+				}
+				else
+				{
+					player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 				}
 				player.swing(hand);
 			}
@@ -676,9 +678,6 @@ public final class EditmodeDragPackets
 		int destSizeZ = swapXZ ? sizeX : sizeZ;
 		int destSizeY = max.getY() - min.getY() + 1;
 		BlockPos center = anchor.offset(destSizeX / 2, destSizeY / 2, destSizeZ / 2);
-		float pitch = 0.6f + Math.min(1.0f, (float)Math.log(blockCount + 1.0) / (float)Math.log(10000.0));
-		
-		level.playSound(null, center, commitSound, SoundSource.AMBIENT, 1.0f, pitch);
 		
 		if(hasMachine)
 		{
@@ -688,6 +687,10 @@ public final class EditmodeDragPackets
 		{
 			level.playSound(null, center, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 			broadcastShake(player.serverLevel(), player, center, 0.6f, 12, false);
+		}
+		else
+		{
+			level.playSound(null, center, commitSound, SoundSource.AMBIENT, 1.0f, 1.0f);
 		}
 		player.swing(InteractionHand.MAIN_HAND);
 		
@@ -864,8 +867,7 @@ public final class EditmodeDragPackets
 						(positionStart.getY() + positionEnd.getY()) / 2,
 						(positionStart.getZ() + positionEnd.getZ()) / 2
 				);
-				float pitch = 0.6f + Math.min(1.0f, (float)Math.log(destroyedCount + 1.0) / (float)Math.log(10000.0));
-				player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, pitch);
+				player.level().playSound(player, center, MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 				player.swing(InteractionHand.MAIN_HAND);
 			}
 			

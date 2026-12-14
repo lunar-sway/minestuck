@@ -24,6 +24,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.core.BlockPos;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -246,9 +247,8 @@ public class ClientEditToolDrag
 		boolean changed = !newPos2.equals(oldPos2);
 		
 		boolean isPlacementTool = targetTool == EditTools.ToolMode.REVISE || targetTool == EditTools.ToolMode.RECYCLE;
-		
-		if(changed && !isPlacementTool && hasSelectionSizeChangedByOne(cap.getEditPos1(), oldPos2, newPos2))
-			updateCursorSound(player, newPos2, false);
+		if(changed && hasSelectionSizeChangedByOne(cap.getEditPos1(), oldPos2, newPos2))
+			updateCursorSound(player, newPos2, isPlacementTool ? 2 : 0);
 		
 		cap.setEditPos2(newPos2);
 		
@@ -303,7 +303,7 @@ public class ClientEditToolDrag
 				active, kind, pos1 != null ? pos1 : BlockPos.ZERO, pos2 != null ? pos2 : BlockPos.ZERO));
 	}
 	
-	private static void updateCursorSound(Player player, BlockPos newPos, boolean filled)
+	private static void updateCursorSound(Player player, BlockPos newPos, int kind)
 	{
 		if(newPos == null || newPos.equals(lastCursorPos))
 			return;
@@ -314,12 +314,21 @@ public class ClientEditToolDrag
 		lastCursorPos = newPos.immutable();
 		lastCursorSoundTick = player.tickCount;
 		
-		net.minecraft.sounds.SoundEvent sound = (filled
-				? MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED
-				: MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY).get();
+		SoundEvent sound = switch(kind)
+		{
+			case 1 -> MSSoundEvents.EVENT_EDIT_MODE_CURSOR_FILLED.get();
+			case 2 -> MSSoundEvents.EVENT_EDIT_MODE_SELECT_RESIZE.get();
+			default -> MSSoundEvents.EVENT_EDIT_MODE_CURSOR_EMPTY.get();
+		};
 		
 		player.playSound(sound, 0.25f, 1.0f);
-		PacketDistributor.sendToServer(new CursorSoundPacket(newPos, filled));
+		if(kind == 2)
+		{
+			if(ClientEditmodeData.isBroadcastEnabled())
+				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastToolSound(2));
+		}
+		else
+			PacketDistributor.sendToServer(new CursorSoundPacket(newPos, kind == 1));
 	}
 	
 	/**
@@ -339,6 +348,7 @@ public class ClientEditToolDrag
 		else
 			PacketDistributor.sendToServer(new EditmodeDragPackets.Destroy(false, pos1, pos2, cap.getEditTraceHit(), cap.getEditTraceDirection()));
 		
+		boolean isBulkRevise = false;
 		if(targetTool == EditTools.ToolMode.REVISE && pos1 != null && pos2 != null)
 		{
 			int volume = (Math.abs(pos1.getX() - pos2.getX()) + 1)
@@ -346,16 +356,18 @@ public class ClientEditToolDrag
 					* (Math.abs(pos1.getZ() - pos2.getZ()) + 1);
 			if(volume >= BULK_PLACE_THRESHOLD)
 			{
+				isBulkRevise = true;
 				ClientScreenShake.shake(0.5f, 10);
 				player.playSound(MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), 1.0f, 1.0f);
 			}
 		}
 		
-		playSoundAndSetParticles(player, targetTool == EditTools.ToolMode.REVISE, pos1, pos2);
+		playSoundAndSetParticles(player, targetTool == EditTools.ToolMode.REVISE, pos1, pos2, !isBulkRevise);
 		broadcastDragBox(targetTool, false, null, null);
 		cap.resetDragTools();
 		lastCursorPos = null;
 	}
+
 	
 	public static boolean isValidDragToolOrNull(EditTools.ToolMode toolMode) { return toolMode == null || isValidDragTool(toolMode); }
 	
@@ -632,7 +644,7 @@ public class ClientEditToolDrag
 			cap.setPreview(copyDown, minCorner);
 			lastAnchor = minCorner;
 			
-			updateCursorSound(player, minCorner, !copyDown);
+			updateCursorSound(player, minCorner, copyDown ? 0 : 1);
 			
 			if(ClientEditmodeData.isBroadcastEnabled() && previewChanged)
 				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewTransform(true, minCorner, cap.getPreviewRotation(), copyDown));
@@ -760,7 +772,7 @@ public class ClientEditToolDrag
 	/**
 	 * Sets particles and sounds for local player, since level.playSound only broadcasts to other, non-local players.
 	 */
-	private static void playSoundAndSetParticles(Player player, boolean fill, BlockPos positionStart, BlockPos positionEnd)
+	private static void playSoundAndSetParticles(Player player, boolean fill, BlockPos positionStart, BlockPos positionEnd, boolean playSound)
 	{
 		ItemStack stack = player.getMainHandItem().isEmpty() ? player.getOffhandItem() : player.getMainHandItem();
 		
@@ -789,8 +801,8 @@ public class ClientEditToolDrag
 		}
 		
 		//Play edit sound locally, if a block is able to be placed/broken.
-		if(anyBlockEdited)
-			player.level().playSound(player, positionEnd, fill ? MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get() : MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, fill ? 1.0f : 0.85f);
+		if(anyBlockEdited && playSound)
+			player.level().playSound(player, positionEnd, fill ? MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get() : MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 	}
 	
 	/**
