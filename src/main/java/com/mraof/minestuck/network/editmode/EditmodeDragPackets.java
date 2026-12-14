@@ -318,11 +318,42 @@ public final class EditmodeDragPackets
 		
 		finalizeWorld(level, captured, placedPositions, isCopy);
 		
+		if(!captured.isEmpty())
+		{
+			List<BlockPos> from = new ArrayList<>(captured.size());
+			for(Captured c : captured)
+				from.add(c.sourcePos());
+			PacketDistributor.sendToPlayer(player, new LocalMoveTransition(from, placedPositions, isCopy));
+		}
+		
 		TransferResult transferResult = calculateActualCost(level, data, captured, placedPositions, isCopy);
 		if(transferResult.blockCount() > 0)
 			announceResult(player, level, min, max, anchor, sizeX, sizeZ, isCopy, rotation, transferResult.blockCount(), transferResult.hasMachine());
 		else
 			ServerEditHandler.removeCursorEntity(player, true);
+	}
+	
+	public record LocalMoveTransition(List<BlockPos> from, List<BlockPos> to, boolean isCopy) implements MSPacket.PlayToClient
+	{
+		public static final Type<LocalMoveTransition> ID = new Type<>(Minestuck.id("editmode_drag/local_move_transition"));
+		public static final StreamCodec<FriendlyByteBuf, LocalMoveTransition> STREAM_CODEC = StreamCodec.composite(
+				ByteBufCodecs.collection(ArrayList::new, BlockPos.STREAM_CODEC), LocalMoveTransition::from,
+				ByteBufCodecs.collection(ArrayList::new, BlockPos.STREAM_CODEC), LocalMoveTransition::to,
+				ByteBufCodecs.BOOL, LocalMoveTransition::isCopy,
+				LocalMoveTransition::new
+		);
+		
+		@Override
+		public Type<? extends CustomPacketPayload> type()
+		{
+			return ID;
+		}
+		
+		@Override
+		public void execute(IPayloadContext context)
+		{
+			ClientMoveTransitions.start(from, to, isCopy);
+		}
 	}
 	
 	//counts multipart objects
@@ -671,6 +702,10 @@ public final class EditmodeDragPackets
 									   int sizeX, int sizeZ, boolean isCopy, Rotation rotation,
 									   int blockCount, boolean hasMachine)
 	{
+		if(MinestuckConfig.SERVER.visualsToOthers.get())
+			PacketDistributor.sendToPlayersTrackingEntity(player,
+					new EditmodeBroadcastPackets.ClientMoveTransition(player.getUUID(), min, max, anchor, rotation.ordinal(), isCopy));
+
 		SoundEvent commitSound = isCopy ? MSSoundEvents.EVENT_EDIT_TOOL_COPY.get() : MSSoundEvents.EVENT_EDIT_TOOL_MOVE.get();
 		
 		boolean swapXZ = rotation == Rotation.CLOCKWISE_90 || rotation == Rotation.COUNTERCLOCKWISE_90;

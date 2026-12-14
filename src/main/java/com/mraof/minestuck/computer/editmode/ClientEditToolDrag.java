@@ -972,10 +972,11 @@ public class ClientEditToolDrag
 	
 	private static void renderMoveTransitionOutlines(PoseStack poseStack, VertexConsumer lineBuffer, Vec3 camPos)
 	{
-		for(double[] pos : ClientMoveTransitions.getInterpolatedPositions())
+		for(ClientMoveTransitions.Interpolated p : ClientMoveTransitions.getInterpolatedPositions())
 		{
-			AABB box = new AABB(pos[0], pos[1], pos[2], pos[0] + 1, pos[1] + 1, pos[2] + 1).move(-camPos.x, -camPos.y, -camPos.z).deflate(0.03);
-			drawBoxOutline(poseStack, lineBuffer, box, 1f, 0.75f, 0f, 0.7f);
+			AABB box = new AABB(p.x(), p.y(), p.z(), p.x() + 1, p.y() + 1, p.z() + 1)
+					.move(-camPos.x, -camPos.y, -camPos.z).deflate(0.03);
+			drawBoxOutline(poseStack, lineBuffer, box, p.r(), p.g(), p.b(), 0.7f);
 		}
 	}
 	

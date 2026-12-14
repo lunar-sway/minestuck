@@ -157,7 +157,7 @@ public final class EditmodeBroadcastPackets
 		}
 	}
 	
-	public record BroadcastMoveTransition(BlockPos oldPos1, BlockPos oldPos2, BlockPos anchor, int rotation) implements MSPacket.PlayToServer
+	public record BroadcastMoveTransition(BlockPos oldPos1, BlockPos oldPos2, BlockPos anchor, int rotation, boolean isCopy) implements MSPacket.PlayToServer
 	{
 		public static final Type<BroadcastMoveTransition> ID = new Type<>(Minestuck.id("editmode_broadcast/move_transition"));
 		public static final StreamCodec<FriendlyByteBuf, BroadcastMoveTransition> STREAM_CODEC = StreamCodec.composite(
@@ -165,6 +165,7 @@ public final class EditmodeBroadcastPackets
 				BlockPos.STREAM_CODEC, BroadcastMoveTransition::oldPos2,
 				BlockPos.STREAM_CODEC, BroadcastMoveTransition::anchor,
 				ByteBufCodecs.VAR_INT, BroadcastMoveTransition::rotation,
+				ByteBufCodecs.BOOL, BroadcastMoveTransition::isCopy,
 				BroadcastMoveTransition::new
 		);
 		
@@ -177,11 +178,11 @@ public final class EditmodeBroadcastPackets
 			if(!broadcastEnabled(player))
 				return;
 			PacketDistributor.sendToPlayersTrackingEntity(player,
-					new ClientMoveTransition(player.getUUID(), oldPos1, oldPos2, anchor, rotation));
+					new ClientMoveTransition(player.getUUID(), oldPos1, oldPos2, anchor, rotation, isCopy));
 		}
 	}
 	
-	public record ClientMoveTransition(UUID editorId, BlockPos oldPos1, BlockPos oldPos2, BlockPos anchor, int rotation) implements MSPacket.PlayToClient
+	public record ClientMoveTransition(UUID editorId, BlockPos oldPos1, BlockPos oldPos2, BlockPos anchor, int rotation, boolean isCopy) implements MSPacket.PlayToClient
 	{
 		public static final Type<ClientMoveTransition> ID = new Type<>(Minestuck.id("editmode_broadcast/client_move_transition"));
 		public static final StreamCodec<FriendlyByteBuf, ClientMoveTransition> STREAM_CODEC = StreamCodec.composite(
@@ -190,6 +191,7 @@ public final class EditmodeBroadcastPackets
 				BlockPos.STREAM_CODEC, ClientMoveTransition::oldPos2,
 				BlockPos.STREAM_CODEC, ClientMoveTransition::anchor,
 				ByteBufCodecs.VAR_INT, ClientMoveTransition::rotation,
+				ByteBufCodecs.BOOL, ClientMoveTransition::isCopy,
 				ClientMoveTransition::new
 		);
 		
@@ -203,7 +205,10 @@ public final class EditmodeBroadcastPackets
 			if(session == null || session.previewBlocks.isEmpty())
 				return;
 			
-			BlockPos min = new BlockPos(Math.min(oldPos1.getX(), oldPos2.getX()), Math.min(oldPos1.getY(), oldPos2.getY()), Math.min(oldPos1.getZ(), oldPos2.getZ()));
+			BlockPos min = new BlockPos(
+					Math.min(oldPos1.getX(), oldPos2.getX()),
+					Math.min(oldPos1.getY(), oldPos2.getY()),
+					Math.min(oldPos1.getZ(), oldPos2.getZ()));
 			Rotation rot = Rotation.values()[Math.floorMod(rotation, 4)];
 			
 			List<BlockPos> from = new ArrayList<>();
@@ -213,7 +218,7 @@ public final class EditmodeBroadcastPackets
 				from.add(min.offset(entry.localOffset()));
 				to.add(anchor.offset(EditmodeDragPackets.rotateOffset(entry.localOffset(), session.previewSizeX, session.previewSizeZ, rot)));
 			}
-			ClientMoveTransitions.start(from, to);
+			ClientMoveTransitions.start(from, to, isCopy);
 		}
 	}
 	
