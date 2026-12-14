@@ -577,7 +577,7 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 				if(stack.getItem() instanceof MultiblockItem)
 				{
 					BlockPos pos = event.getPos();
-					player.level().playSound(null, pos, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+					player.level().playSound(null, pos, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 					EditmodeDragPackets.broadcastShake(player.serverLevel(), player, pos, 0.8f, 12, false);
 				}
 			} else

@@ -1032,12 +1032,20 @@
       }
     ]
   },
-  "event.edit_mode.deploy_heavy": {
+  "event.edit_mode.deploy": {
     "category": "ambient",
-    "subtitle": "subtitles.minestuck.editmode_deploy_heavy",
+    "subtitle": "subtitles.minestuck.editmode_deploy",
     "sounds": [
       {
-        "name": "minestuck:random/editmode_deploy_heavy",
+        "name": "minestuck:random/editmode_deploy_1",
+        "stream": false
+      },
+      {
+        "name": "minestuck:random/editmode_deploy_2",
+        "stream": false
+      },
+      {
+        "name": "minestuck:random/editmode_deploy_3",
         "stream": false
       }
     ]

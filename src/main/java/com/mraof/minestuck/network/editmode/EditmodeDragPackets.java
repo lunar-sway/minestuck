@@ -669,7 +669,7 @@ public final class EditmodeDragPackets
 
 		if(hasMachine)
 		{
-			level.playSound(null, anchor, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY_HEAVY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			level.playSound(null, anchor, MSSoundEvents.EVENT_EDIT_MODE_DEPLOY.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 			broadcastShake(player.serverLevel(), player, anchor, 0.8f, 12, false);
 		} else if(blockCount >= 24)
 		{
