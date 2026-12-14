@@ -20,7 +20,11 @@ public final class ClientMoveTransitions
 	{
 		long now = System.currentTimeMillis();
 		for(int i = 0; i < from.size(); i++)
-			active.add(new Transition(from.get(i), to.get(i), now, isCopy));
+		{
+			BlockPos fromPos = from.get(i);
+			active.removeIf(t -> t.from().equals(fromPos) && now - t.startTime() < DURATION_MS);
+			active.add(new Transition(fromPos, to.get(i), now, isCopy));
+		}
 	}
 	
 	public static boolean hasActive()
