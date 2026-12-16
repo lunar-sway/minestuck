@@ -7,16 +7,7 @@ plugins {
 repositories {
     maven {
         // location of the maven that hosts JEI files
-        name = 'Progwml6 maven'
-        url = 'https://dvs1.progwml6.com/files/maven/'
-        content {
-            includeGroup 'mezz.jei'
-        }
-    }
-    maven {
-        // location of a maven mirror for JEI files, as a fallback
-        name = 'ModMaven'
-        url = 'https://modmaven.dev'
+        url = 'https://maven.blamejared.com/'
         content {
             includeGroup 'mezz.jei'
         }
@@ -104,7 +95,7 @@ neoForge {
 dependencies {
     // annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
-	// http://dvs1.progwml6.com/files/maven
+	// https://maven.blamejared.com
     compileOnly "mezz.jei:jei-${mc_version}-common-api:${mc_jei_version}"
     compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${mc_jei_version}"
     runtimeOnly "mezz.jei:jei-${mc_version}-neoforge:${mc_jei_version}"
