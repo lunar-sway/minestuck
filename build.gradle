@@ -5,43 +5,65 @@ plugins {
 }
 
 repositories {
-    maven {
-        // location of the maven that hosts JEI files
-        url = 'https://maven.blamejared.com/'
-        content {
+    exclusiveContent {
+        forRepository {
+            maven { // JEI
+                url = 'https://maven.blamejared.com/'
+            }
+        }
+        filter {
             includeGroup 'mezz.jei'
         }
     }
-    maven {
-        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
-        content {
+    exclusiveContent {
+        forRepository {
+            maven { // Geckolib
+                url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+            }
+        }
+        filter {
             includeGroup 'software.bernie.geckolib'
         }
     }
-    maven {
-        url = "https://cursemaven.com"
-        content {
-            includeGroup "curse.maven"
+    exclusiveContent {
+        forRepository {
+            maven {
+                url = 'https://cursemaven.com'
+            }
+        }
+        filter {
+            includeGroup 'curse.maven'
         }
     }
-    maven {
-        // maven that contains infiniverse
-        url = "https://maven.commoble.net/releases/"
-        content {
+    exclusiveContent {
+        forRepository {
+            maven { // Infiniverse
+                url = 'https://maven.commoble.net/releases/'
+            }
+        }
+        filter {
             includeGroup 'net.commoble.infiniverse'
         }
     }
-    maven { // Create, Ponder, Flywheel
-        url = "https://maven.createmod.net"
-        content {
+    exclusiveContent {
+        forRepository {
+            maven { // Create, Ponder, Flywheel
+                url = 'https://maven.createmod.net'
+            }
+        }
+        filter {
             includeGroup 'com.simibubi.create'
             includeGroup 'net.createmod.ponder'
             includeGroup 'dev.engine-room.flywheel'
         }
     }
-    maven { // Registrate
-        url = "https://maven.ithundxr.dev/snapshots"
-        content {
+    exclusiveContent {
+        forRepository {
+            maven { // Registrate
+                url = 'https://maven.ithundxr.dev/snapshots'
+            }
+        }
+        filter {
             includeGroup 'com.tterrag.registrate'
         }
     }
