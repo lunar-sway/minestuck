@@ -11,6 +11,7 @@ import com.mraof.minestuck.api.alchemy.recipe.GristCostRecipe;
 import com.mraof.minestuck.block.machine.MachineBlock;
 import com.mraof.minestuck.block.machine.MachineMultiblock;
 import com.mraof.minestuck.computer.editmode.*;
+import com.mraof.minestuck.event.EditmodeMultipartEvent;
 import com.mraof.minestuck.item.components.EncodedItemComponent;
 import com.mraof.minestuck.item.block.MultiblockItem;
 import com.mraof.minestuck.item.components.MSItemComponents;
@@ -57,6 +58,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -67,6 +69,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
+import static com.mraof.minestuck.event.EditmodeMultipartEvent.*;
 import static com.mraof.minestuck.network.MSPayloads.VEC3_STREAM_CODEC;
 
 public final class EditmodeDragPackets
@@ -459,21 +462,6 @@ public final class EditmodeDragPackets
 		return new CaptureResult(captured, worstCaseCost.asImmutable());
 	}
 	
-	private static boolean isInside(BlockPos pos, BlockPos min, BlockPos max)
-	{
-		return pos.getX() >= min.getX() && pos.getX() <= max.getX() && pos.getY() >= min.getY() && pos.getY() <= max.getY() && pos.getZ() >= min.getZ() && pos.getZ() <= max.getZ();
-	}
-	
-	private record Multipart(Object key, List<BlockPos> positions)
-	{
-		boolean isFullyInside(BlockPos min, BlockPos max)
-		{
-			for(BlockPos pos : positions)
-				if(!isInside(pos, min, max)) return false;
-			return true;
-		}
-	}
-	
 	@Nullable
 	private static Multipart findMultipart(Level level, BlockPos pos, BlockState state)
 	{
@@ -525,7 +513,9 @@ public final class EditmodeDragPackets
 			return null;
 		}
 		
-		return null;
+		EditmodeMultipartEvent event = new EditmodeMultipartEvent(level, pos, state);
+		NeoForge.EVENT_BUS.post(event);
+		return event.getMultipart();
 	}
 	
 	private record MachineKey(MachineMultiblock multiblock, MachineMultiblock.Placement placement)

@@ -15,6 +15,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Separated edit mode hotkeys in settings
+- Now the cruxtruder lid can be knocked off by dropping something heavy onto it
 
 ### Contributors for this release
 
