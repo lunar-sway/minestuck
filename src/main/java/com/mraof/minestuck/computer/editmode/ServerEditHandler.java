@@ -675,7 +675,7 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 	public static void updateCursorEntity(ServerPlayer player, Vec3 newPosition, float cursorLean, boolean flip, UUID uuid)
 	{
 		Entity entity = player.serverLevel().getEntity(uuid);
-		if (entity instanceof ServerCursorEntity cursor)
+		if(entity instanceof ServerCursorEntity cursor)
 		{
 			cursor.moveTo(newPosition.x, newPosition.y, newPosition.z, cursorLean - 45.0f, flip ? 135f : 45f);
 			cursor.setYBodyRot(cursorLean - 45.0f);

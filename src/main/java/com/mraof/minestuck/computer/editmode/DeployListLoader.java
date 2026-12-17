@@ -139,16 +139,12 @@ public class DeployListLoader extends SimpleJsonResourceReloadListener
 	private BiFunction<Boolean, SburbPlayerData, GristSet> entryGristSet(DeployDataEntry entry)
 	{
 		return (primary, playerData) -> {
-			MutableGristSet set = MutableGristSet.newDefault();
 			if(entry.cost.isEmpty())
 			{
 				ItemStack stack = entry.stack.copy();
 				stack.setCount(1);
 				GristSet baseCost = GristCostRecipe.findCostForItem(stack, null, false, ServerLifecycleHooks.getCurrentServer().overworld());
-				if(baseCost == null)
-					return null;
-				set = baseCost.mutableCopy();
-				return set.asImmutable();
+				return baseCost != null ? baseCost.asImmutable() : null;
 			}
 			
 			MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
@@ -160,6 +156,7 @@ public class DeployListLoader extends SimpleJsonResourceReloadListener
 				if(!qualifies)
 					continue;
 				
+				MutableGristSet set = MutableGristSet.newDefault();
 				if(cost.grist().isPresent())
 					set.add(cost.grist().get());
 				if(cost.primary() != 0)
