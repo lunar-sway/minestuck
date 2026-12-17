@@ -4,6 +4,10 @@
     "minecraft:spawner",
     "minecraft:trial_spawner",
     "minecraft:vault",
-    "minecraft:reinforced_deepslate"
+    "minecraft:reinforced_deepslate",
+    "minecraft:bedrock",
+    "minecraft:barrier",
+    "minecraft:command_block",
+    "minecraft:end_portal_frame"
   ]
 }
