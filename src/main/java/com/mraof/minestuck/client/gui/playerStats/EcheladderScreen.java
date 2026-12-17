@@ -558,19 +558,16 @@ public class EcheladderScreen extends PlayerStatsScreen
 		{
 			if(ycor >= yOffset + 35 && ycor < yOffset + 42)
 			{
-				if (scroll < maxScroll){
-					scroll++;
-				}
+				if(scroll < maxScroll) scroll++;
 				return true;
 			} else if(ycor >= yOffset + 185 && ycor < yOffset + 192)
 			{
-				if (scroll > 0){
-					scroll--;
-				}
+				if(scroll > 0) scroll--;
 				return true;
-			} else if(ycor >= yOffset + 43 && ycor < yOffset + 184){
+			} else if(ycor >= yOffset + 43 && ycor < yOffset + 184)
+			{
 				isDraggingScroll = true;
-				int calculatedScroll = (int) (maxScroll  * (1.0 - ((ycor - (yOffset + 43.0)) / 141.0)));
+				int calculatedScroll = (int) (maxScroll * (1.0 - ((ycor - (yOffset + 43.0)) / 141.0)));
 				scroll = Mth.clamp(calculatedScroll, 0, maxScroll);
 				return true;
 			}
@@ -580,9 +577,11 @@ public class EcheladderScreen extends PlayerStatsScreen
 	}
 	
 	@Override
-	public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-		if (this.isDraggingScroll) {
-			int calculatedScroll = (int) (maxScroll  * (1.0 - ((mouseY - (yOffset + 43.0)) / 141.0)));
+	public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY)
+	{
+		if(this.isDraggingScroll)
+		{
+			int calculatedScroll = (int) (maxScroll * (1.0 - ((mouseY - (yOffset + 43.0)) / 141.0)));
 			scroll = Mth.clamp(calculatedScroll, 0, maxScroll);
 			return true;
 		}
@@ -591,7 +590,8 @@ public class EcheladderScreen extends PlayerStatsScreen
 	
 	
 	@Override
-	public boolean mouseReleased(double mouseX, double mouseY, int button){
+	public boolean mouseReleased(double mouseX, double mouseY, int button)
+	{
 		isDraggingScroll = false;
 		return super.mouseReleased(mouseX, mouseY, button);
 	}
