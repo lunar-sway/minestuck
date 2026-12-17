@@ -235,9 +235,9 @@ public final class EditmodeDragPackets
 	private static ItemCostResult computeItemStackCost(ItemStack stack, SburbPlayerData playerData, Level level, int depth)
 	{
 		if(stack.isEmpty())
-			return new ItemCostResult(MutableGristSet.newDefault().asImmutable(), false);
+			return new ItemCostResult(GristSet.EMPTY, false);
 		if(depth > MAX_CONTAINER_RECURSION_DEPTH)
-			return new ItemCostResult(MutableGristSet.newDefault().asImmutable(), true);
+			return new ItemCostResult(GristSet.EMPTY, true);
 		
 		MutableGristSet total = MutableGristSet.newDefault();
 		boolean truncated = false;
@@ -245,7 +245,7 @@ public final class EditmodeDragPackets
 		DeployEntry entry = DeployList.getEntryForItem(stack, playerData, level);
 		GristSet baseCost = entry != null ? entry.getRepeatCost(playerData) : GristCostRecipe.findCostForItem(stack, null, false, level);
 		if(baseCost == null)
-			return new ItemCostResult(MutableGristSet.newDefault().asImmutable(), true);
+			return new ItemCostResult(GristSet.EMPTY, true);
 		total.add(baseCost.asImmutable());
 		
 		ItemContainerContents containerComponent = stack.get(DataComponents.CONTAINER);
@@ -647,15 +647,10 @@ public final class EditmodeDragPackets
 		if(!isCopy)
 		{
 			for(Captured c : captured)
-				for(Direction dir : Direction.values())
-					affected.add(c.sourcePos().relative(dir));
-		}
-		
-		if(!isCopy)
-		{
-			for(Captured c : captured)
 			{
 				BlockPos source = c.sourcePos();
+				for(Direction dir : Direction.values())
+					affected.add(source.relative(dir));
 				level.updateNeighborsAt(source, level.getBlockState(source).getBlock());
 			}
 		}
@@ -772,22 +767,13 @@ public final class EditmodeDragPackets
 		return !level.getEntities((Entity) null, box, entity -> !entity.isSpectator()).isEmpty();
 	}
 	
-/*	*//** 5% of the item normal cost per grist type rounded; floor of 1 per type present. *//*
-	private static GristSet.Immutable moveCost(GristSet fullCost)
-	{
-		long totalValue = 0;
-		for(GristAmount amount : fullCost.asAmounts()) totalValue += amount.amount();
-		long buildAmount = Math.max(1, Math.round(totalValue * 0.05));
-		return GristTypes.BUILD.get().amount(1);
-	}*/
-	
 	/**
 	 * Cost of the entire move operation using floor(log2(blockCount))
 	 */
 	private static GristSet.Immutable moveCost(int blockCount)
 	{
 		if(blockCount <= 1)
-			return MutableGristSet.newDefault().asImmutable();
+			return GristSet.EMPTY;
 		int amount = 31 - Integer.numberOfLeadingZeros(blockCount);
 		return GristTypes.BUILD.get().amount(amount);
 	}
