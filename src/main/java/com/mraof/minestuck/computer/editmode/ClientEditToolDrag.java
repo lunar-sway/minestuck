@@ -599,22 +599,39 @@ public class ClientEditToolDrag
 		boolean previewJustStarted = (moveDown && !wasPreviewingMove) || (copyDown && !wasPreviewingCopy);
 		if(previewJustStarted)
 		{
+			BlockPos captureMin = null;
+			BlockPos captureMax = null;
 			if(cap.getSelectionPos1() != null && cap.getSelectionPos2() != null)
 			{
 				BlockPos a = cap.getSelectionPos1(), b = cap.getSelectionPos2();
-				BlockPos captureMin = new BlockPos(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()));
-				BlockPos captureMax = new BlockPos(Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ()));
+				captureMin = new BlockPos(Math.min(a.getX(), b.getX()), Math.min(a.getY(), b.getY()), Math.min(a.getZ(), b.getZ()));
+				captureMax = new BlockPos(Math.max(a.getX(), b.getX()), Math.max(a.getY(), b.getY()), Math.max(a.getZ(), b.getZ()));
 				ClientSelectionCache.capture(player.level(), captureMin, captureMax);
-				
-				if(ClientEditmodeData.isBroadcastEnabled())
-					PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewStart(captureMin, captureMax));
 			}
 			
-			//default placement distance scales with the footprint, so big structures land clear of the player by default
-			double diagonal = Math.sqrt((double) ClientSelectionCache.getSizeX() * ClientSelectionCache.getSizeX()
-					+ (double) ClientSelectionCache.getSizeZ() * ClientSelectionCache.getSizeZ());
-			cap.setPreviewDistance(Math.max(3.0, diagonal / 2.0 + 2.5));
-			lastCursorPos = null;
+			if(ClientSelectionCache.getEntries().isEmpty())
+			{
+				moveDown = false;
+				copyDown = false;
+				clickModeActiveIsCopy = null;
+			}
+			else
+			{
+				if(ClientEditmodeData.isBroadcastEnabled() && captureMin != null && captureMax != null)
+					PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewStart(captureMin, captureMax));
+				
+				//default placement distance scales with the footprint, so big structures land clear of the player by default
+				double diagonal = Math.sqrt((double) ClientSelectionCache.getSizeX() * ClientSelectionCache.getSizeX()
+						+ (double) ClientSelectionCache.getSizeZ() * ClientSelectionCache.getSizeZ());
+				cap.setPreviewDistance(Math.max(3.0, diagonal / 2.0 + 2.5));
+				lastCursorPos = null;
+			}
+		}
+		else if((moveDown || copyDown) && ClientSelectionCache.getEntries().isEmpty())
+		{
+			moveDown = false;
+			copyDown = false;
+			clickModeActiveIsCopy = null;
 		}
 		
 		BlockPos lastAnchor = cap.getPreviewAnchor();

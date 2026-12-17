@@ -1,6 +1,8 @@
 package com.mraof.minestuck.client;
 
 import com.mraof.minestuck.Minestuck;
+import com.mraof.minestuck.MinestuckConfig;
+import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +19,9 @@ public final class ClientScreenShake
 	
 	public static void shake(float strength, int durationTicks)
 	{
+		if(!MinestuckConfig.CLIENT.screenShake.get())
+			return;
+		
 		intensity = Math.max(intensity, strength);
 		totalTicks = Math.max(totalTicks, durationTicks);
 		ticksLeft = Math.max(ticksLeft, durationTicks);
@@ -25,6 +30,14 @@ public final class ClientScreenShake
 	@SubscribeEvent
 	public static void onClientTick(ClientTickEvent.Post event)
 	{
+		if(!MinestuckConfig.CLIENT.screenShake.get())
+		{
+			ticksLeft = 0;
+			intensity = 0f;
+			totalTicks = 0;
+			return;
+		}
+
 		if(ticksLeft > 0) ticksLeft--;
 		if(ticksLeft == 0)
 		{
@@ -37,11 +50,13 @@ public final class ClientScreenShake
 	@SubscribeEvent
 	public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event)
 	{
-		if(ticksLeft <= 0) return;
+		if(ticksLeft <= 0 || !MinestuckConfig.CLIENT.screenShake.get())
+			return;
+
 		float decay = (float) ticksLeft / totalTicks;
 		float amp = intensity * decay;
-		event.setYaw(event.getYaw() + (float) (Math.sin(phase * 3.7) * amp * 3.0));
-		event.setPitch(event.getPitch() + (float) (Math.cos(phase * 4.3) * amp * 2.5));
-		event.setRoll(event.getRoll() + (float) (Math.sin(phase * 5.1) * amp * 1.5));
+		event.setYaw(event.getYaw() + Mth.sin(phase * 3.7f) * amp * 3.0f);
+		event.setPitch(event.getPitch() + Mth.cos(phase * 4.3f) * amp * 2.5f);
+		event.setRoll(event.getRoll() + Mth.sin(phase * 5.1f) * amp * 1.5f);
 	}
 }
