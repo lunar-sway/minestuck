@@ -8,10 +8,11 @@ import com.mraof.minestuck.api.alchemy.GristSet;
 import com.mraof.minestuck.api.alchemy.GristTypes;
 import com.mraof.minestuck.api.alchemy.MutableGristSet;
 import com.mraof.minestuck.api.alchemy.recipe.GristCostRecipe;
+import com.mraof.minestuck.api.editmode.EditmodeMultipartManager;
+import com.mraof.minestuck.api.editmode.Multipart;
 import com.mraof.minestuck.block.machine.MachineBlock;
 import com.mraof.minestuck.block.machine.MachineMultiblock;
 import com.mraof.minestuck.computer.editmode.*;
-import com.mraof.minestuck.event.EditmodeMultipartEvent;
 import com.mraof.minestuck.item.components.EncodedItemComponent;
 import com.mraof.minestuck.item.block.MultiblockItem;
 import com.mraof.minestuck.item.components.MSItemComponents;
@@ -69,7 +70,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import static com.mraof.minestuck.event.EditmodeMultipartEvent.*;
 import static com.mraof.minestuck.network.MSPayloads.VEC3_STREAM_CODEC;
 
 public final class EditmodeDragPackets
@@ -409,7 +409,7 @@ public final class EditmodeDragPackets
 				return null;
 			}
 			
-			Multipart multipart = findMultipart(level, pos, state);
+			Multipart multipart = EditmodeMultipartManager.findMultipart(level, pos, state);
 			if(multipart != null && !multipart.isFullyInside(min, max))
 			{
 				player.sendSystemMessage(Component.translatable(PARTIAL_MULTIBLOCK), true);
@@ -460,66 +460,6 @@ public final class EditmodeDragPackets
 			player.sendSystemMessage(Component.translatable(NO_GRIST_COST), true);
 		
 		return new CaptureResult(captured, worstCaseCost.asImmutable());
-	}
-	
-	@Nullable
-	private static Multipart findMultipart(Level level, BlockPos pos, BlockState state)
-	{
-		Block block = state.getBlock();
-		
-		if(block.asItem() instanceof MultiblockItem multiblockItem)
-		{
-			MachineMultiblock multiblock = multiblockItem.getMultiblock();
-			return multiblock.findValidPlacement(level, pos, state).map(placement -> new Multipart(new MachineKey(multiblock, placement), multiblock.getRequiredPositions(placement))).orElse(null);
-		}
-		
-		if(state.hasProperty(BlockStateProperties.DOUBLE_BLOCK_HALF))
-		{
-			BlockPos lowerPos = (state.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos).immutable();
-			BlockPos upperPos = lowerPos.above();
-			BlockState lower = level.getBlockState(lowerPos), upper = level.getBlockState(upperPos);
-			if(lower.is(block) && upper.is(block) && lower.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.LOWER && upper.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF) == DoubleBlockHalf.UPPER)
-				return new Multipart(lowerPos, List.of(lowerPos, upperPos));
-			return null;
-		}
-		
-		if(state.hasProperty(BlockStateProperties.BED_PART) && state.hasProperty(BlockStateProperties.HORIZONTAL_FACING))
-		{
-			Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
-			BlockPos footPos = (state.getValue(BlockStateProperties.BED_PART) == BedPart.HEAD ? pos.relative(facing.getOpposite()) : pos).immutable();
-			BlockPos headPos = footPos.relative(facing);
-			BlockState foot = level.getBlockState(footPos), head = level.getBlockState(headPos);
-			if(foot.is(block) && head.is(block) && foot.getValue(BlockStateProperties.BED_PART) == BedPart.FOOT && head.getValue(BlockStateProperties.BED_PART) == BedPart.HEAD)
-				return new Multipart(footPos, List.of(footPos, headPos));
-			return null;
-		}
-		
-		if(block instanceof PistonHeadBlock)
-		{
-			Direction facing = state.getValue(BlockStateProperties.FACING);
-			BlockPos basePos = pos.relative(facing.getOpposite()).immutable();
-			BlockState base = level.getBlockState(basePos);
-			if(base.getBlock() instanceof PistonBaseBlock && base.getValue(BlockStateProperties.EXTENDED) && base.getValue(BlockStateProperties.FACING) == facing)
-				return new Multipart(basePos, List.of(basePos, pos.immutable()));
-			return null;
-		}
-		if(block instanceof PistonBaseBlock && state.getValue(BlockStateProperties.EXTENDED))
-		{
-			Direction facing = state.getValue(BlockStateProperties.FACING);
-			BlockPos headPos = pos.relative(facing).immutable();
-			BlockState head = level.getBlockState(headPos);
-			if(head.getBlock() instanceof PistonHeadBlock && head.getValue(BlockStateProperties.FACING) == facing)
-				return new Multipart(pos.immutable(), List.of(pos.immutable(), headPos));
-			return null;
-		}
-		
-		EditmodeMultipartEvent event = new EditmodeMultipartEvent(level, pos, state);
-		NeoForge.EVENT_BUS.post(event);
-		return event.getMultipart();
-	}
-	
-	private record MachineKey(MachineMultiblock multiblock, MachineMultiblock.Placement placement)
-	{
 	}
 	
 	private static CompoundTag accumulateContainerCost(ServerPlayer player, Level level, BlockPos pos, BlockState state, Container container, CompoundTag beTag, EditData data, MutableGristSet blockCost)
