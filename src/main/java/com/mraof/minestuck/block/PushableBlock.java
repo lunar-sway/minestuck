@@ -1,6 +1,7 @@
 package com.mraof.minestuck.block;
 
 import com.mojang.serialization.MapCodec;
+import com.mraof.minestuck.util.MSSoundEvents;
 import com.mraof.minestuck.util.MSTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -55,7 +56,7 @@ public class PushableBlock extends FallingBlock
 		{
 			if(!level.isClientSide)
 			{
-				level.playSound(null, pos, SoundEvents.GRINDSTONE_USE, SoundSource.BLOCKS, 0.6F, 1.3F);
+				level.playSound(null, pos, MSSoundEvents.BLOCK_PUSHABLE_BLOCK_MOVE.get(), SoundSource.BLOCKS, 0.6F, 1.3F);
 				level.removeBlock(pos, false);
 				level.destroyBlock(pos.relative(direction), true);
 				level.setBlock(pos.relative(direction), state, Block.UPDATE_ALL);

@@ -1040,5 +1040,22 @@
     "sounds": [
       "minestuck:random/clock_tock"
     ]
+  },
+  "block.pushable_block.move": {
+    "subtitle": "subtitles.minestuck.pushable_block_move",
+    "sounds": [
+      {
+        "name": "block/grindstone/grindstone1",
+        "volume": 0.5
+      },
+      {
+        "name": "block/grindstone/grindstone2",
+        "volume": 0.5
+      },
+      {
+        "name": "block/grindstone/grindstone3",
+        "volume": 0.5
+      }
+    ]
   }
 }
