@@ -166,5 +166,7 @@ public final class EditmodeMultipartManager
 		});
 	}
 	
-	private record MachineKey(MachineMultiblock multiblock, MachineMultiblock.Placement placement) {}
+	private record MachineKey(MachineMultiblock multiblock, MachineMultiblock.Placement placement)
+	{
+	}
 }
