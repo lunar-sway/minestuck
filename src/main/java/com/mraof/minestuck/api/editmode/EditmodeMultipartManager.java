@@ -45,12 +45,14 @@ public final class EditmodeMultipartManager
 	
 	/**
 	 * Checks if the specified block is part of a multiblock structure, and returns a {@link Multipart} representing the overall multiblock if so.
+	 *
 	 * @param level The level.
-	 * @param pos The position of the block.
+	 * @param pos   The position of the block.
 	 * @param state The block state.
 	 * @return A {@code Multipart} representing the overall multiblock, or {@code null} if the block isn't part of one.
 	 */
-	public static @Nullable Multipart findMultipart(Level level, BlockPos pos, BlockState state)
+	@Nullable
+	public static Multipart findMultipart(Level level, BlockPos pos, BlockState state)
 	{
 		//Avoid checking air blocks just to reduce the number of times we consult the predicates.
 		if(state.isAir()) return null;
@@ -96,7 +98,7 @@ public final class EditmodeMultipartManager
 		PROPERTY_PREDICATES.addAll(event.byProperty);
 		GENERIC_PREDICATES.addAll(event.generic);
 	}
-
+	
 	@SubscribeEvent
 	static void onCommonSetup(FMLCommonSetupEvent event)
 	{

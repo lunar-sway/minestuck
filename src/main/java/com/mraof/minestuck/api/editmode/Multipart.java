@@ -12,7 +12,8 @@ public record Multipart(Object key, List<BlockPos> positions)
 {
 	/**
 	 * Constructs a new {@code Multipart}.
-	 * @param key A unique key identifying this {@code Multipart}.
+	 *
+	 * @param key       A unique key identifying this {@code Multipart}.
 	 * @param positions A list of every {@code BlockPos} this {@code Multipart} occupies. The positions must all be {@linkplain BlockPos#immutable() immutable}.
 	 */
 	public Multipart
@@ -20,7 +21,7 @@ public record Multipart(Object key, List<BlockPos> positions)
 		Objects.requireNonNull(key, "key");
 		Objects.requireNonNull(positions, "positions");
 	}
-
+	
 	public boolean isFullyInside(BlockPos min, BlockPos max)
 	{
 		for(BlockPos partPos : positions)

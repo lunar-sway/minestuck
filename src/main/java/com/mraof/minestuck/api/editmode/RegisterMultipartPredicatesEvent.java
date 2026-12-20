@@ -30,7 +30,8 @@ public final class RegisterMultipartPredicatesEvent extends Event implements IMo
 	
 	/**
 	 * Registers a {@code MultipartPredicate} for a specific block.
-	 * @param key The block ID.
+	 *
+	 * @param key       The block ID.
 	 * @param predicate The predicate.
 	 */
 	public void registerBlockMultipart(ResourceKey<Block> key, MultipartPredicate predicate)
@@ -40,7 +41,8 @@ public final class RegisterMultipartPredicatesEvent extends Event implements IMo
 	
 	/**
 	 * {@code Holder} version of {@link #registerBlockMultipart(ResourceKey, MultipartPredicate)}.
-	 * @param holder The block holder.
+	 *
+	 * @param holder    The block holder.
 	 * @param predicate The predicate.
 	 */
 	public void registerBlockMultipart(Holder<Block> holder, MultipartPredicate predicate)
@@ -50,6 +52,7 @@ public final class RegisterMultipartPredicatesEvent extends Event implements IMo
 	
 	/**
 	 * Registers a {@code MultipartPredicate} for a block state property.
+	 *
 	 * @param predicate The predicate.
 	 */
 	public void registerPropertyMultipart(List<Property<?>> properties, MultipartPredicate predicate)
@@ -59,6 +62,7 @@ public final class RegisterMultipartPredicatesEvent extends Event implements IMo
 	
 	/**
 	 * Registers a generic {@code MultipartPredicate}.
+	 *
 	 * @param predicate The predicate.
 	 */
 	public void registerGenericMultipart(MultipartPredicate predicate)
