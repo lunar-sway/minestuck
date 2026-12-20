@@ -5,26 +5,28 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.bus.api.Event;
+import net.neoforged.fml.event.IModBusEvent;
 
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * <p>
  * An event for registering {@link MultipartPredicate MultipartPredicates} for edit mode.
  * Use this event to add support for multipart blocks from other mods.
  * </p>
- * <p>This event is fired on the NeoForge event bus.</p>
+ * <p>This event is fired on the mod-specific event bus.</p>
  */
-public final class RegisterMultipartPredicatesEvent extends Event
+public final class RegisterMultipartPredicatesEvent extends Event implements IModBusEvent
 {
 	//visible to avoid synthetic accessors in reload()
-	final Map<ResourceKey<Block>, MultipartPredicate> blocks = new IdentityHashMap<>();
-	final List<MultipartPredicate.ConfiguredPropertyPredicate> byProperty = new ArrayList<>();
-	final List<MultipartPredicate> generic = new ArrayList<>();
+	final Map<ResourceKey<Block>, MultipartPredicate> blocks = new ConcurrentHashMap<>();
+	final List<MultipartPredicate.ConfiguredPropertyPredicate> byProperty = Collections.synchronizedList(new ArrayList<>());
+	final List<MultipartPredicate> generic = Collections.synchronizedList(new ArrayList<>());
 	
 	/**
 	 * Registers a {@code MultipartPredicate} for a specific block.

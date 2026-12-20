@@ -1,5 +1,6 @@
 package com.mraof.minestuck.api.editmode;
 
+import com.mraof.minestuck.Minestuck;
 import com.mraof.minestuck.block.machine.MachineMultiblock;
 import com.mraof.minestuck.item.block.MultiblockItem;
 import net.minecraft.core.BlockPos;
@@ -16,8 +17,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModLoader;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
@@ -32,6 +34,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
  * Manages {@link Multipart Multiparts} for edit mode.
  * @see RegisterMultipartPredicatesEvent
  */
+@EventBusSubscriber(modid = Minestuck.MOD_ID)
 public final class EditmodeMultipartManager
 {
 	private static final Map<ResourceKey<Block>, MultipartPredicate> BLOCK_PREDICATES = new IdentityHashMap<>();
@@ -87,7 +90,7 @@ public final class EditmodeMultipartManager
 		GENERIC_PREDICATES.clear();
 		
 		RegisterMultipartPredicatesEvent event = new RegisterMultipartPredicatesEvent();
-		NeoForge.EVENT_BUS.post(event);
+		ModLoader.postEvent(event);
 		
 		BLOCK_PREDICATES.putAll(event.blocks);
 		PROPERTY_PREDICATES.addAll(event.byProperty);
