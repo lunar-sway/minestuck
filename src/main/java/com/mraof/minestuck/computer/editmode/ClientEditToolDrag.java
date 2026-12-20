@@ -745,30 +745,6 @@ public class ClientEditToolDrag
 		// Commit effects are played by the server only after the transfer succeeds.
 	}
 	
-	private static boolean hasMachineInSelection()
-	{
-		for(ClientSelectionCache.Entry entry : ClientSelectionCache.getEntries())
-			if(entry.state().getBlock() instanceof MachineBlock)
-				return true;
-		return false;
-	}
-	
-	private static void startMoveTransitionAnimation(BlockPos oldPos1, BlockPos oldPos2, BlockPos anchor, int rotation)
-	{
-		BlockPos min = new BlockPos(Math.min(oldPos1.getX(), oldPos2.getX()), Math.min(oldPos1.getY(), oldPos2.getY()), Math.min(oldPos1.getZ(), oldPos2.getZ()));
-		int sizeX = ClientSelectionCache.getSizeX(), sizeZ = ClientSelectionCache.getSizeZ();
-		Rotation rot = Rotation.values()[Math.floorMod(rotation, 4)];
-		
-		List<BlockPos> from = new ArrayList<>();
-		List<BlockPos> to = new ArrayList<>();
-		for(ClientSelectionCache.Entry entry : ClientSelectionCache.getEntries())
-		{
-			from.add(min.offset(entry.localOffset()));
-			to.add(anchor.offset(EditmodeDragPackets.rotateOffset(entry.localOffset(), sizeX, sizeZ, rot)));
-		}
-		ClientMoveTransitions.start(from, to);
-	}
-	
 	/**
 	 * Determines whether the player can use the recycle tool when left-clicking,
 	 * based on the block that they are looking at.
