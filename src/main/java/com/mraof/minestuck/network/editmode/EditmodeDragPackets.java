@@ -129,7 +129,8 @@ public final class EditmodeDragPackets
 	}
 	
 	
-	public record Fill(boolean isDown, BlockPos positionStart, BlockPos positionEnd, Vec3 hitVector, Direction side) implements MSPacket.PlayToServer
+	public record Fill(boolean isDown, BlockPos positionStart, BlockPos positionEnd, Vec3 hitVector,
+	                   Direction side) implements MSPacket.PlayToServer
 	{
 		public static final Type<Fill> ID = new Type<>(Minestuck.id("editmode_drag/fill"));
 		public static final StreamCodec<FriendlyByteBuf, Fill> STREAM_CODEC = StreamCodec.composite(
@@ -224,9 +225,14 @@ public final class EditmodeDragPackets
 		}
 	}
 	
-	private record Captured(BlockPos sourcePos, BlockState state, CompoundTag blockEntityTag, GristSet.Immutable blockCost, boolean secondaryPart) {}
+	private record Captured(BlockPos sourcePos, BlockState state, CompoundTag blockEntityTag,
+	                        GristSet.Immutable blockCost, boolean secondaryPart)
+	{
+	}
 	
-	private record ItemCostResult(GristSet.Immutable cost, boolean truncated) {}
+	private record ItemCostResult(GristSet.Immutable cost, boolean truncated)
+	{
+	}
 	
 	private static ItemCostResult computeItemStackCost(ItemStack stack, SburbPlayerData playerData, Level level, int depth)
 	{
@@ -374,7 +380,9 @@ public final class EditmodeDragPackets
 		return true;
 	}
 	
-	private record CaptureResult(List<Captured> captured, GristSet.Immutable worstCaseCost) {}
+	private record CaptureResult(List<Captured> captured, GristSet.Immutable worstCaseCost)
+	{
+	}
 	
 	private static CaptureResult captureBlocks(ServerPlayer player, EditData data, Level level, BlockPos min, BlockPos max, boolean isCopy)
 	{
@@ -582,7 +590,9 @@ public final class EditmodeDragPackets
 			finalizeUpdate(level, pos);
 	}
 	
-	private record TransferResult(int blockCount, boolean hasMachine) {}
+	private record TransferResult(int blockCount, boolean hasMachine)
+	{
+	}
 	
 	private static TransferResult calculateActualCost(Level level, EditData data, List<Captured> captured, List<BlockPos> placedPositions, boolean isCopy)
 	{
@@ -640,8 +650,7 @@ public final class EditmodeDragPackets
 		{
 			level.playSound(null, center, MSSoundEvents.EVENT_EDIT_MODE_PLACE_BULK.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 			broadcastShake(player.serverLevel(), player, center, 0.6f, 12, false);
-		}
-		else
+		} else
 		{
 			level.playSound(null, center, commitSound, SoundSource.AMBIENT, 1.0f, 1.0f);
 		}
@@ -657,8 +666,7 @@ public final class EditmodeDragPackets
 			
 			if(MinestuckConfig.SERVER.visualsToOthers.get())
 				PacketDistributor.sendToPlayersTrackingEntity(player, new EditmodeBroadcastPackets.ClientSelectionBox(player.getUUID(), true, newMin, newMax));
-		}
-		else
+		} else
 		{
 			PacketDistributor.sendToPlayer(player, new ServerEditPackets.SelectionUpdate(true, BlockPos.ZERO, BlockPos.ZERO));
 			
@@ -701,7 +709,8 @@ public final class EditmodeDragPackets
 		return GristTypes.BUILD.get().amount(amount);
 	}
 	
-	public record MoveSelection(BlockPos corner1, BlockPos corner2, BlockPos anchor, int rotation) implements MSPacket.PlayToServer
+	public record MoveSelection(BlockPos corner1, BlockPos corner2, BlockPos anchor,
+	                            int rotation) implements MSPacket.PlayToServer
 	{
 		public static final Type<MoveSelection> ID = new Type<>(Minestuck.id("editmode_drag/move_selection"));
 		public static final StreamCodec<FriendlyByteBuf, MoveSelection> STREAM_CODEC = StreamCodec.composite(
@@ -713,7 +722,10 @@ public final class EditmodeDragPackets
 		);
 		
 		@Override
-		public Type<? extends CustomPacketPayload> type() { return ID; }
+		public Type<? extends CustomPacketPayload> type()
+		{
+			return ID;
+		}
 		
 		@Override
 		public void execute(IPayloadContext context, ServerPlayer player)
@@ -725,7 +737,8 @@ public final class EditmodeDragPackets
 		}
 	}
 	
-	public record CopySelection(BlockPos corner1, BlockPos corner2, BlockPos anchor, int rotation) implements MSPacket.PlayToServer
+	public record CopySelection(BlockPos corner1, BlockPos corner2, BlockPos anchor,
+	                            int rotation) implements MSPacket.PlayToServer
 	{
 		public static final Type<CopySelection> ID = new Type<>(Minestuck.id("editmode_drag/copy_selection"));
 		public static final StreamCodec<FriendlyByteBuf, CopySelection> STREAM_CODEC = StreamCodec.composite(
@@ -737,7 +750,10 @@ public final class EditmodeDragPackets
 		);
 		
 		@Override
-		public Type<? extends CustomPacketPayload> type() { return ID; }
+		public Type<? extends CustomPacketPayload> type()
+		{
+			return ID;
+		}
 		
 		@Override
 		public void execute(IPayloadContext context, ServerPlayer player)
@@ -749,7 +765,8 @@ public final class EditmodeDragPackets
 		}
 	}
 	
-	public record Destroy(boolean isDown, BlockPos positionStart, BlockPos positionEnd, Vec3 hitVector, Direction side) implements MSPacket.PlayToServer
+	public record Destroy(boolean isDown, BlockPos positionStart, BlockPos positionEnd, Vec3 hitVector,
+	                      Direction side) implements MSPacket.PlayToServer
 	{
 		public static final Type<Destroy> ID = new Type<>(Minestuck.id("editmode_drag/destroy"));
 		public static final StreamCodec<FriendlyByteBuf, Destroy> STREAM_CODEC = StreamCodec.composite(

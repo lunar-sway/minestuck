@@ -681,7 +681,8 @@ public final class ServerEditHandler    //TODO Consider splitting this class int
 			cursor.setYBodyRot(cursorLean - 45.0f);
 			cursor.setYHeadRot(cursorLean - 45.0f);
 			cursor.setAnimation(ServerCursorEntity.AnimationType.IDLE);
-		} else {
+		} else
+		{
 			player.getData(MSAttachments.EDIT_TOOLS).setEditCursorID(null);
 		}
 	}
