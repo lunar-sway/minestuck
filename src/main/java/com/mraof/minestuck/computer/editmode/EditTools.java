@@ -58,13 +58,25 @@ public final class EditTools
 		previewAnchor = anchor;
 	}
 	
-	public int getPreviewRotation() { return previewRotation; }
+	public int getPreviewRotation()
+	{
+		return previewRotation;
+	}
 	
-	public double getPreviewDistance() { return previewDistance; }
+	public double getPreviewDistance()
+	{
+		return previewDistance;
+	}
 	
-	public void setPreviewRotation(int rotation) { previewRotation = Math.floorMod(rotation, 4); }
+	public void setPreviewRotation(int rotation)
+	{
+		previewRotation = Math.floorMod(rotation, 4);
+	}
 	
-	public void setPreviewDistance(double distance) { previewDistance = distance; }
+	public void setPreviewDistance(double distance)
+	{
+		previewDistance = distance;
+	}
 	
 	@Nullable
 	public ToolMode getToolMode()
@@ -108,17 +120,29 @@ public final class EditTools
 	}
 	
 	@Nullable
-	public BlockPos getOriginalSelectionPos1() { return originalSelectionPos1; }
+	public BlockPos getOriginalSelectionPos1()
+	{
+		return originalSelectionPos1;
+	}
 	
 	@Nullable
-	public BlockPos getOriginalSelectionPos2() { return originalSelectionPos2; }
+	public BlockPos getOriginalSelectionPos2()
+	{
+		return originalSelectionPos2;
+	}
 	
 	
 	@Nullable
-	public BlockPos getSelectionPos1() { return selectionPos1; }
+	public BlockPos getSelectionPos1()
+	{
+		return selectionPos1;
+	}
 	
 	@Nullable
-	public BlockPos getSelectionPos2() { return selectionPos2; }
+	public BlockPos getSelectionPos2()
+	{
+		return selectionPos2;
+	}
 	
 	public void setToolMode(ToolMode mode)
 	{
@@ -141,8 +165,15 @@ public final class EditTools
 		originalSelectionPos2 = max;
 	}
 	
-	public void setSelectionPos1(BlockPos pos) { selectionPos1 = pos; }
-	public void setSelectionPos2(BlockPos pos) { selectionPos2 = pos; }
+	public void setSelectionPos1(BlockPos pos)
+	{
+		selectionPos1 = pos;
+	}
+	
+	public void setSelectionPos2(BlockPos pos)
+	{
+		selectionPos2 = pos;
+	}
 	
 	public void setEditTrace(Vec3 hit, Direction direction)
 	{
