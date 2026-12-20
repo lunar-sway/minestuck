@@ -1042,7 +1042,7 @@
       }
     ]
   },
-  "event.edit_mode.deploy": {
+  "event.edit_mode_deploy": {
     "category": "ambient",
     "subtitle": "subtitles.minestuck.editmode_deploy",
     "sounds": [

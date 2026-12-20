@@ -2634,7 +2634,7 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addSubtitles("editmode_select_resize", "Server resizes selection area");
 		addSubtitles("editmode_cursor_empty", "Cursor clicks");
 		addSubtitles("editmode_cursor_filled", "Something shifts");
-		addSubtitles("edit_mode.deploy", "Heavy machinery grinds into place");
+		addSubtitles("edit_mode_deploy", "Heavy machinery grinds into place");
 		addSubtitles("editmode_place_bulk", "Blocks clatter into place");
 		addSubtitles("computer_boot", "Computer booting up");
 		addSubtitles("computer_disk_insert", "Disk inserted");

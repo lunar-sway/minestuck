@@ -3741,7 +3741,7 @@
   "subtitles.minestuck.computer_disk_remove": "Disk removed",
   "subtitles.minestuck.computer_keyboard": "Typing on computer",
   "subtitles.minestuck.cruxtruder_dowel": "Cruxite moves in Cruxtruder",
-  "subtitles.minestuck.edit_mode.deploy": "Heavy machinery grinds into place",
+  "subtitles.minestuck.edit_mode_deploy": "Heavy machinery grinds into place",
   "subtitles.minestuck.editmode_cursor_empty": "Cursor clicks",
   "subtitles.minestuck.editmode_cursor_filled": "Something shifts",
   "subtitles.minestuck.editmode_enter": "Server enters edit mode",
