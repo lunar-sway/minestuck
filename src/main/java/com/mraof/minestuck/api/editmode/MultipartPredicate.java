@@ -18,8 +18,9 @@ public interface MultipartPredicate
 	/**
 	 * Tests if the specified block is a multipart block supported by this predicate.
 	 * Returns a {@link Multipart} if so, or {@code null} otherwise.
+	 *
 	 * @param level The level.
-	 * @param pos The position of the block. May be mutable, so make sure to pass an immutable version into the {@code Multipart} constructor!
+	 * @param pos   The position of the block. May be mutable, so make sure to pass an immutable version into the {@code Multipart} constructor!
 	 * @param state The block state.
 	 * @return The overall {@code Multipart} represented by the block, or {@code null} otherwise.
 	 */

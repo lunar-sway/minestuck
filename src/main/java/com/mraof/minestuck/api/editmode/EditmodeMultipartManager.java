@@ -1,5 +1,6 @@
 package com.mraof.minestuck.api.editmode;
 
+import com.mraof.minestuck.Minestuck;
 import com.mraof.minestuck.block.machine.MachineMultiblock;
 import com.mraof.minestuck.item.block.MultiblockItem;
 import net.minecraft.core.BlockPos;
@@ -16,8 +17,9 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModLoader;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
 
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
@@ -32,6 +34,7 @@ import static net.minecraft.world.level.block.state.properties.BlockStatePropert
  * Manages {@link Multipart Multiparts} for edit mode.
  * @see RegisterMultipartPredicatesEvent
  */
+@EventBusSubscriber(modid = Minestuck.MOD_ID)
 public final class EditmodeMultipartManager
 {
 	private static final Map<ResourceKey<Block>, MultipartPredicate> BLOCK_PREDICATES = new IdentityHashMap<>();
@@ -42,12 +45,14 @@ public final class EditmodeMultipartManager
 	
 	/**
 	 * Checks if the specified block is part of a multiblock structure, and returns a {@link Multipart} representing the overall multiblock if so.
+	 *
 	 * @param level The level.
-	 * @param pos The position of the block.
+	 * @param pos   The position of the block.
 	 * @param state The block state.
 	 * @return A {@code Multipart} representing the overall multiblock, or {@code null} if the block isn't part of one.
 	 */
-	public static @Nullable Multipart findMultipart(Level level, BlockPos pos, BlockState state)
+	@Nullable
+	public static Multipart findMultipart(Level level, BlockPos pos, BlockState state)
 	{
 		//Avoid checking air blocks just to reduce the number of times we consult the predicates.
 		if(state.isAir()) return null;
@@ -87,13 +92,13 @@ public final class EditmodeMultipartManager
 		GENERIC_PREDICATES.clear();
 		
 		RegisterMultipartPredicatesEvent event = new RegisterMultipartPredicatesEvent();
-		NeoForge.EVENT_BUS.post(event);
+		ModLoader.postEvent(event);
 		
 		BLOCK_PREDICATES.putAll(event.blocks);
 		PROPERTY_PREDICATES.addAll(event.byProperty);
 		GENERIC_PREDICATES.addAll(event.generic);
 	}
-
+	
 	@SubscribeEvent
 	static void onCommonSetup(FMLCommonSetupEvent event)
 	{
@@ -161,5 +166,7 @@ public final class EditmodeMultipartManager
 		});
 	}
 	
-	private record MachineKey(MachineMultiblock multiblock, MachineMultiblock.Placement placement) {}
+	private record MachineKey(MachineMultiblock multiblock, MachineMultiblock.Placement placement)
+	{
+	}
 }
