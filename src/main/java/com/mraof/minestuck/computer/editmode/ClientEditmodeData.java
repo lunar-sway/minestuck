@@ -66,7 +66,16 @@ public final class ClientEditmodeData
 		Player player = Minecraft.getInstance().player;
 		if(player != null)
 		{
-			player.sendSystemMessage(Component.translatable(ENTERED, MSKeyHandler.editKey.getTranslatedKeyMessage()));
+			player.sendSystemMessage(Component.translatable(ENTERED,
+					MSKeyHandler.editKey.getTranslatedKeyMessage(),
+					MSKeyHandler.selectKey.getTranslatedKeyMessage(),
+					MSKeyHandler.clearKey.getTranslatedKeyMessage(),
+					MSKeyHandler.rotateKey.getTranslatedKeyMessage(),
+					MSKeyHandler.moveKey.getTranslatedKeyMessage(),
+					MSKeyHandler.copyKey.getTranslatedKeyMessage(),
+					MSKeyHandler.zoomInKey.getTranslatedKeyMessage(),
+					MSKeyHandler.zoomOutKey.getTranslatedKeyMessage()
+			));
 			player.playSound(MSSoundEvents.EVENT_EDIT_MODE_ENTER.get(), 1.0f, 1.0f);
 		}
 		activated = true;

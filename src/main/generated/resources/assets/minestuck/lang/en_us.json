@@ -3413,7 +3413,7 @@
   "minestuck.echeladder.protection_underling": "Underling damage decreased to:",
   "minestuck.echeladder.protection_underling.increase": "Underling damage: -%.1f%%",
   "minestuck.editmode.cant_fit": "Can't fit the selection there!",
-  "minestuck.editmode.entered": "[Minestuck] Press [%s] to exit edit mode",
+  "minestuck.editmode.entered": "[Minestuck] Press [%s] to exit edit mode\nUse [%s] to select, [%s] to clear, [%s] to rotate, [%s] to move, [%s] to copy, and [%s]/[%s] to zoom",
   "minestuck.editmode.entity_in_the_way": "An entity is in the way!",
   "minestuck.editmode.item_no_grist_cost": "Selection contains an item that does not have a grist cost or nested too deeply!",
   "minestuck.editmode.moving_piston": "Selection contains a piston that is moving!",
