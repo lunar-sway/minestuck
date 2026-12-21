@@ -19,10 +19,11 @@ public final class ClientScreenShake
 	
 	public static void shake(float strength, int durationTicks)
 	{
-		if(!MinestuckConfig.CLIENT.screenShake.get())
+		float screenShake = MinestuckConfig.CLIENT.screenShake.get().floatValue();
+		if(screenShake == 0.0D)
 			return;
 		
-		intensity = Math.max(intensity, strength);
+		intensity = Math.max(intensity, strength * screenShake);
 		totalTicks = Math.max(totalTicks, durationTicks);
 		ticksLeft = Math.max(ticksLeft, durationTicks);
 	}
@@ -30,7 +31,7 @@ public final class ClientScreenShake
 	@SubscribeEvent
 	public static void onClientTick(ClientTickEvent.Post event)
 	{
-		if(!MinestuckConfig.CLIENT.screenShake.get())
+		if(MinestuckConfig.CLIENT.screenShake.get() == 0.0D)
 		{
 			ticksLeft = 0;
 			intensity = 0f;
@@ -50,7 +51,7 @@ public final class ClientScreenShake
 	@SubscribeEvent
 	public static void onCameraAngles(ViewportEvent.ComputeCameraAngles event)
 	{
-		if(ticksLeft <= 0 || !MinestuckConfig.CLIENT.screenShake.get())
+		if(ticksLeft <= 0 || MinestuckConfig.CLIENT.screenShake.get() == 0.0D)
 			return;
 
 		float decay = (float) ticksLeft / totalTicks;

@@ -52,7 +52,7 @@ public class MinestuckConfig
 		public final BooleanValue clickToPlace;
 		public final BooleanValue copyFromLastPlacement;
 		public final IntValue toolsDistance;
-		public final BooleanValue screenShake;
+		public final DoubleValue screenShake;
 		
 		private Client(Builder builder)
 		{
@@ -67,8 +67,8 @@ public class MinestuckConfig
 					.define("echeladderPlayerFrameBorders", false);
 			npcDialogueTextColors = builder.comment("Determines whether an NPC will use their custom formatted color value when talking in a dialogue screen.")
 					.define("npcDialogueTextColors", true);
-			screenShake = builder.comment("Determines if the screen shakes when using editmode tools.")
-					.define("screenShake", true);
+			screenShake = builder.comment("Determines the intensity with which the screen shakes in context such as editmode. Set to 0.0 to disable.")
+					.defineInRange("screenShake", 1.0D, 0.0D, 10.0D);
 			builder.pop();
 			
 			builder.push("editMode");
