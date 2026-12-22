@@ -936,7 +936,7 @@
     "subtitle": "subtitles.minestuck.tool_revise",
     "sounds": [
       {
-        "name": "minestuck:random/tool_revise",
+        "name": "minestuck:editmode/tool_revise",
         "stream": false
       }
     ]
@@ -946,7 +946,125 @@
     "subtitle": "subtitles.minestuck.tool_recycle",
     "sounds": [
       {
-        "name": "minestuck:random/tool_recycle",
+        "name": "minestuck:editmode/tool_recycle",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_tools.select": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.tool_select",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/tool_select",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.select_resize": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_select_resize",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_select_resize",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_tools.clear": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.tool_clear",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/tool_clear",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_tools.move": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.tool_move",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/tool_move",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_tools.copy": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.tool_copy",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/tool_copy",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.enter": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_enter",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_enter",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.exit": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_exit",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_exit",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.cursor_empty": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_cursor_empty",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_cursor_empty",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.cursor_filled": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_cursor_filled",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_cursor_filled",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode_deploy": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_deploy",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_deploy_1",
+        "stream": false
+      },
+      {
+        "name": "minestuck:editmode/editmode_deploy_2",
+        "stream": false
+      },
+      {
+        "name": "minestuck:editmode/editmode_deploy_3",
+        "stream": false
+      }
+    ]
+  },
+  "event.edit_mode.place_bulk": {
+    "category": "ambient",
+    "subtitle": "subtitles.minestuck.editmode_place_bulk",
+    "sounds": [
+      {
+        "name": "minestuck:editmode/editmode_place_bulk",
         "stream": false
       }
     ]
