@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed failure to enter Land when carved pumpkins sit in the inner border of the entry area
+
 ## [1.21.1-1.14.1.0] - 2026-10-25
 
 ### Added
