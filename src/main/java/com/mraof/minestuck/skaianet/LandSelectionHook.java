@@ -13,29 +13,24 @@ import com.mraof.minestuck.world.lands.gen.LandTypeSelection;
 import com.mraof.minestuck.world.lands.terrain.TerrainLandType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedOutEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 import javax.annotation.Nullable;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
-@EventBusSubscriber(modid = Minestuck.MOD_ID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = Minestuck.MOD_ID)
 public class LandSelectionHook
 {
 	private static final Logger LOGGER = LogManager.getLogger();
 	
-	private static final Map<Player, Pair<Vec3, BlockPos>> playersInLandSelection = new HashMap<>();
+	private static final Map<UUID, Pair<Vec3, BlockPos>> playersInLandSelection = new HashMap<>();
 	private static final Set<PlayerIdentifier> confirmedPlayers = new HashSet<>();
 	
 	public static boolean performEntryCheck(ServerPlayer player, BlockPos savedPos)
@@ -60,21 +55,21 @@ public class LandSelectionHook
 		List<TerrainLandType> terrainTypes = availableTerrainTypes(title.get().heroAspect());
 		if(terrainTypes.isEmpty()) return true;
 		
-		playersInLandSelection.put(player, new Pair<>(new Vec3(player.getX(), player.getY(), player.getZ()), savedPos));
+		playersInLandSelection.put(player.getUUID(), new Pair<>(new Vec3(player.getX(), player.getY(), player.getZ()), savedPos));
 		PacketDistributor.sendToPlayer(player, new LandSelectPackets.OpenScreen(terrainTypes));
 		return false;
 	}
 	
 	public static void cancelSelection(ServerPlayer player)
 	{
-		playersInLandSelection.remove(player);
+		playersInLandSelection.remove(player.getUUID());
 	}
 	
 	public static void handleLandSelection(ServerPlayer player, @Nullable TerrainLandType terrainType)
 	{
-		if(!MinestuckConfig.SERVER.playerSelectedLand.get() || !playersInLandSelection.containsKey(player))
+		if(!MinestuckConfig.SERVER.playerSelectedLand.get() || !playersInLandSelection.containsKey(player.getUUID()))
 		{
-			LOGGER.warn("{} tried to select a land without entering.", player.getName().getString());
+			LOGGER.warn("Player {} tried to select a land ({}) when they're not allowed to", player.getName().getString(), terrainType);
 			return;
 		}
 		
@@ -83,13 +78,13 @@ public class LandSelectionHook
 		Optional<Title> title = Title.getTitle(identifier, player.server);
 		if(title.isEmpty() || terrainType != null && !availableTerrainTypes(title.get().heroAspect()).contains(terrainType))
 		{
-			LOGGER.warn("{} tried to select an invalid land.", player.getName().getString());
+			LOGGER.warn("{} tried to select an invalid land ({}).", player.getName().getString(), terrainType);
 			return;
 		}
 		
 		SkaianetData.get(player.server).getOrCreatePredefineData(identifier).ifPresent(data -> data.predefineSelectedTerrainLandType(terrainType));
 		
-		var both = playersInLandSelection.remove(player);
+		var both = playersInLandSelection.remove(player.getUUID());
 		Vec3 previousPlayerPos = both.getFirst();
 		
 		player.setPos(previousPlayerPos.x, previousPlayerPos.y, previousPlayerPos.z);
@@ -111,10 +106,17 @@ public class LandSelectionHook
 		return LandTypeSelection.terrainAlternatives().stream().flatMap(List::stream).distinct().filter(terrainType -> !LandTypeSelection.compatibleTitleTypes(terrainType, aspect).isEmpty()).toList();
 	}
 	
+	
+	@SubscribeEvent
+	public static void playerLoggedOut(PlayerLoggedOutEvent event)
+	{
+		playersInLandSelection.remove(event.getEntity().getUUID());
+	}
+	
+	//integraated servers only; dedicated servers exit the jvm on stop anyway
 	@SubscribeEvent
 	public static void serverStopped(ServerStoppedEvent event)
 	{
-		playersInLandSelection.clear();
 		confirmedPlayers.clear();
 	}
 }

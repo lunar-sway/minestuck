@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - Squiddle Plushie
+- Land selection screen
 
 ### Fixed
 
@@ -30,7 +31,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Computer themes can have custom buttons
 - Anomalocaris hat, alien boppers, and Hood of the Huntress
 - New Cruxite Artifacts (Shears, Disk, Disc)
-- Land selection screen
 - Harlequin outfit
 
 ### Changed
