@@ -17,9 +17,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Separated edit mode hotkeys in settings
 - Now the cruxtruder lid can be knocked off by dropping something heavy onto it
 
+### Fixed
+
+- The combination recipes for Nether Quartz Ore, Pushable Blocks, and Apples no longer conflict with Stone Quartz Ore, Cobblestone, and Oak Saplings, respectively
+- The subtitle for pushing and pulling Pushable Blocks no longer reads "Grindstone used"
+
 ### Contributors for this release
 
-- glubtier, maloryware, Fl1s
+- glubtier, maloryware, EnderTurret, Fl1s
 
 ## [1.21.1-1.14.1.0] - 2026-10-25
 
