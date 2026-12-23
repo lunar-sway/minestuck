@@ -74,7 +74,7 @@ public final class ColorHandler
 	}
 	
 	@SubscribeEvent
-	private static void onAlchemy(AlchemyEvent event)
+	private static void onAlchemy(AlchemyEvent.Pre event)
 	{
 		ItemStack stack = event.getItemResult();
 		if(stack.getItem() instanceof AlchemizedColored colored)

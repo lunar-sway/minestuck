@@ -56,7 +56,7 @@ public enum EcheladderBonusType
 	}
 	
 	@SubscribeEvent
-	private static void onAlchemizedItem(AlchemyEvent event)
+	private static void onAlchemizedItem(AlchemyEvent.Post event)
 	{
 		Echeladder e = Echeladder.get(event.getPlayer(), event.getLevel());
 		

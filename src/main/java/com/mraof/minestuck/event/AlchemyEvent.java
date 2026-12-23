@@ -1,5 +1,7 @@
 package com.mraof.minestuck.event;
 
+import java.util.Objects;
+
 import com.mraof.minestuck.api.alchemy.GristSet;
 import com.mraof.minestuck.blockentity.machine.AlchemiterBlockEntity;
 import com.mraof.minestuck.blockentity.machine.MiniAlchemiterBlockEntity;
@@ -8,15 +10,20 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.bus.api.Event;
+import net.neoforged.bus.api.ICancellableEvent;
 
 public class AlchemyEvent extends Event
 {
-	private final PlayerIdentifier player;
-	private final BlockEntity alchemiter;
-	private final ItemStack dowel;
-	private ItemStack result;
-	private final GristSet.Immutable cost;
+	protected final PlayerIdentifier player;
+	protected final BlockEntity alchemiter;
+	protected final ItemStack dowel;
+	protected final ItemStack result;
+	protected final GristSet.Immutable cost;
 	
+	/**
+	 * @deprecated To be made abstract. Use {@link AlchemyEvent.Pre} or {@link AlchemyEvent.Post}.
+	 */
+	@Deprecated
 	public AlchemyEvent(PlayerIdentifier player, BlockEntity alchemiter, ItemStack dowel, ItemStack result, GristSet cost)
 	{
 		this.player = player;
@@ -54,13 +61,79 @@ public class AlchemyEvent extends Event
 		return result.copy();
 	}
 	
+	/**
+	 * @deprecated Does nothing. Use {@link AlchemyEvent.Pre} if you want to modify the output.
+	 */
+	@Deprecated
 	public void setItemResult(ItemStack result)
 	{
-		this.result = result.copy();
 	}
 	
 	public GristSet getCost()
 	{
 		return cost;
+	}
+	
+	/**
+	 * Modifiable version of {@link AlchemyEvent}. Allows altering costs and results.
+	 * <p>
+	 * Fired before an item is alchemized.
+	 */
+	public static class Pre extends AlchemyEvent implements ICancellableEvent
+	{
+		protected ItemStack newResult;
+		protected GristSet.Immutable newCost;
+		
+		public Pre(PlayerIdentifier player, BlockEntity alchemiter, ItemStack dowel, ItemStack result, GristSet cost)
+		{
+			super(player, alchemiter, dowel, result, cost);
+			
+			this.newResult = result;
+			this.newCost = cost.asImmutable();
+		}
+		
+		@Override
+		public ItemStack getItemResult()
+		{
+			return this.newResult.copy();
+		}
+		
+		public ItemStack getOriginalItemResult()
+		{
+			return this.result.copy();
+		}
+		
+		public void setItemResult(ItemStack result)
+		{
+			this.newResult = result;
+		}
+		
+		@Override
+		public GristSet getCost()
+		{
+			return this.newCost;
+		}
+		
+		public GristSet getOriginalCost()
+		{
+			return this.cost;
+		}
+		
+		public void setCost(GristSet cost)
+		{
+			Objects.requireNonNull(cost);
+			this.newCost = cost.asImmutable();
+		}
+	}
+	
+	/**
+	 * Fired after an item is alchemized.
+	 */
+	public static class Post extends AlchemyEvent
+	{
+		public Post(PlayerIdentifier player, BlockEntity alchemiter, ItemStack dowel, ItemStack result, GristSet cost)
+		{
+			super(player, alchemiter, dowel, result, cost);
+		}
 	}
 }
