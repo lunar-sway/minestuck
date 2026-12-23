@@ -529,7 +529,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.BONE).input(Items.STICK).or().input(Items.SKELETON_SKULL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GHAST_TEAR).input(Items.PHANTOM_MEMBRANE).and().input(Items.GUNPOWDER).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.BREEZE_ROD).input(Items.WIND_CHARGE).and().input(Items.BLAZE_ROD).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.STRING).input(Items.KELP).or().input(Items.SPIDER_EYE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.STRING).input(Items.TRIPWIRE_HOOK).or().input(Items.SPIDER_EYE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SPIDER_EYE).input(Items.ENDER_EYE).and().input(Items.REDSTONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SLIME_BALL).input(Items.MOSS_BLOCK).and().input(Items.WATER_BUCKET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GUNPOWDER).input(Items.REDSTONE).and().input(Items.CHARCOAL).buildFor(consumer, Minestuck.MOD_ID);
