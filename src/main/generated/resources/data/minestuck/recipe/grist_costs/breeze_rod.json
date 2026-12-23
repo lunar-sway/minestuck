@@ -1,8 +1,7 @@
 {
   "type": "minestuck:grist_cost",
   "grist_cost": {
-    "minestuck:cobalt": 20,
-    "minestuck:diamond": 50,
+    "minestuck:diamond": 2,
     "minestuck:marble": 20
   },
   "ingredient": {
