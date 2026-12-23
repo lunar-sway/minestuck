@@ -198,8 +198,6 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.GLOW_ITEM_FRAME).input(Items.GOLDEN_CARROT).or().input(Items.ITEM_FRAME).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.AMETHYST_BLOCK).input(Items.GLASS).or().input(Items.PURPLE_DYE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.SMALL_AMETHYST_BUD).input(Items.AMETHYST_SHARD).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.MEDIUM_AMETHYST_BUD).input(Items.SMALL_AMETHYST_BUD).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.LARGE_AMETHYST_BUD).input(Items.MEDIUM_AMETHYST_BUD).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.HONEY_BLOCK).input(Items.SLIME_BLOCK).or().input(Items.SUGAR).buildFor(consumer, Minestuck.MOD_ID);
 		//Miscellaneous
 		CombinationRecipeBuilder.of(Items.FURNACE).input(Items.COBBLESTONE).and().input(Items.COAL).buildFor(consumer, Minestuck.MOD_ID);
