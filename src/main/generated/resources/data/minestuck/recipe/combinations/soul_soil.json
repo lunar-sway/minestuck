@@ -4,8 +4,8 @@
     "item": "minecraft:dirt"
   },
   "input2": {
-    "item": "minecraft:nether_wart"
+    "item": "minecraft:soul_sand"
   },
-  "mode": "or",
+  "mode": "and",
   "output": "minecraft:soul_soil"
 }
