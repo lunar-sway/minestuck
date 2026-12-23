@@ -257,7 +257,7 @@ public final class MinestuckGristCostsProvider
 		GristCostRecipeBuilder.of(Items.PIGLIN_HEAD).grist(CHALK, 18).grist(RUST, 6).grist(GOLD, 6).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.SHULKER_SHELL).grist(BUILD, 2500).grist(DIAMOND, 250).grist(URANIUM, 500).grist(MERCURY, 200).buildFor(recipeSaver, Minestuck.MOD_ID);
 		GristCostRecipeBuilder.of(Items.PHANTOM_MEMBRANE).grist(CAULK, 26).grist(SULFUR, 8).grist(MERCURY, 12).buildFor(recipeSaver, Minestuck.MOD_ID);
-		GristCostRecipeBuilder.of(Items.BREEZE_ROD).grist(GristTypes.DIAMOND, 50).grist(COBALT, 20).grist(MARBLE, 20).buildFor(recipeSaver, Minestuck.MOD_ID);
+		GristCostRecipeBuilder.of(Items.BREEZE_ROD).grist(MARBLE, 20).grist(DIAMOND, 2).buildFor(recipeSaver, Minestuck.MOD_ID);
 		
 		//Nether
 		GristCostRecipeBuilder.of(Items.SOUL_SAND).grist(BUILD, 2).grist(SULFUR, 5).grist(CAULK, 3).buildFor(recipeSaver, Minestuck.MOD_ID);
@@ -395,7 +395,7 @@ public final class MinestuckGristCostsProvider
 		SourceGristCostBuilder.of(Items.COAST_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 2).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.DUNE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(CAULK, 3).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
-		SourceGristCostBuilder.of(Items.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE).grist(GristTypes.DIAMOND, 50).grist(COBALT, 20).grist(MARBLE, 20).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
+		SourceGristCostBuilder.of(Items.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE).grist(MARBLE, 20).grist(DIAMOND, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.HOST_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(SHALE, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.RAISER_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 4).grist(SHALE, 4).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
 		SourceGristCostBuilder.of(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE).grist(BUILD, 1).grist(TAR, 1).source(Items.DIAMOND).multiplier(7).buildFor(recipeSaver, Minestuck.MOD_ID);
