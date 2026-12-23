@@ -1,0 +1,13 @@
+{
+  "type": "minestuck:source_grist_cost",
+  "grist_cost": {
+    "minestuck:build": 2
+  },
+  "ingredient": {
+    "item": "minecraft:sentry_armor_trim_smithing_template"
+  },
+  "multiplier": 7.0,
+  "sources": [
+    "minecraft:diamond"
+  ]
+}

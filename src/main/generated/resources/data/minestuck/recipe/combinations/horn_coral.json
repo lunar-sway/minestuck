@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:seagrass"
+  },
+  "input2": {
+    "item": "minecraft:yellow_concrete"
+  },
+  "mode": "and",
+  "output": "minecraft:horn_coral"
+}

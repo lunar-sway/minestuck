@@ -1,0 +1,14 @@
+{
+  "type": "minestuck:source_grist_cost",
+  "grist_cost": {
+    "minestuck:diamond": 4,
+    "minestuck:marble": 20
+  },
+  "ingredient": {
+    "item": "minecraft:flow_armor_trim_smithing_template"
+  },
+  "multiplier": 7.0,
+  "sources": [
+    "minecraft:diamond"
+  ]
+}
