@@ -545,7 +545,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.MUTTON).input(Items.ROTTEN_FLESH).or().input(ItemTags.WOOL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.EGG).input(Items.FEATHER).or().input(Items.BONE_MEAL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.FEATHER).input(MSItems.FAN).or().input(Items.CHICKEN).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.MILK_BUCKET).input(Items.WATER_BUCKET).and().input(MSItems.CHALK).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.MILK_BUCKET).input(Items.WATER_BUCKET).and().input(Items.EGG).buildFor(consumer, Minestuck.MOD_ID);
 
 		/////////////////	MINESTUCK	\\\\\\\\\\\\\\\\\
 		
