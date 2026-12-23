@@ -1,7 +1,7 @@
 {
   "type": "minestuck:combination",
   "input1": {
-    "item": "minecraft:kelp"
+    "item": "minecraft:tripwire_hook"
   },
   "input2": {
     "item": "minecraft:spider_eye"
