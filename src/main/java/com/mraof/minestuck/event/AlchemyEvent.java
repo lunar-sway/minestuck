@@ -21,7 +21,7 @@ public class AlchemyEvent extends Event
 	protected final GristSet.Immutable cost;
 	
 	/**
-	 * @deprecated To be made abstract. Use {@link AlchemyEvent.Pre} or {@link AlchemyEvent.Post}.
+	 * @deprecated To be made abstract and protected. Use {@link AlchemyEvent.Pre} or {@link AlchemyEvent.Post}.
 	 */
 	@Deprecated
 	public AlchemyEvent(PlayerIdentifier player, BlockEntity alchemiter, ItemStack dowel, ItemStack result, GristSet cost)
