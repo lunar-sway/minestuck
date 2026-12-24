@@ -1,7 +1,5 @@
 package com.mraof.minestuck.event;
 
-import java.util.Objects;
-
 import com.mraof.minestuck.api.alchemy.GristSet;
 import com.mraof.minestuck.blockentity.machine.AlchemiterBlockEntity;
 import com.mraof.minestuck.blockentity.machine.MiniAlchemiterBlockEntity;
@@ -77,9 +75,11 @@ public class AlchemyEvent extends Event
 	/**
 	 * Modifiable version of {@link AlchemyEvent}. Allows altering costs and results.
 	 * <p>
-	 * Fired before an item is alchemized.
+	 * Fired before an item is alchemized on the game bus.
+	 * <p>
+	 * @see Post
 	 */
-	public static class Pre extends AlchemyEvent implements ICancellableEvent
+	public static final class Pre extends AlchemyEvent implements ICancellableEvent
 	{
 		protected ItemStack newResult;
 		protected GristSet.Immutable newCost;
@@ -103,9 +103,10 @@ public class AlchemyEvent extends Event
 			return this.result.copy();
 		}
 		
+		@Override
 		public void setItemResult(ItemStack result)
 		{
-			this.newResult = result;
+			this.newResult = result.copy();
 		}
 		
 		@Override
@@ -121,15 +122,16 @@ public class AlchemyEvent extends Event
 		
 		public void setCost(GristSet cost)
 		{
-			Objects.requireNonNull(cost);
 			this.newCost = cost.asImmutable();
 		}
 	}
 	
 	/**
-	 * Fired after an item is alchemized.
+	 * Fired after an item is alchemized on the game bus.
+	 * <p>
+	 * @see Pre
 	 */
-	public static class Post extends AlchemyEvent
+	public static final class Post extends AlchemyEvent
 	{
 		public Post(PlayerIdentifier player, BlockEntity alchemiter, ItemStack dowel, ItemStack result, GristSet cost)
 		{
