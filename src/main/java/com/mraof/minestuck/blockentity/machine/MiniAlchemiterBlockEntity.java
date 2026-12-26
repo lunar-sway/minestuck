@@ -115,7 +115,7 @@ public class MiniAlchemiterBlockEntity extends MachineProcessBlockEntity impleme
 		{
 			NeoForge.EVENT_BUS.post(new AlchemyEvent.Post(owner, this, itemHandler.getStackInSlot(INPUT), newItem, cost));
 			ItemStack existing = itemHandler.getStackInSlot(OUTPUT);
-			if(!existing.isEmpty())
+			if(!existing.isEmpty() && !newItem.isEmpty())
 				newItem.grow(existing.getCount());
 			
 			itemHandler.setStackInSlot(OUTPUT, newItem);
