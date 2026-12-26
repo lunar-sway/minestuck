@@ -109,7 +109,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.COPPER_ORE).input(Items.COPPER_INGOT).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GOLD_ORE).input(Items.GOLD_INGOT).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.IRON_ORE).input(Items.IRON_INGOT).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.NETHER_QUARTZ_ORE).input(Items.QUARTZ).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(Items.NETHER_QUARTZ_ORE).input(Items.QUARTZ).and().input(Items.NETHERRACK).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.REDSTONE_ORE).input(Items.REDSTONE).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
 		//Ores
 		CombinationRecipeBuilder.of(Items.RAW_COPPER).input(Items.RAW_IRON).and().namedInput(Items.ORANGE_DYE).buildFor(consumer, Minestuck.MOD_ID);
@@ -307,7 +307,6 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(Items.ANCIENT_DEBRIS).input(MSItems.STEEL_BEAM).and().input(MSItems.RAW_URANIUM).buildFor(consumer, Minestuck.MOD_ID);
 		//food
 		CombinationRecipeBuilder.of(Items.APPLE).namedInput(Items.OAK_SAPLING).and().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(Items.APPLE).namedInput(Items.OAK_LEAVES).and().input(Items.WHEAT_SEEDS).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GOLDEN_APPLE).input(Items.APPLE).and().namedInput(Items.GOLD_INGOT).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.GOLDEN_APPLE).input(Items.APPLE).and().namedInput(Items.GOLD_NUGGET).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(Items.ENCHANTED_GOLDEN_APPLE).input(Items.APPLE).and().input(Items.GOLD_BLOCK).buildFor(consumer, Minestuck.MOD_ID);
@@ -947,7 +946,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(MSBlocks.FRAGILE_STONE).input(Tags.Items.STONES).and().input(Items.GRAVEL).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(MSBlocks.RETRACTABLE_SPIKES).input(MSBlocks.SPIKES).and().input(Items.STICKY_PISTON).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(MSBlocks.BLOCK_PRESSURE_PLATE).input(Items.OBSERVER).or().input(Items.STONE_PRESSURE_PLATE).buildFor(consumer, Minestuck.MOD_ID);
-		CombinationRecipeBuilder.of(MSBlocks.PUSHABLE_BLOCK).input(Tags.Items.STONES).or().input(Items.GRAVEL).buildFor(consumer, Minestuck.MOD_ID);
+		CombinationRecipeBuilder.of(MSBlocks.PUSHABLE_BLOCK).input(Tags.Items.STONES).or().input(Items.PISTON).buildFor(consumer, Minestuck.MOD_ID);
 		CombinationRecipeBuilder.of(MSBlocks.BLOCK_TELEPORTER).input(MSBlocks.SENDIFICATOR).or().input(MSBlocks.BLOCK_PRESSURE_PLATE).buildFor(consumer, Minestuck.MOD_ID);
 		
 		CombinationRecipeBuilder.of(MSBlocks.STONE_CRUXITE_ORE).input(MSItems.RAW_CRUXITE).and().input(Items.STONE).buildFor(consumer, Minestuck.MOD_ID);
@@ -1107,6 +1106,7 @@ public final class MinestuckCombinationsProvider
 		CombinationRecipeBuilder.of(MSItems.PLUSH_NAKAGATOR).input(Items.RED_WOOL).and().input(MSItems.NAKAGATOR_STATUE).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.PLUSH_TURTLE).input(Items.PINK_WOOL).and().input(Items.TURTLE_SCUTE).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.PLUSH_IGUANA).input(Items.BLUE_WOOL).and().input(Items.MANGROVE_ROOTS).build(consumer);
+		CombinationRecipeBuilder.of(MSItems.SQUIDDLE).input(Items.PURPLE_WOOL).and().input(MSItems.INK_SQUID_PRO_QUO).build(consumer);
 		
 		CombinationRecipeBuilder.of(MSItems.ENERGY_CORE).input(MSItems.RAW_CRUXITE).and().input(MSItems.RAW_URANIUM).build(consumer);
 		CombinationRecipeBuilder.of(MSItems.IRRADIATED_STEAK).input(MSItems.RAW_URANIUM).or().input(Items.COOKED_BEEF).build(consumer);

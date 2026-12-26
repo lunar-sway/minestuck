@@ -1788,6 +1788,7 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addItem(MSItems.PLUSH_IGUANA, "Iguana Plushie");
 		addItem(MSItems.PLUSH_TURTLE, "Turtle Plushie");
 		addItem(MSItems.PLUSH_MUTATED_CAT, "Mutated Cat Plushie");
+		addItem(MSItems.SQUIDDLE, "Squiddle");
 		addItem(MSItems.IRON_BOAT, "Iron Boat");
 		addItem(MSItems.GOLD_BOAT, "Golden Boat");
 		addItem(MSItems.FLARP_MANUAL, "Flarp Manual");
@@ -2615,6 +2616,7 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addSubtitles("totem_lathe_lathe", "Latheify!");
 		addSubtitles("intellibeam_laserstation_remove_card", "Intellibeam ejects card");
 		addSubtitles("intellibeam_laserstation_exp_gather", "Intellibeam absorbs experience");
+		addSubtitles("pushable_block_move", "Pushable block moved");
 		
 		addSubtitles("swoosh", "Air swooshes from attack");
 		addSubtitles("slam", "Something big hits the ground");

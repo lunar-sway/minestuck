@@ -21,7 +21,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.Optional;
 import java.util.function.Supplier;
 
-@EventBusSubscriber(modid = Minestuck.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = Minestuck.MOD_ID, value = Dist.CLIENT)
 public final class MSCreativeTabs
 {
 	public static final String MAIN_KEY = "minestuck.item_group.main";
@@ -172,6 +172,7 @@ public final class MSCreativeTabs
 		output.accept(MSItems.PLUSH_IGUANA.get());
 		output.accept(MSItems.PLUSH_TURTLE.get());
 		output.accept(MSItems.PLUSH_MUTATED_CAT.get());
+		output.accept(MSItems.SQUIDDLE.get());
 		output.accept(MSItems.URANIUM_POWERED_STICK.get());
 		output.accept(MSItems.IRON_BOAT.get());
 		output.accept(MSItems.GOLD_BOAT.get());
