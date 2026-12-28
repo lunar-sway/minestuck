@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - The combination recipes for Nether Quartz Ore, Pushable Blocks, and Apples no longer conflict with Stone Quartz Ore, Cobblestone, and Oak Saplings, respectively
 - The subtitle for pushing and pulling Pushable Blocks no longer reads "Grindstone used"
+- Fixed failure to enter Land when carved pumpkins sit in the inner border of the entry area
 
 ### Contributors for this release
 
