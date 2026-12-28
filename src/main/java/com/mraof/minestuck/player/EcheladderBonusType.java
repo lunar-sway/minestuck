@@ -56,11 +56,11 @@ public enum EcheladderBonusType
 	}
 	
 	@SubscribeEvent
-	private static void onAlchemizedItem(AlchemyEvent event)
+	private static void onAlchemizedItem(AlchemyEvent.Post event)
 	{
 		Echeladder e = Echeladder.get(event.getPlayer(), event.getLevel());
 		
-		if(!(event.getItemResult().getItem() instanceof CruxiteArtifact))
+		if(!event.getItemResult().isEmpty() && !(event.getItemResult().getItem() instanceof CruxiteArtifact))
 		{
 			e.checkBonus(ALCHEMY_1);
 			GristSet cost = event.getCost();
