@@ -1,10 +1,10 @@
 {
   "type": "minestuck:combination",
   "input1": {
-    "item": "minecraft:honey_bottle"
+    "item": "minecraft:dandelion"
   },
   "input2": {
-    "item": "minestuck:plutonium_core"
+    "item": "minecraft:copper_grate"
   },
   "mode": "and",
   "output": "minecraft:honeycomb"
