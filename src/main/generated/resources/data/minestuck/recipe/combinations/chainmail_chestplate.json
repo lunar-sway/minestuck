@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:iron_chestplate"
+  },
+  "input2": {
+    "item": "minecraft:chain"
+  },
+  "mode": "and",
+  "output": "minecraft:chainmail_chestplate"
+}

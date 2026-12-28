@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:dandelion"
+  },
+  "input2": {
+    "item": "minecraft:copper_grate"
+  },
+  "mode": "and",
+  "output": "minecraft:honeycomb"
+}
