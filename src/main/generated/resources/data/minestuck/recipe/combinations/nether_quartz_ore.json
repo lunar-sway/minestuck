@@ -4,7 +4,7 @@
     "item": "minecraft:quartz"
   },
   "input2": {
-    "item": "minecraft:stone"
+    "item": "minecraft:netherrack"
   },
   "mode": "and",
   "output": "minecraft:nether_quartz_ore"
