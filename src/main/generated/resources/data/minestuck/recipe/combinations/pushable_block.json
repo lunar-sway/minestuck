@@ -4,7 +4,7 @@
     "tag": "c:stones"
   },
   "input2": {
-    "item": "minecraft:gravel"
+    "item": "minecraft:piston"
   },
   "mode": "or",
   "output": "minestuck:pushable_block"

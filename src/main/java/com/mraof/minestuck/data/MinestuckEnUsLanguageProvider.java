@@ -2616,6 +2616,7 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addSubtitles("totem_lathe_lathe", "Latheify!");
 		addSubtitles("intellibeam_laserstation_remove_card", "Intellibeam ejects card");
 		addSubtitles("intellibeam_laserstation_exp_gather", "Intellibeam absorbs experience");
+		addSubtitles("pushable_block_move", "Pushable block moved");
 		
 		addSubtitles("swoosh", "Air swooshes from attack");
 		addSubtitles("slam", "Something big hits the ground");

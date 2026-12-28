@@ -132,7 +132,7 @@ public final class MSSoundEvents
 	public static final Supplier<SoundEvent> BLOCK_HORSE_CLOCK_CHIME = register("block.horse_clock.chime");
 	public static final Supplier<SoundEvent> BLOCK_CLOCK_TICK = register("block.clock.tick");
 	public static final Supplier<SoundEvent> BLOCK_CLOCK_TOCK = register("block.clock.tock");
-	
+	public static final Supplier<SoundEvent> BLOCK_PUSHABLE_BLOCK_MOVE = register("block.pushable_block.move");
 	
 	private static DeferredHolder<SoundEvent, SoundEvent> register(String name)
 	{
