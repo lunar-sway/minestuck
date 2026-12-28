@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Echeladder scroll bar now functioning
+- Smithing templates and wither skeleton skulls are now unreadable (requiring the intellibeam laserstation)
 
 ### Fixed
 
