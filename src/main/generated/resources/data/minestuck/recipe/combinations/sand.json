@@ -4,7 +4,7 @@
     "item": "minecraft:gravel"
   },
   "input2": {
-    "tag": "minecraft:pickaxes"
+    "item": "minecraft:seagrass"
   },
   "mode": "or",
   "output": "minecraft:sand"
