@@ -15,6 +15,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Harlequin armor items re-texture
 
+### Changed
+
+- Echeladder scroll bar now functioning
+
 ### Fixed
 
 - The combination recipes for Nether Quartz Ore, Pushable Blocks, and Apples no longer conflict with Stone Quartz Ore, Cobblestone, and Oak Saplings, respectively
