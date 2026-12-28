@@ -10,6 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Squiddle Plushie
 
+### Changed
+
+- Echeladder scroll bar now functioning
+
 ### Fixed
 
 - The combination recipes for Nether Quartz Ore, Pushable Blocks, and Apples no longer conflict with Stone Quartz Ore, Cobblestone, and Oak Saplings, respectively
@@ -18,7 +22,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Contributors for this release
 
-- glubtier, maloryware, EnderTurret
+- glubtier, maloryware, EnderTurret, Fl1s
 
 ## [1.21.1-1.14.1.0] - 2026-10-25
 
