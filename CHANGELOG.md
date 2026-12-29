@@ -6,9 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Derse OST by heartsremedy
+
 ### Changed
 
-- Updated Endless Light & Skaia Perseveres OST
+- Updated Endless Light & Skaia Perseveres OST by heartsremedy
 
 ### Contributors for this release
 
