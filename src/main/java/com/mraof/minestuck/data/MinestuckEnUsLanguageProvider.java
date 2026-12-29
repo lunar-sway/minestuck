@@ -48,6 +48,7 @@ import com.mraof.minestuck.item.loot.MSLootEvents;
 import com.mraof.minestuck.item.weapon.MusicPlayerWeapon;
 import com.mraof.minestuck.item.weapon.OnHitEffect;
 import com.mraof.minestuck.network.ToggleAspectEffectsPacket;
+import com.mraof.minestuck.network.editmode.EditmodeDragPackets;
 import com.mraof.minestuck.player.*;
 import com.mraof.minestuck.skaianet.*;
 import com.mraof.minestuck.util.MSTags;
@@ -2316,6 +2317,14 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		add(EditmodeSettingsScreen.RETURN, "Return");
 		add(EditmodeSettingsScreen.INTERACTION_MODE_UNAVAILABLE, "Interaction mode toggle not available yet");
 		add(EditmodeSettingsScreen.NOCLIP_UNAVAILABLE, "Noclip toggle not available yet");
+		add(EditmodeDragPackets.SELECTION_TOO_LARGE, "Selection too large (%s blocks, max %s)");
+		add(EditmodeDragPackets.UNMOVABLE_BLOCK, "Selection contains a block that can't be moved!");
+		add(EditmodeDragPackets.MOVING_PISTON, "Selection contains a piston that is moving!");
+		add(EditmodeDragPackets.PARTIAL_MULTIBLOCK, "Selection contains only a part of a multiblock object!");
+		add(EditmodeDragPackets.NO_GRIST_COST, "Some blocks were not pasted because they do not have a grist cost!");
+		add(EditmodeDragPackets.ITEM_NO_GRIST_COST, "Selection contains an item that does not have a grist cost or nested too deeply!");
+		add(EditmodeDragPackets.CANT_FIT, "Can't fit the selection there!");
+		add(EditmodeDragPackets.ENTITY_IN_THE_WAY, "An entity is in the way!");
 		add(AtheneumScreen.TITLE, "Atheneum");
 		add(SylladexScreen.TITLE, "Sylladex");
 		add(SylladexScreen.EMPTY_SYLLADEX_1, "Are you sure you want to continue?");
@@ -2415,6 +2424,31 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		add(TitleSelectorScreen.USED_TITLE, "%s is already used");
 		add(TitleSelectorScreen.SELECT, "Select");
 		add(TitleSelectorScreen.RANDOMIZE, "Randomize");
+		add(LandSelectorScreen.TITLE, "Land Selector");
+		add(LandSelectorScreen.SELECT_LAND, "Choose Your Biome");
+		add(LandSelectorScreen.SELECT, "Select");
+		add(LandSelectorScreen.RANDOMIZE, "Randomize");
+		add(LandSelectorScreen.PREVIOUS_PAGE, "<");
+		add(LandSelectorScreen.NEXT_PAGE, ">");
+		add(LandSelectorScreen.PAGE, "%s/%s");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.forest", "Forest");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.taiga", "Taiga");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.frost", "Frost");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.fungi", "Fungi");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.heat", "Heat");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.rock", "Rock");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.petrification", "Petrification");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.sand", "Sand");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.red_sand", "Red Sand");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.lush_deserts", "Lush Deserts");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.sandstone", "Sandstone");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.red_sandstone", "Red Sandstone");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.shade", "Shade");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.wood", "Wood");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.rainbow", "Rainbow");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.flora", "Flora");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.end", "End");
+		add(LandSelectorScreen.TERRAIN_NAME + ".minestuck.rain", "Rain");
 		add(ToggleAspectEffectsPacket.ON, "Aspect Effects have been toggled on");
 		add(ToggleAspectEffectsPacket.OFF, "Aspect Effects have been toggled off");
 		add(InfoTracker.PRIVATE_COMPUTER, "You are not allowed to access other players computers.");
@@ -2490,7 +2524,8 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		add(EntryProcess.EXCEPTION, "[Minestuck] Something went wrong during entry. %s");
 		add(EntryCommand.ENTERING, "Preparing to enter The Medium");
 		add(EntryCommand.OTHER_PLAYER_ENTERING, "%s is now entering The Medium");
-		add(ClientEditmodeData.ENTERED, "[Minestuck] Press [%s] to exit edit mode");
+		add(ClientEditmodeData.ENTERED, "[Minestuck] Press [%s] to exit edit mode\nUse [%s] to select, [%s] to clear, [%s] to rotate, [%s] to move, [%s] to copy, and [%s]/[%s] to zoom"
+		);
 		add(EditmodeLocations.REMOVED_LOCATION_MESSAGE, "The location you were in is no longer in range, and you have now been teleported to a valid location.");
 		
 		addThemeName(MSComputerThemes.DEFAULT, "Default");
@@ -2577,11 +2612,20 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		add(JeiGristCost.GRIST_COSTS, "Grist Costs");
 		
 		add(MSKeyHandler.CATEGORY, "Minestuck");
+		add(MSKeyHandler.CATEGORY_EDITMODE, "Minestuck (Edit Mode)");
 		add(MSKeyHandler.STATS_GUI, "View General Minestuck Gui");
 		add(MSKeyHandler.EXIT_EDIT_MODE, "Exit Edit Mode");
 		add(MSKeyHandler.CAPTCHALOGUE, "Captchalogue Held Item");
 		add(MSKeyHandler.ASPECT_EFFECT_TOGGLE, "Toggle Aspect Effects");
 		add(MSKeyHandler.SYLLADEX, "Open Sylladex");
+		
+		add(MSKeyHandler.SELECT_EDIT_MODE, "Select");
+		add(MSKeyHandler.CLEAR_EDIT_MODE, "Clear");
+		add(MSKeyHandler.ROTATE_SELECTION, "Rotate");
+		add(MSKeyHandler.MOVE_SELECTION, "Move");
+		add(MSKeyHandler.COPY_SELECTION, "Copy");
+		add(MSKeyHandler.ZOOM_IN_SELECTION, "Zoom In");
+		add(MSKeyHandler.ZOOM_OUT_SELECTION, "Zoom Out");
 		
 		add(LotusFlowerEntity.REGROW, "There are no petals on this plant, maybe it will regrow?");
 		
@@ -2619,6 +2663,17 @@ public class MinestuckEnUsLanguageProvider extends MinestuckLanguageProvider
 		addSubtitles("projectile_bounce", "Projectile bounces");
 		addSubtitles("tool_revise", "Server uses Revise tool");
 		addSubtitles("tool_recycle", "Server recycles blocks");
+		addSubtitles("tool_select", "Server selects blocks");
+		addSubtitles("tool_clear", "Server clears selected blocks");
+		addSubtitles("tool_move", "Server moves blocks");
+		addSubtitles("tool_copy", "Server copies blocks");
+		addSubtitles("editmode_enter", "Server enters edit mode");
+		addSubtitles("editmode_exit", "Server exits edit mode");
+		addSubtitles("editmode_select_resize", "Server resizes selection area");
+		addSubtitles("editmode_cursor_empty", "Cursor clicks");
+		addSubtitles("editmode_cursor_filled", "Something shifts");
+		addSubtitles("editmode_deploy", "Heavy machinery grinds into place");
+		addSubtitles("editmode_place_bulk", "Blocks clatter into place");
 		addSubtitles("computer_boot", "Computer booting up");
 		addSubtitles("computer_disk_insert", "Disk inserted");
 		addSubtitles("computer_disk_remove", "Disk removed");

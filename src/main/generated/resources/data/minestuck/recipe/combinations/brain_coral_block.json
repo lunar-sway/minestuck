@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:brain_coral"
+  },
+  "input2": {
+    "tag": "c:stones"
+  },
+  "mode": "and",
+  "output": "minecraft:brain_coral_block"
+}

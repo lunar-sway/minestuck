@@ -139,35 +139,31 @@ public class DeployListLoader extends SimpleJsonResourceReloadListener
 	private BiFunction<Boolean, SburbPlayerData, GristSet> entryGristSet(DeployDataEntry entry)
 	{
 		return (primary, playerData) -> {
-			MutableGristSet set = MutableGristSet.newDefault();
 			if(entry.cost.isEmpty())
 			{
 				ItemStack stack = entry.stack.copy();
 				stack.setCount(1);
-				set = GristCostRecipe.findCostForItem(stack, null, false, ServerLifecycleHooks.getCurrentServer().overworld()).mutableCopy();
+				GristSet baseCost = GristCostRecipe.findCostForItem(stack, null, false, ServerLifecycleHooks.getCurrentServer().overworld());
+				return baseCost != null ? baseCost.asImmutable() : null;
 			}
 			
 			MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-			if(server == null) return set.asImmutable();
-			ServerPlayer player = playerData.playerId().getPlayer(server);
-			if(player == null) return set.asImmutable();
+			ServerPlayer player = server != null ? playerData.playerId().getPlayer(server) : null;
 			
 			for(GristCost cost : entry.cost)
 			{
-				if(cost.test(this.getContext(), player))
-				{
-					if(cost.grist.isPresent())
-					{
-						set.add(cost.grist.get());
-					}
-					if(cost.primary != 0)
-					{
-						set.add(playerData.getBaseGrist(), cost.primary);
-					}
-					break;
-				}
+				boolean qualifies = player != null ? cost.test(this.getContext(), player) : cost.testWithoutPlayer(this.getContext());
+				if(!qualifies)
+					continue;
+				
+				MutableGristSet set = MutableGristSet.newDefault();
+				if(cost.grist().isPresent())
+					set.add(cost.grist().get());
+				if(cost.primary() != 0)
+					set.add(playerData.getBaseGrist(), cost.primary());
+				return set.asImmutable();
 			}
-			return set.asImmutable();
+			return null;
 		};
 	}
 	
@@ -202,6 +198,17 @@ public class DeployListLoader extends SimpleJsonResourceReloadListener
 			for(PlayerOnlyCondition condition : clientConditions)
 			{
 				if(!condition.test(player)) return false;
+			}
+			return true;
+		}
+		
+		public boolean testWithoutPlayer(ICondition.IContext context)
+		{
+			if(!clientConditions.isEmpty())
+				return false;
+			for(ICondition condition : neoforgeConditions)
+			{
+				if(!condition.test(context)) return false;
 			}
 			return true;
 		}
