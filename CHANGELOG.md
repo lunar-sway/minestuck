@@ -10,6 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Squiddle Plushie
 - Grist costs and combinations for a lot of 1.21 (and older) vanilla content
+- Land selection screen that allow player to select their Land Type upon Entry
 
 ### Changed
 
