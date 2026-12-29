@@ -1,6 +1,7 @@
 package com.mraof.minestuck.entity.underling;
 
 import com.mraof.minestuck.Minestuck;
+import com.mraof.minestuck.MinestuckConfig;
 import com.mraof.minestuck.alchemy.GristHelper;
 import com.mraof.minestuck.api.alchemy.GristAmount;
 import com.mraof.minestuck.api.alchemy.GristType;
@@ -33,6 +34,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -106,9 +108,29 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 		return this.cache;
 	}
 	
+	protected boolean isBasiliskSetActive(Player p)
+	{
+		double r = 3; //armor detection range
+		if (this.distanceToSqr(p) <= r * r)
+			return false;
+		
+		if (p.isSprinting() || p.isSwimming())
+			return false;
+		
+		if (p.isOnFire() || p.hasEffect(MobEffects.GLOWING))
+			return false;
+		
+		return !(p.getDeltaMovement().y > 0.1);
+	}
+	
 	protected boolean isAppropriateTarget(LivingEntity entity)
 	{
-		return attackEntitySelector.isEntityApplicable(entity);
+		if (!attackEntitySelector.isEntityApplicable(entity))
+			return false;
+		
+		return !(entity instanceof Player p) || !BasiliskArmorItem.isFullSetWorn(p)
+				|| p == this.getLastHurtByMob()
+				|| !isBasiliskSetActive(p);
 	}
 	
 	public static AttributeSupplier.Builder underlingAttributes()
@@ -266,7 +288,9 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	@Override
 	public void setTarget(LivingEntity entity)
 	{
-		if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p) && entity != this.getLastHurtByMob())
+		if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p)
+				&& p != this.getLastHurtByMob()
+				&& isBasiliskSetActive(p))
 			entity = null;
 
 		super.setTarget(entity);
@@ -361,6 +385,12 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 		super.baseTick();
 		if(this.getHealth() > 0.0F)
 			dropCandy = false;
+		
+		LivingEntity target = this.getTarget();
+		if (target instanceof Player p && BasiliskArmorItem.isFullSetWorn(p)
+				&& p != this.getLastHurtByMob()
+				&& isBasiliskSetActive(p))
+			this.setTarget(null);
 	}
 	
 	protected void computePlayerProgress(int progress)
