@@ -25,7 +25,7 @@ public class LandSelectorScreen extends Screen
 	public static final String PREVIOUS_PAGE = "minestuck.select_land.previous_page";
 	public static final String NEXT_PAGE = "minestuck.select_land.next_page";
 	public static final String PAGE = "minestuck.select_land.page";
-	public static final String TERRAIN_NAME = "minestuck.select_land.terrain_name";
+	public static final String TERRAIN_NAME = "minestuck.terrain_land_type";
 	
 	private static final int columns = 2, rowsPerPage = 5, perPage = columns * rowsPerPage;
 	
