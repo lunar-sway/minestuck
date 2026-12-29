@@ -8,6 +8,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
+- Added new select, move, rotate, copy and paste actions to edit mode
+- Added multiple misc sound effects to edit mode made by heartsremedy
+- Cruxtruder lid can be knocked off by dropping something heavy onto it
 - Squiddle Plushie
 - Grist costs and combinations for a lot of 1.21 (and older) vanilla content
 - Land selection screen that allow player to select their Land Type upon Entry
@@ -16,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Echeladder scroll bar now functioning
 - Smithing templates and wither skeleton skulls are now unreadable (requiring the intellibeam laserstation)
+- Separated edit mode hotkeys in settings
 
 ### Fixed
 
@@ -25,7 +29,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Contributors for this release
 
-- glubtier, maloryware, EnderTurret, Fl1s, medsal15
+- Fl1s, heartsremedy, EnderTurret, Dweblenod, glubtier, maloryware, medsal15
 
 ## [1.21.1-1.14.1.0] - 2026-10-25
 
