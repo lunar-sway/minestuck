@@ -1,7 +1,6 @@
 package com.mraof.minestuck.entity.underling;
 
 import com.mraof.minestuck.Minestuck;
-import com.mraof.minestuck.MinestuckConfig;
 import com.mraof.minestuck.alchemy.GristHelper;
 import com.mraof.minestuck.api.alchemy.GristAmount;
 import com.mraof.minestuck.api.alchemy.GristType;
@@ -78,7 +77,9 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	private int consortRep;
 	
 	private static final float MAX_SHARED_PROGRESS = 2;    //The multiplier for the maximum amount progress that can be gathered from each enemy with the group fight bonus
+	private static final int BASILISK_REVEAL_TICKS = 200;
 	
+	private final Map<Player, Integer> basiliskReveal = new HashMap<>();
 	protected Map<PlayerIdentifier, Double> damageMap = new HashMap<>();    //Map that stores how much damage each player did to this to this underling. Null is used for environmental or other non-player damage
 	
 	public UnderlingEntity(EntityType<? extends UnderlingEntity> type, Level level, int consortRep)
@@ -110,7 +111,10 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	
 	protected boolean isBasiliskSetActive(Player p)
 	{
-		double r = 3; //armor detection range
+		if (basiliskReveal.getOrDefault(p, 0) > 0)
+			return false;
+		
+		double r = 4;
 		if (this.distanceToSqr(p) <= r * r)
 			return false;
 		
@@ -297,6 +301,8 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 		if(entity != null)
 		{
 			this.addEnemy(entity.getType());
+			if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p))
+				basiliskReveal.put(p, BASILISK_REVEAL_TICKS);
 		}
 	}
 	
@@ -387,6 +393,16 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 			dropCandy = false;
 		
 		LivingEntity target = this.getTarget();
+		
+		if (target instanceof Player p && BasiliskArmorItem.isFullSetWorn(p))
+			basiliskReveal.put(p, BASILISK_REVEAL_TICKS);
+		
+		if (!basiliskReveal.isEmpty())
+		{
+			basiliskReveal.entrySet().removeIf(e -> e.getKey().isRemoved() || e.getValue() <= 1);
+			basiliskReveal.replaceAll((k, v) -> v - 1);
+		}
+		
 		if (target instanceof Player p && BasiliskArmorItem.isFullSetWorn(p)
 				&& p != this.getLastHurtByMob()
 				&& isBasiliskSetActive(p))
