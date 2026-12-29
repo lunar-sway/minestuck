@@ -77,7 +77,7 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	private int consortRep;
 	
 	private static final float MAX_SHARED_PROGRESS = 2;    //The multiplier for the maximum amount progress that can be gathered from each enemy with the group fight bonus
-	private static final int BASILISK_REVEAL_TICKS = 200;
+	private static final int BASILISK_REVEAL_TICKS = 120;
 	
 	private final Map<Player, Integer> basiliskReveal = new HashMap<>();
 	protected Map<PlayerIdentifier, Double> damageMap = new HashMap<>();    //Map that stores how much damage each player did to this to this underling. Null is used for environmental or other non-player damage
@@ -118,8 +118,8 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 		if (this.distanceToSqr(p) <= r * r)
 			return false;
 		
-		if (p.isSprinting() || p.isSwimming())
-			return false;
+		//idkk feels too unfun
+/*		if(p.isSprinting() || p.isSwimming()) return false;*/
 		
 		if (p.isOnFire() || p.hasEffect(MobEffects.GLOWING))
 			return false;
