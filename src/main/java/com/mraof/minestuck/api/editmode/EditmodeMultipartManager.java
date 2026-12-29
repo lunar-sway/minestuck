@@ -25,13 +25,13 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-
 import javax.annotation.Nullable;
 
 import static net.minecraft.world.level.block.state.properties.BlockStateProperties.*;
 
 /**
  * Manages {@link Multipart Multiparts} for edit mode.
+ *
  * @see RegisterMultipartPredicatesEvent
  */
 @EventBusSubscriber(modid = Minestuck.MOD_ID)
@@ -41,7 +41,9 @@ public final class EditmodeMultipartManager
 	private static final List<MultipartPredicate.ConfiguredPropertyPredicate> PROPERTY_PREDICATES = new ArrayList<>();
 	private static final List<MultipartPredicate> GENERIC_PREDICATES = new ArrayList<>();
 	
-	private EditmodeMultipartManager() {}
+	private EditmodeMultipartManager()
+	{
+	}
 	
 	/**
 	 * Checks if the specified block is part of a multiblock structure, and returns a {@link Multipart} representing the overall multiblock if so.

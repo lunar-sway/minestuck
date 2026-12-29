@@ -38,7 +38,7 @@ public final class ClientScreenShake
 			totalTicks = 0;
 			return;
 		}
-
+		
 		if(ticksLeft > 0) ticksLeft--;
 		if(ticksLeft == 0)
 		{
@@ -53,7 +53,7 @@ public final class ClientScreenShake
 	{
 		if(ticksLeft <= 0 || MinestuckConfig.CLIENT.screenShake.get() == 0.0D)
 			return;
-
+		
 		float decay = (float) ticksLeft / totalTicks;
 		float amp = intensity * decay;
 		event.setYaw(event.getYaw() + Mth.sin(phase * 3.7f) * amp * 3.0f);

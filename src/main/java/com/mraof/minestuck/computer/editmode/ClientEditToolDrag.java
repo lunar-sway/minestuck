@@ -50,8 +50,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Matrix4f;
 
 import javax.annotation.Nullable;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Class for handling the click-and-drag editmode tools (Revise, Recycle, Select) and the Move/Copy
@@ -177,8 +175,8 @@ public class ClientEditToolDrag
 	}
 	
 	private static void renderGhostBlock(PoseStack poseStack, Level level, BlockRenderDispatcher blockRenderer,
-	                                     MultiBufferSource.BufferSource previewBuffer, BlockPos dest, BlockState state,
-	                                     double camX, double camY, double camZ, float alpha)
+										 MultiBufferSource.BufferSource previewBuffer, BlockPos dest, BlockState state,
+										 double camX, double camY, double camZ, float alpha)
 	{
 		poseStack.pushPose();
 		poseStack.translate(dest.getX() - camX, dest.getY() - camY, dest.getZ() - camZ);
@@ -281,7 +279,7 @@ public class ClientEditToolDrag
 		int oldX = Math.abs(anchor.getX() - oldPos.getX()) + 1;
 		int oldY = Math.abs(anchor.getY() - oldPos.getY()) + 1;
 		int oldZ = Math.abs(anchor.getZ() - oldPos.getZ()) + 1;
-
+		
 		int newX = Math.abs(anchor.getX() - newPos.getX()) + 1;
 		int newY = Math.abs(anchor.getY() - newPos.getY()) + 1;
 		int newZ = Math.abs(anchor.getZ() - newPos.getZ()) + 1;
@@ -330,8 +328,7 @@ public class ClientEditToolDrag
 		{
 			if(ClientEditmodeData.isBroadcastEnabled())
 				PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastToolSound(2));
-		}
-		else
+		} else
 			PacketDistributor.sendToServer(new CursorSoundPacket(newPos, kind == 1));
 	}
 	
@@ -341,7 +338,7 @@ public class ClientEditToolDrag
 	 *
 	 * @param targetTool The tool you want to finish. Must be a drag tool (Revise or Recycle).
 	 * @param cap        The current edit-tools capability.
-	 * @param player      Current client-side player.
+	 * @param player     Current client-side player.
 	 */
 	private static void finishDragging(EditTools.ToolMode targetTool, EditTools cap, Player player)
 	{
@@ -372,7 +369,7 @@ public class ClientEditToolDrag
 		cap.resetDragTools();
 		lastCursorPos = null;
 	}
-
+	
 	
 	public static boolean isValidDragToolOrNull(EditTools.ToolMode toolMode)
 	{
@@ -419,6 +416,7 @@ public class ClientEditToolDrag
 	
 	/**
 	 * Determines whether the player can use the revise tool when right-clicking, based on the block that they are holding.
+	 *
 	 * @param player The client-side player.
 	 * @return True if you are in editmode and holding a non-deployable block, else false.
 	 */
@@ -622,7 +620,7 @@ public class ClientEditToolDrag
 				clickModeActiveIsCopy = null;
 			} else
 			{
-				if(ClientEditmodeData.isBroadcastEnabled() && captureMin != null && captureMax != null)
+				if(ClientEditmodeData.isBroadcastEnabled() && captureMin != null)
 					PacketDistributor.sendToServer(new EditmodeBroadcastPackets.BroadcastPreviewStart(captureMin, captureMax));
 				
 				//default placement distance scales with the footprint, so big structures land clear of the player by default
@@ -652,14 +650,7 @@ public class ClientEditToolDrag
 			Vec3 eye = player.getEyePosition();
 			Vec3 look = player.getLookAngle();
 			Vec3 target = eye.add(look.scale(cap.getPreviewDistance()));
-			BlockPos aimPoint = BlockPos.containing(target.x, target.y, target.z);
-			
-			Rotation rot = Rotation.values()[Math.floorMod(cap.getPreviewRotation(), 4)];
-			boolean swapXZ = rot == Rotation.CLOCKWISE_90 || rot == Rotation.COUNTERCLOCKWISE_90;
-			int footprintX = swapXZ ? ClientSelectionCache.getSizeZ() : ClientSelectionCache.getSizeX();
-			int footprintZ = swapXZ ? ClientSelectionCache.getSizeX() : ClientSelectionCache.getSizeZ();
-			
-			BlockPos minCorner = aimPoint.offset(-(footprintX / 2), -(ClientSelectionCache.getSizeY() / 2), -(footprintZ / 2));
+			BlockPos minCorner = getMinCorner(cap, target);
 			
 			boolean previewChanged = !minCorner.equals(lastAnchor) || previewJustStarted;
 			cap.setPreview(copyDown, minCorner);
@@ -688,6 +679,18 @@ public class ClientEditToolDrag
 		
 		moveKeyWasDown = moveKey.isDown();
 		copyKeyWasDown = copyKey.isDown();
+	}
+	
+	private static BlockPos getMinCorner(EditTools cap, Vec3 target)
+	{
+		BlockPos aimPoint = BlockPos.containing(target.x, target.y, target.z);
+		
+		Rotation rot = Rotation.values()[Math.floorMod(cap.getPreviewRotation(), 4)];
+		boolean swapXZ = rot == Rotation.CLOCKWISE_90 || rot == Rotation.COUNTERCLOCKWISE_90;
+		int footprintX = swapXZ ? ClientSelectionCache.getSizeZ() : ClientSelectionCache.getSizeX();
+		int footprintZ = swapXZ ? ClientSelectionCache.getSizeX() : ClientSelectionCache.getSizeZ();
+		
+		return aimPoint.offset(-(footprintX / 2), -(ClientSelectionCache.getSizeY() / 2), -(footprintZ / 2));
 	}
 	
 	public static void clearSelection()
@@ -772,8 +775,10 @@ public class ClientEditToolDrag
 	private static void playSoundAndSetParticles(Player player, boolean fill, BlockPos positionStart, BlockPos positionEnd, boolean playSound)
 	{
 		ItemStack stack = player.getMainHandItem().isEmpty() ? player.getOffhandItem() : player.getMainHandItem();
+		Level level = player.level();
 		
 		boolean anyBlockEdited = false;
+		
 		for(int x = Math.min(positionStart.getX(), positionEnd.getX()); x <= Math.max(positionStart.getX(), positionEnd.getX()); x++)
 		{
 			for(int y = Math.min(positionStart.getY(), positionEnd.getY()); y <= Math.max(positionStart.getY(), positionEnd.getY()); y++)
@@ -781,14 +786,14 @@ public class ClientEditToolDrag
 				for(int z = Math.min(positionStart.getZ(), positionEnd.getZ()); z <= Math.max(positionStart.getZ(), positionEnd.getZ()); z++)
 				{
 					BlockPos pos = new BlockPos(x, y, z);
-					if(!fill && !player.level().getBlockState(pos).isAir()
+					if(!fill && !level.getBlockState(pos).isAir()
 							&& (ClientPlayerData.getGristCache(ClientPlayerData.CacheSource.EDITMODE).canAfford(ServerEditHandler.blockBreakCost())
-							|| ClientDeployList.getEntry(player.level().getBlockState(pos).getCloneItemStack(null, player.level(), pos, player)) != null))
+							|| ClientDeployList.getEntry(level.getBlockState(pos).getCloneItemStack(null, level, pos, player)) != null))
 					{
 						anyBlockEdited = true;
 						
-						player.level().addDestroyBlockEffect(pos, player.level().getBlockState(pos));
-					} else if(fill && player.level().getBlockState(pos).canBeReplaced() && ClientPlayerData.getGristCache(ClientPlayerData.CacheSource.EDITMODE).canAfford(ClientEditHandler.itemCost(stack, player.level())))
+						level.addDestroyBlockEffect(pos, level.getBlockState(pos));
+					} else if(fill && level.getBlockState(pos).canBeReplaced() && ClientPlayerData.getGristCache(ClientPlayerData.CacheSource.EDITMODE).canAfford(ClientEditHandler.itemCost(stack, level)))
 					{
 						anyBlockEdited = true;
 					}
@@ -798,7 +803,7 @@ public class ClientEditToolDrag
 		
 		//Play edit sound locally, if a block is able to be placed/broken.
 		if(anyBlockEdited && playSound)
-			player.level().playSound(player, positionEnd, fill ? MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get() : MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
+			level.playSound(player, positionEnd, fill ? MSSoundEvents.EVENT_EDIT_TOOL_REVISE.get() : MSSoundEvents.EVENT_EDIT_TOOL_RECYCLE.get(), SoundSource.AMBIENT, 1.0f, 1.0f);
 	}
 	
 	/**
@@ -815,7 +820,7 @@ public class ClientEditToolDrag
 	private static BlockPos getSelectionEndPoint(Player player, double reachDistance, boolean shouldBlockOffset)
 	{
 		BlockHitResult blockHit = getPlayerPOVHitResult(player.level(), player);
-
+		
 		//if not looking directly at a block, use the position where the player is looking at with the initial distance of editPos1 from the camera
 		if(blockHit.getType() == BlockHitResult.Type.MISS)
 		{
@@ -834,6 +839,7 @@ public class ClientEditToolDrag
 	
 	/**
 	 * Determines whether the block that the player is holding is deployable or not.
+	 *
 	 * @param player The client-side editmode player.
 	 * @return True if item is in the deploy list, a block-item, and a machine.
 	 */
@@ -1036,10 +1042,10 @@ public class ClientEditToolDrag
 			dX /= length;
 			dY /= length;
 			dZ /= length;
-			bufferIn.addVertex(matrix4f, (float)(startX + xIn), (float)(startY + yIn), (float)(startZ + zIn))
+			bufferIn.addVertex(matrix4f, (float) (startX + xIn), (float) (startY + yIn), (float) (startZ + zIn))
 					.setColor(red, green, blue, alpha)
 					.setNormal(pose, dX, dY, dZ);
-			bufferIn.addVertex(matrix4f, (float)(endX + xIn), (float)(endY + yIn), (float)(endZ + zIn))
+			bufferIn.addVertex(matrix4f, (float) (endX + xIn), (float) (endY + yIn), (float) (endZ + zIn))
 					.setColor(red, green, blue, alpha)
 					.setNormal(pose, dX, dY, dZ);
 		});
