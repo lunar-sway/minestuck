@@ -337,7 +337,7 @@ public class StatStorerBlockEntity extends BlockEntity
 	}
 	
 	@SubscribeEvent(priority = EventPriority.LOWEST, receiveCanceled = false)
-	public static void onAlchemy(AlchemyEvent event)
+	public static void onAlchemy(AlchemyEvent.Post event)
 	{
 		attemptStatUpdate(1, StatStorerBlockEntity.ActiveType.ALCHEMY_ACTIVATED, event.getAlchemiter().getBlockPos(), event.getLevel());
 	}

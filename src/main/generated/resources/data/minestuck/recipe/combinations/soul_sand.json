@@ -4,8 +4,8 @@
     "tag": "minecraft:sand"
   },
   "input2": {
-    "item": "minecraft:nether_wart"
+    "item": "minecraft:netherrack"
   },
-  "mode": "or",
+  "mode": "and",
   "output": "minecraft:soul_sand"
 }

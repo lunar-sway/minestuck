@@ -292,26 +292,30 @@ public class AlchemiterBlockEntity extends BlockEntity implements IColored, Gris
 		//get the grist cost
 		GristSet cost = getGristCost(quantity);
 		
-		if(GristCache.get(player).tryTake(cost, GristHelper.EnumSource.CLIENT))
+		AlchemyEvent.Pre event = new AlchemyEvent.Pre(IdentifierHandler.encode(player), this, getDowel(), newItem, cost);
+		NeoForge.EVENT_BUS.post(event);
+		newItem = event.getItemResult();
+		cost = event.getCost();
+		
+		if(!event.isCanceled() && GristCache.get(player).tryTake(cost, GristHelper.EnumSource.CLIENT))
 		{
-			AlchemyEvent event = new AlchemyEvent(IdentifierHandler.encode(player), this, getDowel(), newItem, cost);
-			NeoForge.EVENT_BUS.post(event);
-			newItem = event.getItemResult();
+			NeoForge.EVENT_BUS.post(new AlchemyEvent.Post(IdentifierHandler.encode(player), this, getDowel(), newItem, cost));
 			
-			while(quantity > 0)
-			{
-				ServerLevel blockLevel = (ServerLevel) this.level;
-				
-				ItemStack stack = newItem.copy();
-				stack.setCount(Math.min(stack.getMaxStackSize(), quantity));
-				quantity -= stack.getCount();
-				ItemEntity item = new ItemEntity(level, spawnPos.getX(), spawnPos.getY() + 0.5, spawnPos.getZ(), stack);
-				level.addFreshEntity(item);
-				
-				if(blockLevel != null)
-					blockLevel.sendParticles(MSParticleType.PLASMA.get(), spawnPos.getX(), spawnPos.getY() + 0.5, spawnPos.getZ(), 1, 0, 0, 0, 0);
-				level.playSound(null, this.getBlockPos(), MSSoundEvents.ALCHEMITER_RESONATE.get(), SoundSource.BLOCKS, 1F, 1F);
-			}
+			if(!newItem.isEmpty())
+				while(quantity > 0)
+				{
+					ServerLevel blockLevel = (ServerLevel) this.level;
+					
+					ItemStack stack = newItem.copy();
+					stack.setCount(Math.min(stack.getMaxStackSize(), quantity));
+					quantity -= stack.getCount();
+					ItemEntity item = new ItemEntity(level, spawnPos.getX(), spawnPos.getY() + 0.5, spawnPos.getZ(), stack);
+					level.addFreshEntity(item);
+					
+					if(blockLevel != null)
+						blockLevel.sendParticles(MSParticleType.PLASMA.get(), spawnPos.getX(), spawnPos.getY() + 0.5, spawnPos.getZ(), 1, 0, 0, 0, 0);
+					level.playSound(null, this.getBlockPos(), MSSoundEvents.ALCHEMITER_RESONATE.get(), SoundSource.BLOCKS, 1F, 1F);
+				}
 		}
 	}
 	
