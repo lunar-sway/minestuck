@@ -227,6 +227,8 @@ public class ClientEditToolDrag
 		{
 			cap.beginDragTools(targetTool, blockHit, player);
 			lastCursorPos = cap.getEditPos1() != null ? cap.getEditPos1().immutable() : null;
+			lastCursorPacketTick = Integer.MIN_VALUE;
+			cursorPacketPending = true;
 			return true;
 		} else
 			return false;
@@ -310,7 +312,7 @@ public class ClientEditToolDrag
 		if(newPos == null || newPos.equals(lastCursorPos))
 			return;
 		
-		if(player.tickCount - lastCursorSoundTick < CURSOR_SOUND_INTERVAL)
+		if(player.tickCount >= lastCursorSoundTick && player.tickCount - lastCursorSoundTick < CURSOR_SOUND_INTERVAL)
 			return;
 		
 		lastCursorPos = newPos.immutable();
@@ -393,7 +395,7 @@ public class ClientEditToolDrag
 		KeyMapping toolKey = mc.options.keyUse;
 		
 		//If key is pressed, and not allowed to recycle, cancel the tool.
-		if(toolKey.isDown() && !canEditRevise(player) && (cap.getToolMode() == null || cap.getToolMode() == EditTools.ToolMode.REVISE))
+		if(toolKey.isDown() && cap.getEditPos1() == null && !canEditRevise(player) && (cap.getToolMode() == null || cap.getToolMode() == EditTools.ToolMode.REVISE))
 		{
 			cancelDrag(cap);
 			return;
@@ -441,7 +443,7 @@ public class ClientEditToolDrag
 		KeyMapping toolKey = mc.options.keyAttack;
 		
 		//If key is pressed, and not allowed to recycle, cancel the tool.
-		if(toolKey.isDown() && !canEditRecycle(player) && (cap.getToolMode() == null || cap.getToolMode() == EditTools.ToolMode.RECYCLE))
+		if(toolKey.isDown() && cap.getEditPos1() == null && !canEditRecycle(player) && (cap.getToolMode() == null || cap.getToolMode() == EditTools.ToolMode.RECYCLE))
 		{
 			cancelDrag(cap);
 			return;
