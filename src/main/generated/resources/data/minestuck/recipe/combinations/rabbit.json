@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "input2": {
+    "item": "minecraft:rabbit_foot"
+  },
+  "mode": "or",
+  "output": "minecraft:rabbit"
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minecraft:spruce_sapling"
+  },
+  "input2": {
+    "item": "minecraft:pink_petals"
+  },
+  "mode": "and",
+  "output": "minecraft:cherry_sapling"
+}

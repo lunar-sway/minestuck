@@ -106,13 +106,16 @@ public class MiniAlchemiterBlockEntity extends MachineProcessBlockEntity impleme
 		GristSet cost = GristCostRecipe.findCostForItem(newItem, wildcardGrist, false, level);
 		Objects.requireNonNull(cost);
 		
-		if(GristCache.get(level, owner).tryTake(cost, GristHelper.EnumSource.CLIENT))
+		AlchemyEvent.Pre event = new AlchemyEvent.Pre(owner, this, itemHandler.getStackInSlot(INPUT), newItem, cost);
+		NeoForge.EVENT_BUS.post(event);
+		newItem = event.getItemResult();
+		cost = event.getCost();
+		
+		if(!event.isCanceled() && GristCache.get(level, owner).tryTake(cost, GristHelper.EnumSource.CLIENT))
 		{
-			AlchemyEvent event = new AlchemyEvent(owner, this, itemHandler.getStackInSlot(INPUT), newItem, cost);
-			NeoForge.EVENT_BUS.post(event);
-			newItem = event.getItemResult();
+			NeoForge.EVENT_BUS.post(new AlchemyEvent.Post(owner, this, itemHandler.getStackInSlot(INPUT), newItem, cost));
 			ItemStack existing = itemHandler.getStackInSlot(OUTPUT);
-			if(!existing.isEmpty())
+			if(!existing.isEmpty() && !newItem.isEmpty())
 				newItem.grow(existing.getCount());
 			
 			itemHandler.setStackInSlot(OUTPUT, newItem);
