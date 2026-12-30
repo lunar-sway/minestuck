@@ -977,7 +977,7 @@ public class MinestuckRecipeProvider extends RecipeProvider
 		CommonRecipes.signRecipe(MSBlocks.CINDERED_SIGN, MSBlocks.CINDERED_PLANKS).group("cindered_sign").save(recipeBuilder);
 		CommonRecipes.hangingSignRecipe(MSBlocks.CINDERED_HANGING_SIGN, MSBlocks.STRIPPED_CINDERED_LOG).group("cindered_hanging_sign").save(recipeBuilder);
 		
-		MinestuckGristCostsProvider.buildRecipes(recipeBuilder);
+		new MinestuckGristCostsProvider().buildRecipes(recipeBuilder);
 		MinestuckCombinationsProvider.buildRecipes(recipeBuilder);
 	}
 	
