@@ -266,7 +266,7 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	@Override
 	public void setTarget(LivingEntity entity)
 	{
-		if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p) && entity != this.getLastHurtByMob())
+		if(entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p) && entity != this.getLastHurtByMob())
 			entity = null;
 
 		super.setTarget(entity);
