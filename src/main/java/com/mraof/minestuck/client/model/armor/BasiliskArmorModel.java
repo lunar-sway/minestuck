@@ -10,7 +10,6 @@ import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.cache.object.GeoBone;
 import software.bernie.geckolib.constant.DataTickets;
 import software.bernie.geckolib.model.GeoModel;
-import net.minecraft.client.renderer.entity.layers.CapeLayer;
 
 public class BasiliskArmorModel extends GeoModel<BasiliskArmorItem>
 {
