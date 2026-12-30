@@ -1,0 +1,11 @@
+{
+  "type": "minestuck:combination",
+  "input1": {
+    "item": "minestuck:computer"
+  },
+  "input2": {
+    "item": "minecraft:glass_pane"
+  },
+  "mode": "and",
+  "output": "minestuck:serious_business_googles"
+}

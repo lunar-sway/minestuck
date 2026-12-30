@@ -1,0 +1,12 @@
+{
+  "type": "minestuck:grist_cost",
+  "grist_cost": {
+    "minestuck:build": 2500,
+    "minestuck:cobalt": 500,
+    "minestuck:gold": 400,
+    "minestuck:rust": 50
+  },
+  "ingredient": {
+    "item": "minestuck:circuit_breaker_cybershoes"
+  }
+}

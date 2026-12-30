@@ -1926,10 +1926,22 @@ public final class MSCreativeTabs
 		output.accept(MSItems.IRON_LASS_CHESTPLATE.get());
 		output.accept(MSItems.IRON_LASS_SKIRT.get());
 		output.accept(MSItems.IRON_LASS_SHOES.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_MONITOR.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSLEEVES.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSKIRT.get());
+		output.accept(MSItems.CIRCUIT_BREAKER_CYBERSHOES.get());
+		output.accept(MSItems.BASILISK_HAT.get());
+		output.accept(MSItems.BASILISK_SHIRT.get());
+		output.accept(MSItems.BASILISK_PANTS.get());
+		output.accept(MSItems.BASILISK_SHOES.get());
 		output.accept(MSItems.HARLEQUIN_HAT.get());
 		output.accept(MSItems.HARLEQUIN_SHIRT.get());
 		output.accept(MSItems.HARLEQUIN_PANTS.get());
 		output.accept(MSItems.HARLEQUIN_SHOES.get());
+		output.accept(MSItems.SERIOUS_BUSINESS_GOOGLES.get());
+		output.accept(MSItems.WISE_GUY_SLIME_SUIT.get());
+		output.accept(MSItems.WISE_GUY_SLIME_PANTS.get());
+		output.accept(MSItems.WISE_GUY_SLIME_SHOES.get());
 		
 		output.accept(MSItems.PROSPIT_CIRCLET.get());
 		output.accept(MSItems.PROSPIT_SHIRT.get());
