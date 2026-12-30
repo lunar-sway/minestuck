@@ -33,7 +33,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -77,9 +76,7 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	private int consortRep;
 	
 	private static final float MAX_SHARED_PROGRESS = 2;    //The multiplier for the maximum amount progress that can be gathered from each enemy with the group fight bonus
-	private static final int BASILISK_REVEAL_TICKS = 120;
 	
-	private final Map<Player, Integer> basiliskReveal = new HashMap<>();
 	protected Map<PlayerIdentifier, Double> damageMap = new HashMap<>();    //Map that stores how much damage each player did to this to this underling. Null is used for environmental or other non-player damage
 	
 	public UnderlingEntity(EntityType<? extends UnderlingEntity> type, Level level, int consortRep)
@@ -109,32 +106,9 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 		return this.cache;
 	}
 	
-	protected boolean isBasiliskSetActive(Player p)
-	{
-		if (basiliskReveal.getOrDefault(p, 0) > 0)
-			return false;
-		
-		double r = 4;
-		if (this.distanceToSqr(p) <= r * r)
-			return false;
-		
-		//idkk feels too unfun
-/*		if(p.isSprinting() || p.isSwimming()) return false;*/
-		
-		if (p.isOnFire() || p.hasEffect(MobEffects.GLOWING))
-			return false;
-		
-		return !(p.getDeltaMovement().y > 0.1);
-	}
-	
 	protected boolean isAppropriateTarget(LivingEntity entity)
 	{
-		if (!attackEntitySelector.isEntityApplicable(entity))
-			return false;
-		
-		return !(entity instanceof Player p) || !BasiliskArmorItem.isFullSetWorn(p)
-				|| p == this.getLastHurtByMob()
-				|| !isBasiliskSetActive(p);
+		return attackEntitySelector.isEntityApplicable(entity);
 	}
 	
 	public static AttributeSupplier.Builder underlingAttributes()
@@ -292,17 +266,13 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 	@Override
 	public void setTarget(LivingEntity entity)
 	{
-		if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p)
-				&& p != this.getLastHurtByMob()
-				&& isBasiliskSetActive(p))
+		if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p) && entity != this.getLastHurtByMob())
 			entity = null;
 
 		super.setTarget(entity);
 		if(entity != null)
 		{
 			this.addEnemy(entity.getType());
-			if (entity instanceof Player p && BasiliskArmorItem.isFullSetWorn(p))
-				basiliskReveal.put(p, BASILISK_REVEAL_TICKS);
 		}
 	}
 	
@@ -391,22 +361,6 @@ public abstract class UnderlingEntity extends AttackingAnimatedEntity implements
 		super.baseTick();
 		if(this.getHealth() > 0.0F)
 			dropCandy = false;
-		
-		LivingEntity target = this.getTarget();
-		
-		if (target instanceof Player p && BasiliskArmorItem.isFullSetWorn(p))
-			basiliskReveal.put(p, BASILISK_REVEAL_TICKS);
-		
-		if (!basiliskReveal.isEmpty())
-		{
-			basiliskReveal.entrySet().removeIf(e -> e.getKey().isRemoved() || e.getValue() <= 1);
-			basiliskReveal.replaceAll((k, v) -> v - 1);
-		}
-		
-		if (target instanceof Player p && BasiliskArmorItem.isFullSetWorn(p)
-				&& p != this.getLastHurtByMob()
-				&& isBasiliskSetActive(p))
-			this.setTarget(null);
 	}
 	
 	protected void computePlayerProgress(int progress)
