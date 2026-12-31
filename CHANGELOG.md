@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Recycle tool not working correctly after re-entering a world
+- Editmode drag sounds not playing for a while after re-entering a world
+
+### Contributors for this release
+
+- Fl1s
+
 ## [1.21.1-1.14.2.0] - 2026-12-28
 
 ### Added
