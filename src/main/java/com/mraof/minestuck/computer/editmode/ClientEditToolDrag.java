@@ -44,6 +44,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -95,6 +96,13 @@ public class ClientEditToolDrag
 		ClientEditToolDrag.doReviseCode(mc, player, cap);
 		ClientEditToolDrag.doSelectCode(mc, player, cap);
 		ClientEditToolDrag.doMoveCopyPreviewCode(mc, player, cap);
+	}
+	
+	@SubscribeEvent
+	public static void onClientLoggingOut(ClientPlayerNetworkEvent.LoggingOut event)
+	{
+		//otherwise it will grow to infinity after a reentering the world =<
+		ClientEditToolDrag.resetCursorSound();
 	}
 	
 	@SubscribeEvent
@@ -1056,6 +1064,11 @@ public class ClientEditToolDrag
 	private static void drawBoxOutline(PoseStack poseStack, VertexConsumer buffer, AABB box, float r, float g, float b, float a)
 	{
 		drawReviseToolOutline(poseStack, buffer, Shapes.create(box), 0, 0, 0, r, g, b, a);
+	}
+	
+	public static void resetCursorSound()
+	{
+		lastCursorSoundTick = -CURSOR_SOUND_INTERVAL;
 	}
 	
 	public static void cancelClickSessions()
