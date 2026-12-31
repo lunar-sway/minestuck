@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Updated Endless Light, Skaia Perseveres & Obsidian Oppugnants tracks by heartsremedy
+
+### Contributors for this release
+
+- heartsremedy, Fl1s
+
 ## [1.21.1-1.14.2.0] - 2026-12-28
 
 ### Added
