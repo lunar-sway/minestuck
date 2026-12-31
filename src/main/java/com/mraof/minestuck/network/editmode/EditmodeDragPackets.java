@@ -110,12 +110,13 @@ public final class EditmodeDragPackets
 	private static boolean editModeDestroyCheck(EditData data, Player player, BlockPos pos, Consumer<GristSet> missingGristTracker)
 	{
 		BlockState block = player.level().getBlockState(pos);
+		if(block.isAir() || block.getDestroySpeed(player.level(), pos) < 0 || block.is(MSTags.Blocks.EDITMODE_BREAK_BLACKLIST))
+			return false;
+		
 		ItemStack stack = block.getCloneItemStack(null, player.level(), pos, player);
 		DeployEntry entry = DeployList.getEntryForItem(stack, data.sburbData(), player.level(), DeployList.EntryLists.ATHENEUM);
 		
-		if(block.isAir())
-			return false;
-		else if(!MinestuckConfig.SERVER.gristRefund.get() && entry == null)
+		if(!MinestuckConfig.SERVER.gristRefund.get() && entry == null)
 		{
 			GristSet cost = GristTypes.BUILD.get().amount(1);
 			if(!data.getGristCache().canAfford(cost))

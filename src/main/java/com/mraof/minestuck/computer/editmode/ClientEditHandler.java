@@ -10,6 +10,7 @@ import com.mraof.minestuck.client.util.GuiUtil;
 import com.mraof.minestuck.network.editmode.ClientEditPackets;
 import com.mraof.minestuck.player.ClientPlayerData;
 import com.mraof.minestuck.player.GristCache;
+import com.mraof.minestuck.util.MSAttachments;
 import com.mraof.minestuck.util.MSTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -142,7 +143,8 @@ public final class ClientEditHandler
 	{
 		if(event.getLevel().isClientSide && event.getEntity().isLocalPlayer() && ClientEditmodeData.isInEditmode())
 		{
-			if(!event.getEntity().canInteractWithBlock(event.getPos(), 0.0) || ClientEditToolDrag.canEditRevise(event.getEntity()))
+			if(!event.getEntity().canInteractWithBlock(event.getPos(), 0.0)
+					|| event.getEntity().getData(MSAttachments.EDIT_TOOLS).getToolMode() == EditTools.ToolMode.REVISE || ClientEditToolDrag.canEditRevise(event.getEntity()))
 			{
 				event.setCanceled(true);
 				return;
@@ -178,7 +180,8 @@ public final class ClientEditHandler
 	{
 		if(event.getLevel().isClientSide && event.getEntity().isLocalPlayer() && ClientEditmodeData.isInEditmode())
 		{
-			if(!event.getEntity().canInteractWithBlock(event.getPos(), 0.0) || ClientEditToolDrag.canEditRecycle(event.getEntity()))
+			if(!event.getEntity().canInteractWithBlock(event.getPos(), 0.0)
+					|| event.getEntity().getData(MSAttachments.EDIT_TOOLS).getToolMode() == EditTools.ToolMode.RECYCLE || ClientEditToolDrag.canEditRecycle(event.getEntity()))
 			{
 				event.setCanceled(true);
 				return;
